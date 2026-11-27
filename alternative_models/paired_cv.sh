@@ -5,6 +5,7 @@ exp="$base/experiments/alternative-models"
 cd "$(dirname "$0")/.."
 export PYTHONPATH="$PWD" LD_PRELOAD="" LD_LIBRARY_PATH="$base/alternative-models-training-env/lib/python3.12/site-packages/torch/lib"
 unset PYTHONHOME
+export PAIRED_CV_RESUME=1
 export HF_TOKEN_PATH="$base/huggingface-auth/token"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 py="$base/alternative-models-training-env/bin/python"
@@ -28,7 +29,6 @@ for fold in 0 1 2 3 4; do
     fi
     for step in cache train; do
       if [[ -f "$dest/$step.ok" ]]; then continue; fi
-      if [[ -e "$dest/$step" ]]; then mv "$dest/$step" "$dest/$step.interrupted.$(date +%s)"; fi
       options=(--plan "$dest/plan/plan.json" --chunk 32 --device cuda:0 --out "$dest/$step")
       if [[ "$step" == cache ]]; then
         options+=(--backbone convnext_v2_t --reference-patch-id "$ref")

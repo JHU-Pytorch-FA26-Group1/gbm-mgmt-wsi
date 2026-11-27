@@ -139,12 +139,20 @@ def cache(args):
     import numpy as np
     import torch
     plan = current_plan(args.plan)
-    if args.out.exists():
+    resume_cache = os.environ.get("PAIRED_CV_RESUME") == "1"
+    if args.out.exists() and not resume_cache:
         raise ValueError("Cache directory already exists; refusing overwrite")
     model, _ = build(args.backbone, plan["seed"], pretrained=True)
-    args.out.mkdir(parents=True, exist_ok=False)
+    args.out.mkdir(parents=True, exist_ok=resume_cache)
     # Cache immutable initial weights, including the common attention initialization.
-    torch.save(model.state_dict(), args.out/"initial_model.pt")
+    initial = args.out/"initial_model.pt"
+    cache_receipt = args.out/"cache.json"
+    if cache_receipt.exists():
+        initial_state = torch.load(initial, map_location="cpu", weights_only=True)
+        if any(not torch.equal(v, initial_state[k]) for k,v in model.state_dict().items()):
+            raise ValueError("Existing cache initialization differs")
+    else:
+        save_model(initial, model)
     reader = loader.TileReader(plan["package"])
     try:
         normalizer, stain = loader.fit_fold_normalizer(plan["package"], plan["fold"],
@@ -156,7 +164,17 @@ def cache(args):
                     seed=plan["seed"], normalization=stain, preprocessing="Macenko then ImageNet tensor; no JPEG/crop/jitter",
                     source_sha256=source_hashes(Path(plan["repo"])), runtime=runtime(torch), patients={})
     metadata["git_commit"] = git_head(plan["repo"])
-    write_json(args.out/"cache.json", metadata)
+    if cache_receipt.exists():
+        prior = json.loads(cache_receipt.read_text())
+        for key in ("plan_sha256", "backbone", "seed", "normalization", "source_sha256", "runtime"):
+            if prior[key] != metadata[key]:
+                raise ValueError(f"Cache resume mismatch: {key}")
+        metadata["patients"] = prior["patients"]
+    def save_metadata():
+        temp = cache_receipt.with_suffix(".tmp")
+        write_json(temp, metadata)
+        temp.replace(cache_receipt)
+    save_metadata()
     model.to(args.device).eval().requires_grad_(False)
     pixels = Pixels(plan, normalizer, args.out)
     union = {}
@@ -170,18 +188,23 @@ def cache(args):
     try:
         for index, (patient, mapping) in enumerate(sorted(union.items())):
             rows = sorted(mapping.values(), key=lambda r: r["tile_id"])
+            if patient in metadata["patients"]:
+                saved = metadata["patients"][patient]
+                if saved["tiles"] != len(rows) or sha(args.out/saved["file"]) != saved["sha256"]:
+                    raise ValueError(f"Invalid cached patient: {patient}")
+                continue
             features = encode_rows(model, rows, pixels, args.device, args.chunk)
             filename = f"patient-{index:05d}.npz"
             np.savez(args.out/filename, tile_ids=np.asarray([r["tile_id"] for r in rows]),
                      embeddings=features.numpy())
             metadata["patients"][patient] = dict(file=filename, sha256=sha(args.out/filename), tiles=len(rows))
-            write_json(args.out/"cache.json", metadata)
+            save_metadata()
             print(f"Cached {index+1}/{len(union)} patients: {patient}, {len(rows)} tiles", flush=True)
     finally:
         pixels.close()
     metadata["initial_model_sha256"] = sha(args.out/"initial_model.pt")
     metadata["complete"] = True
-    write_json(args.out/"cache.json", metadata)
+    save_metadata()
 
 
 class Features:
@@ -189,8 +212,12 @@ class Features:
         self.folder = Path(folder)
         self.metadata = json.loads((self.folder/"cache.json").read_text())
         record = self.metadata
+        expected_source = source_hashes(Path(plan["repo"]))
+        from alternative_models.recovery.state import LEGACY_CACHE, OLD_ENGINE
+        if sha(self.folder/"cache.json") == LEGACY_CACHE:
+            expected_source["alternative_models/engine.py"] = OLD_ENGINE
         if (not record["complete"] or record["plan_sha256"] != sha(plan_path)
-                or record["source_sha256"] != source_hashes(Path(plan["repo"]))
+                or record["source_sha256"] != expected_source
                 or record["initial_model_sha256"] != sha(self.folder/"initial_model.pt")):
             raise ValueError("Incomplete/stale cache or changed initial weights/source code")
 
@@ -249,7 +276,10 @@ def append(path, row):
 def train(args):
     import torch
     plan = current_plan(args.plan)
-    if args.arm not in plan["pools"] or args.out.exists():
+    from alternative_models.recovery import state as recovery
+    resumable = os.environ.get("PAIRED_CV_RESUME") == "1"
+    existing = args.out.exists()
+    if args.arm not in plan["pools"] or (existing and not resumable):
         raise ValueError("Unknown arm or output already exists")
     args.encoder_lr = getattr(args, "encoder_lr", args.finetune_lr / 10)
     args.min_delta = getattr(args, "min_delta", .0001)
@@ -265,7 +295,7 @@ def train(args):
     model, _ = build(features.metadata["backbone"], plan["seed"], pretrained=False)
     model.load_state_dict(torch.load(args.cache/"initial_model.pt", map_location="cpu", weights_only=True))
     model.to(args.device)
-    args.out.mkdir(parents=True, exist_ok=False)
+    args.out.mkdir(parents=True, exist_ok=resumable)
     facts = dict(protocol="alternative-whole-patient-v2", complete=False, valid_for_results=False,
                  settings={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                  plan_sha256=sha(args.plan), cache_sha256=sha(args.cache/"cache.json"),
@@ -275,7 +305,21 @@ def train(args):
                  evaluation_scope="development; validation selects checkpoints, not an unbiased outer-fold test",
                  unbiased_outer_estimate=False, smoke=args.smoke,
                  validation="same complete real-only development pools, global attention", best_cycles={}, stages={})
-    write_json(args.out/"run_record.json", facts)
+    state = None
+    if resumable:
+        facts["recovery_code_sha256"] = sha(recovery.__file__)
+    if existing:
+        if (args.out/"patient-resume.pt").exists():
+            state = recovery.restore(args.out, facts)
+            facts = state["facts"]
+        elif (args.out/"run_record.json").exists():
+            old = json.loads((args.out/"run_record.json").read_text())
+            if not old.get("recovery_code_sha256"):
+                recovery.import_frozen(args.out, facts)
+            elif old.get("imported_frozen"):
+                raise ValueError("Imported run has lost its initial patient checkpoint")
+            elif old != facts:
+                raise ValueError("Existing fit lacks a matching initial checkpoint")
     pixels = Pixels(plan, normalizer_from(features.metadata["normalization"]), args.out)
     pools = plan["pools"][args.arm]
     loss_fn = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(plan["class_weight"], device=args.device))
@@ -283,6 +327,13 @@ def train(args):
     try:
         for stage, cycles, rate in (("frozen", args.frozen_cycles, args.frozen_lr),
                                      ("finetune", args.finetune_cycles, args.finetune_lr)):
+            if state and stage == "frozen" and state["cursor"]["stage"] == "finetune":
+                continue
+            if not state and facts.get("imported_frozen") and stage == "frozen":
+                selected_stage = "frozen"
+                overall_best = facts["stages"]["frozen"]["best_loss"]
+                model.load_state_dict(torch.load(args.out/"frozen_best.pt", map_location=args.device, weights_only=True))
+                continue
             frozen = stage == "frozen"
             if frozen:
                 model.backbone.requires_grad_(False)
@@ -295,14 +346,40 @@ def train(args):
                 facts["trainable_encoder_parameters"] = [name for name, p in model.backbone.named_parameters() if p.requires_grad]
             monitor, best_cycle = Plateau(args.patience, args.min_delta), 0
             reason = "stage epoch limit"
-            for cycle in range(cycles):
+            start_cycle = start_patient = 0
+            partial_loss = 0.0
+            if state:
+                cursor = state["cursor"]
+                model.load_state_dict(state["model"])
+                optimizer.load_state_dict(state["optimizer"])
+                recovery.restore_rng(state, args.device)
+                start_cycle, start_patient = cursor["cycle"], cursor["next_patient"]
+                partial_loss, best_cycle = cursor["train_loss"], cursor["best_cycle"]
+                monitor.__dict__.update(cursor["monitor"])
+                overall_best, selected_stage = cursor["overall_best"], cursor["selected_stage"]
+                print(f"Resuming {stage} cycle {start_cycle+1} after {start_patient} patients", flush=True)
+                state = None
+
+            def checkpoint(cycle, next_patient, train_loss):
+                if resumable:
+                    recovery.save(args.out, facts, model, optimizer, dict(stage=stage, cycle=cycle,
+                        next_patient=next_patient, train_loss=train_loss, best_cycle=best_cycle,
+                        monitor=vars(monitor), overall_best=overall_best, selected_stage=selected_stage))
+
+            checkpoint(start_cycle, start_patient, partial_loss)
+            write_json(args.out/"run_record.json", facts)
+            for cycle in range(start_cycle, cycles):
                 started, train_loss = time.monotonic(), 0.0
                 model.train()
                 if frozen:
                     model.backbone.eval()
                 patients = sorted(pools)
                 rng(plan["seed"], stage, cycle, "patients").shuffle(patients)
-                for patient in patients:
+                index = start_patient if cycle == start_cycle else 0
+                if cycle == start_cycle:
+                    train_loss = partial_loss
+                for patient in patients[index:]:
+                    index += 1
                     tiles = pools[patient]
                     target = torch.tensor([float(tiles[0]["label"])], device=args.device)
                     optimizer.zero_grad(set_to_none=True)
@@ -330,6 +407,9 @@ def train(args):
                     if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
                         raise ValueError("Nonfinite gradients; stopped before optimizer update")
                     optimizer.step()
+                    checkpoint(cycle, index, train_loss)
+                    if resumable:
+                        print(f"{stage} cycle {cycle+1}: saved patient {index}/{len(patients)}", flush=True)
                 validation_loss, auc, predictions = predict(model, plan, features, pixels, args, frozen)
                 statistics = summarize(predictions)
                 append(args.out/"metrics.csv", dict(stage=stage, cycle=cycle+1,
