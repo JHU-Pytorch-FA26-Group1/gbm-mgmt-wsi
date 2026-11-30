@@ -1,0 +1,4 @@
+# Preserve the bytes of archived/deployed source and captured records.
+historical-half-a/** -text
+deployed-patch/** -text
+deployed-capture/** -text

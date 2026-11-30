@@ -1,0 +1,267 @@
+{
+  "scope": "allowlisted deployed source only; no data, logs, checkpoints, authentication files or environments",
+  "files": [
+    {
+      "source": "/workspace/persist/crivas4-microscopy/run_patch_inprocess.sh",
+      "path": "base/run_patch_inprocess.sh",
+      "sha256": "a49a89802b6f4113aba7a0b09ba6c559e453ab99f26243b329dc7829d14d3a7b",
+      "bytes": 5605
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/switch_patch_to_full_gpu.py",
+      "path": "base/switch_patch_to_full_gpu.py",
+      "sha256": "a0b6db6300a39a074245fda3f8e7482fdd55dcafc6b20e133de14d461dc238d0",
+      "bytes": 10467
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/return_patch_to_half_gpu.py",
+      "path": "base/return_patch_to_half_gpu.py",
+      "sha256": "ac46fffd6afd0b0e6d8351e2beda1347e110fc96de133db5933f4ba79ee947c6",
+      "bytes": 10538
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/repair_patch_inventory_paths.py",
+      "path": "base/repair_patch_inventory_paths.py",
+      "sha256": "c2ad4ac9ad8bde1762c88bafcc0894aa2f5108ec38f138338e20e3b1f8365151",
+      "bytes": 6563
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/run_wsi_roi.py",
+      "path": "base/run_wsi_roi.py",
+      "sha256": "7998f4bb8c28a542fe44d1089094a923aaa8beb245050bf7904c11bcf1487b3d",
+      "bytes": 7684
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/run_patch_full_gpu.sh",
+      "path": "base/run_patch_full_gpu.sh",
+      "sha256": "958f9f16da1fd40c33ca5f13e099c1023a13185a33dcc25a7d9c3eb8859dd3ff",
+      "bytes": 5610
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/run_patch_half_return.sh",
+      "path": "base/run_patch_half_return.sh",
+      "sha256": "158b0e30eaa3954547ef6a970512f97099caeb6b1905b08589fb37633b7f96b7",
+      "bytes": 5626
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/he-patch-convnext-v2-t-v1/runai/20261130-044122-workers0/worker.sh",
+      "path": "records/he-patch-convnext-v2-t-v1/runai/20261130-044122-workers0/worker.sh",
+      "sha256": "a49a89802b6f4113aba7a0b09ba6c559e453ab99f26243b329dc7829d14d3a7b",
+      "bytes": 5605
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/he-patch-convnext-v2-t-v1/runai/20261130-051512-workers0-full/worker.sh",
+      "path": "records/he-patch-convnext-v2-t-v1/runai/20261130-051512-workers0-full/worker.sh",
+      "sha256": "958f9f16da1fd40c33ca5f13e099c1023a13185a33dcc25a7d9c3eb8859dd3ff",
+      "bytes": 5610
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/he-patch-convnext-v2-t-v1/runai/20261130-052556-workers0-half-return/worker.sh",
+      "path": "records/he-patch-convnext-v2-t-v1/runai/20261130-052556-workers0-half-return/worker.sh",
+      "sha256": "158b0e30eaa3954547ef6a970512f97099caeb6b1905b08589fb37633b7f96b7",
+      "bytes": 5626
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-corners-16000/runai/hismmdm-corners-bench-20261120-233645/code/his_mmdm_corners.py",
+      "path": "generation/fold-0-corners-16000/runai/hismmdm-corners-bench-20261120-233645/code/his_mmdm_corners.py",
+      "sha256": "d953ba778b0980219c13c4c4963b3e1f9076967bc9fbeaeb108ccddfd2624f21",
+      "bytes": 30745
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-corners-16000/runai/hismmdm-corners-bench-20261120-233645/code/his_mmdm_he_augment.py",
+      "path": "generation/fold-0-corners-16000/runai/hismmdm-corners-bench-20261120-233645/code/his_mmdm_he_augment.py",
+      "sha256": "c0a97eacc522e66d330883875d78e1076b8b6ff7d5f1ad04778557464d0891c8",
+      "bytes": 35324
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-corners-16000/runai/hismmdm-corners-bench-20261120-233645/code/run_hismmdm_corners.sh",
+      "path": "generation/fold-0-corners-16000/runai/hismmdm-corners-bench-20261120-233645/code/run_hismmdm_corners.sh",
+      "sha256": "6f25e6b636fea713240ad2f856b44c236756f34cdd52adb9f10d8823c97179b5",
+      "bytes": 5842
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-corners-16000/runai/hismmdm-corners-run-20261121-000746/code/his_mmdm_corners.py",
+      "path": "generation/fold-0-corners-16000/runai/hismmdm-corners-run-20261121-000746/code/his_mmdm_corners.py",
+      "sha256": "d953ba778b0980219c13c4c4963b3e1f9076967bc9fbeaeb108ccddfd2624f21",
+      "bytes": 30745
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-corners-16000/runai/hismmdm-corners-run-20261121-000746/code/his_mmdm_he_augment.py",
+      "path": "generation/fold-0-corners-16000/runai/hismmdm-corners-run-20261121-000746/code/his_mmdm_he_augment.py",
+      "sha256": "c0a97eacc522e66d330883875d78e1076b8b6ff7d5f1ad04778557464d0891c8",
+      "bytes": 35324
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-corners-16000/runai/hismmdm-corners-run-20261121-000746/code/run_hismmdm_corners.sh",
+      "path": "generation/fold-0-corners-16000/runai/hismmdm-corners-run-20261121-000746/code/run_hismmdm_corners.sh",
+      "sha256": "6f25e6b636fea713240ad2f856b44c236756f34cdd52adb9f10d8823c97179b5",
+      "bytes": 5842
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/RESIZE_MATCHED.md",
+      "path": "generation/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/RESIZE_MATCHED.md",
+      "sha256": "0e0112857205f8f8127111116f2851932edcdc61f81b0949737969ec6354cdec",
+      "bytes": 8730
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/his_mmdm_batch.py",
+      "path": "generation/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/his_mmdm_batch.py",
+      "sha256": "487f1d0a6cffec933090c5962717b6f992ac7fefa644522f7dfb3f8655a7b493",
+      "bytes": 30756
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/his_mmdm_he_augment.py",
+      "path": "generation/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/his_mmdm_he_augment.py",
+      "sha256": "c0a97eacc522e66d330883875d78e1076b8b6ff7d5f1ad04778557464d0891c8",
+      "bytes": 35324
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/his_mmdm_resize_matched.py",
+      "path": "generation/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/his_mmdm_resize_matched.py",
+      "sha256": "40c71dbe2f7b67b74fd96cdf2e5fdf02517756025d88239d859bf929b749dec6",
+      "bytes": 27861
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/run_hismmdm_resize_matched.sh",
+      "path": "generation/fold-0-resize-matched-additional12000/runai/hismmdm-resize-matched12k-20261121-212511/code/run_hismmdm_resize_matched.sh",
+      "sha256": "c0e2bd959cb192829c7bb6340ad659aa0328c6f8524e13bd1be7cb24b01772d0",
+      "bytes": 3870
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/RESIZE_EXTRA.md",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/RESIZE_EXTRA.md",
+      "sha256": "1d5b62c711324d6ed7724bc019b814074cf7abfd71bf3ec884d3db24747e7153",
+      "bytes": 8056
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/his_mmdm_batch.py",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/his_mmdm_batch.py",
+      "sha256": "487f1d0a6cffec933090c5962717b6f992ac7fefa644522f7dfb3f8655a7b493",
+      "bytes": 30756
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/his_mmdm_he_augment.py",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/his_mmdm_he_augment.py",
+      "sha256": "c0a97eacc522e66d330883875d78e1076b8b6ff7d5f1ad04778557464d0891c8",
+      "bytes": 35324
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/prepare_resize_extension.py",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/prepare_resize_extension.py",
+      "sha256": "3ea0e5211c01e7a367d5b05aa24c0fff50498eaa92446694e36e55071d543414",
+      "bytes": 9488
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/run_hismmdm_resize_extra.sh",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003034/code/run_hismmdm_resize_extra.sh",
+      "sha256": "834f46eb329fe902fad1f4ea610bc6e398c6a2f6893cc04459e94bda99f5d1b8",
+      "bytes": 4700
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/RESIZE_EXTRA.md",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/RESIZE_EXTRA.md",
+      "sha256": "35b2f76d85549d84b9aac8440d71af28b828c6d081a511bbea6701a11d820498",
+      "bytes": 8214
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/his_mmdm_batch.py",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/his_mmdm_batch.py",
+      "sha256": "487f1d0a6cffec933090c5962717b6f992ac7fefa644522f7dfb3f8655a7b493",
+      "bytes": 30756
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/his_mmdm_he_augment.py",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/his_mmdm_he_augment.py",
+      "sha256": "c0a97eacc522e66d330883875d78e1076b8b6ff7d5f1ad04778557464d0891c8",
+      "bytes": 35324
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/prepare_resize_extension.py",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/prepare_resize_extension.py",
+      "sha256": "3ea0e5211c01e7a367d5b05aa24c0fff50498eaa92446694e36e55071d543414",
+      "bytes": 9488
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/run_hismmdm_resize_extra.sh",
+      "path": "generation/fold-0-resize-newtiles-4000/runai/hismmdm-resize-extra-20261121-003511/code/run_hismmdm_resize_extra.sh",
+      "sha256": "df47f6ae5855f82c1b52e23b186bdba4b60786455ab9f43c0aee9ce478180744",
+      "bytes": 4676
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/alternative_models/__init__.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/alternative_models/__init__.py",
+      "sha256": "10abad75748b56ae55b80bbb0bbdaa0eeb3ddc12369779b0df1f7df56dd4cf7d",
+      "bytes": 92
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/alternative_models/half_b_generation.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/alternative_models/half_b_generation.py",
+      "sha256": "b2bd09b37c0ed8ffba50ef1eb4c5fa05c0b1a30b81fdddbf654653f36b3b3980",
+      "bytes": 36892
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/alternative_models/half_b_package.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/alternative_models/half_b_package.py",
+      "sha256": "563a743bf0361a005588ddfc47bff44e3c3c450820bb2e8faaa4d73a40459892",
+      "bytes": 12375
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/scripts/run_hismmdm_half_b.sh",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-20261124-063546/code/scripts/run_hismmdm_half_b.sh",
+      "sha256": "6d3a95e3b1c75939c7555dc7044cb438a4b65ed3dc3d994226685c89f6b8eaed",
+      "bytes": 4116
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/alternative_models/__init__.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/alternative_models/__init__.py",
+      "sha256": "10abad75748b56ae55b80bbb0bbdaa0eeb3ddc12369779b0df1f7df56dd4cf7d",
+      "bytes": 92
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/alternative_models/half_b_generation.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/alternative_models/half_b_generation.py",
+      "sha256": "b2bd09b37c0ed8ffba50ef1eb4c5fa05c0b1a30b81fdddbf654653f36b3b3980",
+      "bytes": 36892
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/alternative_models/half_b_package.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/alternative_models/half_b_package.py",
+      "sha256": "563a743bf0361a005588ddfc47bff44e3c3c450820bb2e8faaa4d73a40459892",
+      "bytes": 12375
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/scripts/run_hismmdm_half_b.sh",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-crop-half-20261126-033329/code/scripts/run_hismmdm_half_b.sh",
+      "sha256": "6d3a95e3b1c75939c7555dc7044cb438a4b65ed3dc3d994226685c89f6b8eaed",
+      "bytes": 4116
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/alternative_models/__init__.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/alternative_models/__init__.py",
+      "sha256": "10abad75748b56ae55b80bbb0bbdaa0eeb3ddc12369779b0df1f7df56dd4cf7d",
+      "bytes": 92
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/alternative_models/half_b_generation.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/alternative_models/half_b_generation.py",
+      "sha256": "b2bd09b37c0ed8ffba50ef1eb4c5fa05c0b1a30b81fdddbf654653f36b3b3980",
+      "bytes": 36892
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/alternative_models/half_b_package.py",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/alternative_models/half_b_package.py",
+      "sha256": "563a743bf0361a005588ddfc47bff44e3c3c450820bb2e8faaa4d73a40459892",
+      "bytes": 12375
+    },
+    {
+      "source": "/workspace/persist/crivas4-microscopy/GBM_MGMT/hismmdm-pilot/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/scripts/run_hismmdm_half_b.sh",
+      "path": "generation/half-B-fold-0-matched-32000/runai/hismmdm-halfb-resize-20261125-221003/code/scripts/run_hismmdm_half_b.sh",
+      "sha256": "6d3a95e3b1c75939c7555dc7044cb438a4b65ed3dc3d994226685c89f6b8eaed",
+      "bytes": 4116
+    }
+  ],
+  "missing": [
+    "/workspace/persist/crivas4-microscopy/switch_patch_to_half_gpu.py"
+  ],
+  "rejected": []
+}

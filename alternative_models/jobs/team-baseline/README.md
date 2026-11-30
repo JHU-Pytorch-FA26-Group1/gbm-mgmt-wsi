@@ -1,0 +1,7 @@
+# Team-owned bag-based classifier baseline
+
+Separate existing implementation on `main`, source snapshot `65dce948bbc71054ac90590f665a355a0b032f5b`. Preserve the owner code rather than replacing it with `alternative_models`. See [pinned team README](https://github.com/JHU-Pytorch-FA26-Group1/gbm-mgmt-wsi/blob/65dce948bbc71054ac90590f665a355a0b032f5b/README.md), `training/run.py`, `training/data.py`, `training/backbones/`, `configs/train.yaml` for exact CLI/settings. Use a clean checkout of that version; this catalog intentionally retains the older scientific owner dependencies required by our frozen experiments.
+
+Known team full-data Swin V2 Tiny baseline used 149 TCGA patients with usable QC tiles, five patient folds, bag64, LR1e-5, up to12epochs: pooled AUROC .516 [reported95% interval .42,.61]. Reference control .533, stain method .477; crop/color ablations did not establish a robust improvement. These are team-reported screenshots, not new results generated here; preserve original tables/output files for formal reporting.
+
+This bag objective may label sampled patient bags, with limited tile coverage per update. It is distinct from global whole-patient attention and our tile-level loss. The observed low score does not itself diagnose a software bug or establish that simply training longer will improve it. New evaluation must retain held-out patients, accuracy/confusion and coverage, not compare a smoke result to the team full-CV result.
