@@ -122,10 +122,11 @@ def main():
     def policy(name, **changes):
         """A copy of configs/qc_policy.yaml with some values changed (GrandQC off unless set). It decides
         both cohorts unless `sources` is set, since the test subset has TCGA and CPTAC slides (the repo's
-        policy is TCGA-only, with CPTAC in qc_policy_cptac.yaml), and lists no calibration patients unless
-        set. A changed key that holds a block list (pen_slides, calibration_patients) loses its indented
-        lines."""
-        changes = {"grandqc": "false", "sources": "[TCGA, CPTAC]", "calibration_patients": "[]", **changes}
+        policy is TCGA-only, with CPTAC in qc_policy_cptac.yaml), lists no calibration patients and is
+        not frozen unless set (the repo's policy is frozen). A changed key that holds a block list
+        (pen_slides, calibration_patients) loses its indented lines."""
+        changes = {"grandqc": "false", "sources": "[TCGA, CPTAC]", "calibration_patients": "[]",
+                   "frozen": "false", **changes}
         if changes["sources"] == "[CPTAC]":   # the repo's pen list holds TCGA slides; a CPTAC policy has none
             changes = {"pen_slides": "[]", "pen_tile_review_above": "null", **changes}
         text = (REPO / "configs" / "qc_policy.yaml").read_text()
@@ -767,6 +768,38 @@ def main():
     finally:
         (root / "patches").unlink()
         shutil.move(str(drive / "patches"), str(root / "patches"))
+
+    slim_args = ["--max-tiles-per-patient", "3", "--allow-partial", "--log-dir", str(logs)]
+    slim_a = packages / "A_slim"
+    check("slim: an export slimmed to 3 stored tiles per patient", package.main(
+        ["--root", str(root), "--export", str(exp_a), "--out", str(slim_a), "--stored-only", *slim_args]) == 0
+          and loader.verify_package(slim_a) == [])
+    kept = loader.load_modeling(slim_a, allow_partial=True)
+    full = read_csv(exp_a / "modeling_patches.csv")
+    by_patient = Counter(r["patient_id"] for r in full if r["stored"] == "True")
+    check("slim: each patient keeps min(3, its stored tiles), all stored at tiling, all from the export",
+          kept.groupby("patient_id").size().to_dict() == {p: min(3, n) for p, n in by_patient.items()}
+          and set(kept["stored_at_tiling"].astype(str)) == {"True"}
+          and set(kept["patch_id"]) <= {r["patch_id"] for r in full},
+          kept.groupby("patient_id").size().to_dict())
+    package.main(["--root", str(root), "--export", str(exp_a), "--out", str(packages / "A_slim2"),
+                  "--stored-only", *slim_args])
+    again = loader.load_modeling(packages / "A_slim2", allow_partial=True)
+    check("slim: the same seed keeps the same tiles", list(again["patch_id"]) == list(kept["patch_id"]))
+    slim_b = packages / "B_slim"
+    check("slim: a package slimmed without slides", package.main(
+        ["--package", str(pkg_b), "--out", str(slim_b), "--stored-only", *slim_args]) == 0
+          and loader.verify_package(slim_b) == []
+          and loader.load_modeling(slim_b, allow_partial=True).groupby("patient_id").size().max() <= 3)
+    check("slim: a slim package or a package with no cap is refused as a source",
+          package.main(["--package", str(slim_b), "--out", str(packages / "B_twice"), *slim_args]) == 2
+          and package.main(["--package", str(pkg_b), "--out", str(packages / "B_nocap"),
+                            "--log-dir", str(logs)]) == 2)
+    check("combine: a slim part with a full part is refused, two slim parts join", combine.main(
+        ["--parts", f"A={slim_a}", f"B={pkg_b}", "--out", str(packages / "AB_mixed"), "--allow-partial",
+         "--log-dir", str(logs)]) == 2 and combine.main(
+        ["--parts", f"A={slim_a}", f"B={slim_b}", "--out", str(packages / "AB_slim"), "--allow-partial",
+         "--log-dir", str(logs)]) == 0)
 
     review.append_patch_review(root, version, b_edge["patch_id"], "reject", "tests", "background")
     check("package: a stale export is refused", package.main(

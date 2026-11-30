@@ -5,7 +5,8 @@ Example:
         --out /data/packages/combined_qc-v2
 
 The parts must be intact packages (package.py) made with the same tiling config, code version, QC
-policy and fold map (the repository's manifests/patient_folds.csv), with no patient in two parts.
+policy and fold map (the repository's manifests/patient_folds.csv), and the same per-patient cap if
+slim, with no patient in two parts.
 The combination is complete when every part is complete and together they account for every
 patient in the fold map; otherwise it is refused unless --allow-partial is given (a preview).
 
@@ -30,6 +31,7 @@ from common import DEFAULT_FOLDS, read_folds, read_rows, sha256_file, write_rows
 from download import DEFAULT_LOG_DIR, setup_logging, write_json
 
 SHARED = ("tiling_version", "config_sha256", "code_version", "policy_sha256", "folds_sha256")
+SLIM = ("max_tiles_per_patient", "stored_only")   # absent in full packages
 
 log = logging.getLogger("combine")
 
@@ -71,6 +73,7 @@ def main(argv=None):
         first = next(iter(parts.values()))[1]
         for name, (_, manifest) in parts.items():
             differ = [k for k in SHARED if manifest[k] != first[k]]
+            differ += [k for k in SLIM if manifest.get(k) != first.get(k)]
             if differ:
                 raise RuntimeError(f"{name} differs from the other parts in {differ}")
         folds_path = args.folds.expanduser().resolve()
@@ -116,6 +119,7 @@ def main(argv=None):
     write_json(out / loader.COMBINED_SETTINGS, {
         "kind": "combined", "complete": complete, "missing_patients": missing,
         "incomplete_parts": incomplete, **{k: first[k] for k in SHARED},
+        **{k: first.get(k) for k in SLIM},
         "parts": {name: {"path": os.path.relpath(folder, out), "subset": m["subset"],
                          "manifest_sha256": sha256_file(folder / loader.PACKAGE_MANIFEST),
                          "modeling_sha256": m["files"]["modeling_patches.csv"]["sha256"]}
