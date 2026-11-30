@@ -5,6 +5,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
+import shutil
+from alternative_models.jobs import publish_from_runai as publisher
 from alternative_models.jobs.capture_live_scripts import capture
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -39,5 +42,28 @@ class Publication(unittest.TestCase):
   self.assertIn('--workers 0',text)
   self.assertIn('-catalog-v1',text)
   self.assertNotIn('standard suspend',text)
+
+
+ def test_publisher_pushes_and_verifies_both_refs_without_job_commands(self):
+  with tempfile.TemporaryDirectory() as d:
+   base=Path(d);seed=base/'gbm-mgmt-wsi-alternative-models';seed.mkdir()
+   def git(*args):return subprocess.check_output(['git',*map(str,args)],cwd=seed,stderr=subprocess.DEVNULL,text=True).strip()
+   git('init','-b','seed');git('config','user.name','Test');git('config','user.email','test@example.invalid')
+   (seed/'README.md').write_text('base\n');git('add','.');git('commit','-m','base');ancestor=git('rev-parse','HEAD')
+   target=seed/'alternative_models/jobs';target.mkdir(parents=True)
+   shutil.copyfile(JOBS/'capture_live_scripts.py',target/'capture_live_scripts.py')
+   (target/'source_manifest.json').write_text('{"files": []}\n')
+   git('add','.');git('commit','-m','catalog')
+   git('branch',publisher.CATALOG);git('branch',publisher.RESUME)
+   bundle=base/'publication.bundle';git('bundle','create',bundle,publisher.CATALOG,publisher.RESUME,'^'+ancestor)
+   remote=base/'remote.git';git('init','--bare',remote)
+   tools=base/'bin';tools.mkdir();gh=tools/'gh';gh.write_text('#!/bin/sh\nexit 0\n');gh.chmod(0o755)
+   with patch.object(publisher,'REMOTE',str(remote)):
+    publisher.publish(base,bundle)
+    publisher.publish(base,bundle)
+   receipt=json.loads((base/'experiments/alternative-models/publication/training-job-push-receipt.json').read_text())
+   self.assertEqual(set(receipt['branches']),{'refs/heads/'+publisher.CATALOG,'refs/heads/'+publisher.RESUME})
+   self.assertFalse(receipt['jobs_modified'])
+   self.assertEqual(git('branch','--show-current'),'seed')
 
 if __name__=='__main__':unittest.main()

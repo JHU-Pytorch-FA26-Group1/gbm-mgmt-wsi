@@ -40,3 +40,7 @@ The scientific implementation of our patch trainer is [patch_level](../patch_lev
 New jobs may use [patch/run_job.sh](patch/run_job.sh) from a clean persistent checkout of this branch. It uses workers=0, defaults to 0.5 GPU, creates separate `-catalog-v1` output roots and does not resume or replace the existing run. Its real-data CUDA smoke and CV execute only after an explicit `submit` command. Swin is a planned workflow until run and evaluated.
 
 Publishing from RunAI can also capture actual allowlisted local/recorded launcher scripts with [capture_live_scripts.py](capture_live_scripts.py). Capture only collects code, not checkpoints, patient outputs, tokens, authentication configs, data or environments. Its generated manifest records missing files rather than inventing evidence. Inspect it to reconcile this catalog with the live filesystem.
+
+## Publication and checks
+
+[Validation record](VALIDATION.md). `publish_from_runai.py` uses the saved GitHub CLI login, creates an independent publication checkout, captures allowlisted actual RunAI scripts, pushes the catalog and attention-recovery branches atomically without force, and verifies both remote commit IDs. It performs no training, submission, suspension or deletion. The bundle delivery includes the exact invocation. Existing owner code on main stays on main; historical workflows link to their pinned versions rather than silently overwriting those owners.

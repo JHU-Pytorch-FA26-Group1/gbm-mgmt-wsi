@@ -31,8 +31,16 @@ def publish(base, bundle):
  work=base/'experiments/alternative-models/publication/training-job-catalog'
  if not work.exists():
   work.parent.mkdir(parents=True,exist_ok=True)
-  run(['git','clone','--branch',CATALOG,str(bundle),str(work)],env=env)
+  source=base/'gbm-mgmt-wsi-alternative-models'
+  if source.is_dir():
+   run(['git','clone','--no-hardlinks','--no-checkout',str(source),str(work)],env=env)
+  else:
+   run(['git','clone','--filter=blob:none','--no-checkout',REMOTE,str(work)],env=env)
   run(['git','remote','set-url','origin',REMOTE],cwd=work,env=env)
+  run(['git','checkout','--detach','HEAD'],cwd=work,env=env)
+  run(['git','bundle','verify',str(bundle)],cwd=work,env=env)
+  run(['git','fetch',str(bundle),'refs/heads/'+CATALOG+':refs/heads/'+CATALOG],cwd=work,env=env)
+  run(['git','checkout',CATALOG],cwd=work,env=env)
  else:
   if run(['git','remote','get-url','origin'],cwd=work,capture=True,env=env)!=REMOTE:
    raise RuntimeError('Existing publication checkout has an unexpected remote')
