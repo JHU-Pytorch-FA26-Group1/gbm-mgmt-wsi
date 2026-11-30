@@ -1,8 +1,10 @@
 """One training run on one validation fold, or the final fit: the files it leaves behind.
 
-A run folder holds metrics.csv (one row per epoch), predictions.csv (the validation patients, or
-CPTAC for the final fit) and run_record.json. The final fit (fold "final") trains on every TCGA
-patient for the configured number of epochs, with no validation and no early stopping.
+A run folder holds metrics.csv (one row per epoch), predictions.csv (the held-out fold's patients,
+or CPTAC for the final fit) and run_record.json. The final fit (fold "final") trains on every TCGA
+patient for the configured number of epochs, with no validation and no early stopping. Folds come
+from the fold file in the config (`folds_csv`), not the package's own fold column. Tile models
+(`model_kind: tile`) run in training/tile_run.py.
 """
 import csv
 import json
@@ -20,16 +22,38 @@ from torch.utils.data import DataLoader
 import loader
 from common import read_folds, sha256_file
 from training import config, data, evaluate, labels as label_tools, models, tracking, train
+from training import metrics as metric_tools
 
-METRIC_FIELDS = ("stage", "epoch", "train_loss", "validation_loss", "train_seconds",
-                 "validation_seconds", "peak_memory_mb")
+METRIC_FIELDS = ("stage", "epoch", "train_loss", "validation_loss", "validation_auroc",
+                 "train_seconds", "validation_seconds", "peak_memory_mb")
 PREDICTION_FIELDS = ("patient_id", "fold", "label", "score")
 CHECKPOINT_FILE = "model.pt"
 
 
+def assign_folds(tiles, folds):
+    """(tiles with `fold` from the fold map, patients whose fold differs from the package's).
+
+    `folds` is read_folds output; every packaged patient must be in it.
+    """
+    keys = list(zip(tiles["source"], tiles["patient_id"]))
+    missing = sorted({patient for source, patient in keys if (source, patient) not in folds})
+    if missing:
+        raise RuntimeError(f"{len(missing)} packaged patients have no fold, e.g. {missing[:3]}")
+    assigned = [folds[key] for key in keys]
+    moved = sorted(set(tiles.loc[tiles["fold"].astype(str).to_numpy() != np.array(assigned),
+                                 "patient_id"]))
+    return tiles.assign(fold=assigned), moved
+
+
 def read_tiles(settings):
-    """The package's modeling list, checked; stops if a pool limit is above any patient's tiles."""
+    """The package's modeling list with folds from `folds_csv`, checked; stops if a pool limit is
+    above any patient's tiles, or if per-fold Macenko tiles were chosen for other folds."""
     tiles = loader.load_modeling(config.repo_path(settings["package_dir"]))
+    tiles, moved = assign_folds(tiles, read_folds(config.repo_path(settings["folds_csv"])))
+    if (moved and settings["stain_method"] == "macenko"
+            and settings["macenko_reference_file"] is None):
+        raise RuntimeError(f"{len(moved)} patients change fold: the per-fold Macenko reference "
+                           "tiles were chosen for the package's folds; use a reference file")
     config.check_pool_limits(settings, data.tiles_per_patient(tiles))
     return tiles
 
@@ -73,10 +97,18 @@ def normalizer_from_reference(path):
 
 
 def build_normalizer(settings, fold, tiles, reader, run_dir):
-    """(Macenko normalizer, its record) for `fold`, fitted on the configured reference tile.
+    """(stain normalizer, its record) for `fold`: Vahadane from its file, or Macenko fitted on the
+    configured reference.
 
-    A smoke run with no configured reference takes the first TCGA training tile and records it.
+    A smoke run with no configured Macenko reference takes the first TCGA training tile and
+    records it.
     """
+    if settings["stain_method"] == "vahadane":
+        from training import stain  # pylint: disable=import-outside-toplevel
+        normalizer, record = stain.load(config.repo_path(settings["vahadane_file"]),
+                                        set(tiles["slide_id"]))
+        return normalizer, {"fold": fold, "method": "vahadane", **record,
+                            "failure_log": str(Path(run_dir) / "normalization_failures.csv")}
     if settings["macenko_reference_file"] is not None:
         normalizer, record = normalizer_from_reference(
             config.repo_path(settings["macenko_reference_file"]))
@@ -140,7 +172,7 @@ def make_scheduler(settings, optimizer):
 def run_stage(model, stage, index, context):
     """Train one stage (the final fit runs a fixed epoch count); return its best epoch."""
     settings, groups, labels = context["settings"], context["groups"], context["labels"]
-    optimizer = torch.optim.Adam(model.parameters(), lr=stage["learning_rate"])
+    optimizer = train.make_optimizer(settings, model, stage["learning_rate"])
     scheduler = make_scheduler(settings, optimizer)
     weight = (label_tools.methylated_weight(labels, groups["train"])
               if stage["class_weighted"] else None)
@@ -164,15 +196,17 @@ def run_stage(model, stage, index, context):
                                 context["pipeline"], device=context["device"],
                                 num_workers=settings["num_workers"])
         loss = train.validation_loss(rows, labels, loss_fn)
-        record_epoch(context, (index + 1, pending["epoch"], pending["train_loss"], loss,
+        auroc = metric_tools.auroc([labels[patient] for patient, _, _ in rows],
+                                   [probability for _, _, probability in rows])
+        record_epoch(context, (index + 1, pending["epoch"], pending["train_loss"], loss, auroc,
                                round(pending["train_seconds"], 1),
                                round(time.perf_counter() - started, 1),
                                peak_memory_mb(context["device"])))
-        return loss
+        return -auroc if settings["early_stopping_metric"] == "auroc" else loss
 
-    if context["final"]:
+    if context["final"] or not groups["validation"]:
         train.fit_fixed(stage["epochs"], run_epoch, lambda epoch, loss: record_epoch(
-            context, (index + 1, epoch, loss, "", round(pending["train_seconds"], 1), "",
+            context, (index + 1, epoch, loss, "", "", round(pending["train_seconds"], 1), "",
                       peak_memory_mb(context["device"]))))
         save_checkpoint(model, context["run_dir"])
         return stage["epochs"]
@@ -195,9 +229,9 @@ def save_checkpoint(model, run_dir):
 
 
 def write_predictions(model, fold, context):
-    """Score the validation patients (CPTAC for the final fit), pool capped by the eval cap."""
+    """Score the held-out fold (CPTAC for the final fit), pool capped by the eval cap."""
     settings, labels = context["settings"], context["labels"]
-    patients = context["groups"]["external" if fold == "final" else "validation"]
+    patients = context["groups"]["external" if fold == "final" else "test"]
     rows = evaluate.predict(model, context["tiles"], patients, settings,
                             context["pipeline"], device=context["device"],
                             num_workers=settings["num_workers"])
@@ -206,19 +240,40 @@ def write_predictions(model, fold, context):
                    (patient, fold, labels[patient], probability))
 
 
-def run_fold(settings, record, fold, run_dir, device="cpu"):  # pylint: disable=too-many-locals
-    """Train the real-only condition on validation fold `fold` and write the run folder."""
-    if settings["mixed_precision"]:
-        raise RuntimeError("mixed_precision is not implemented; set it to false")
+def split_for_run(settings, fold):
+    """(tiles with roles, patient groups, labels) for `fold`, as the config sets validation."""
     if fold == "final" and settings["smoke_train_on_validation"]:
         raise RuntimeError("the final fit has no validation patients to smoke on")
+    labels = label_tools.read_labels(settings)
+    label_tools.check_against_folds(labels, read_folds(config.repo_path(settings["folds_csv"])))
+    tiles, groups = data.split_patients(read_tiles(settings), fold,
+                                        settings["smoke_train_on_validation"],
+                                        settings["validation_patients"],
+                                        fraction=settings["inner_validation_fraction"],
+                                        labels=labels, seed=settings["seed"])
+    return tiles, groups, labels
+
+
+def validation_facts(settings, fold):
+    """What the run record says about how the epoch (and any cutoff) was chosen."""
+    mode = "fixed" if fold == "final" else settings["validation_patients"]
+    return {"validation_patients": mode,
+            "inner_validation_fraction": settings["inner_validation_fraction"],
+            "selection_on_held_out_fold": mode == "held_out",
+            "folds_csv_sha256": sha256_file(config.repo_path(settings["folds_csv"]))}
+
+
+def run_fold(settings, record, fold, run_dir, device="cpu"):  # pylint: disable=too-many-locals
+    """Train the real-only condition on validation fold `fold` and write the run folder."""
+    if settings["model_kind"] == "tile":
+        from training import tile_run  # pylint: disable=import-outside-toplevel
+        return tile_run.run_fold(settings, record, fold, run_dir, device)
+    if settings["mixed_precision"]:
+        raise RuntimeError("mixed_precision is not implemented for bag models; set it to false")
     run_dir = Path(run_dir)
     started = time.perf_counter()
     torch.manual_seed(settings["seed"])
-    tiles, groups = data.split_patients(read_tiles(settings), fold,
-                                        settings["smoke_train_on_validation"])
-    labels = label_tools.read_labels(settings)
-    label_tools.check_against_folds(labels, read_folds(config.repo_path(settings["folds_csv"])))
+    tiles, groups, labels = split_for_run(settings, fold)
     run_dir.mkdir(parents=True, exist_ok=False)
     package = config.repo_path(settings["package_dir"])
     plain = data.TilePipeline(package, settings)
@@ -247,6 +302,7 @@ def run_fold(settings, record, fold, run_dir, device="cpu"):  # pylint: disable=
                                          "checkpoint": checkpoint,
                                          "patients": {role: len(p) for role, p in groups.items()},
                                          "normalizer": normalizer_record,
+                                         **validation_facts(settings, fold),
                                          "seconds": round(time.perf_counter() - started, 1)})
     finally:
         tracking.finish(context["wandb"], failed=sys.exc_info()[0] is not None)

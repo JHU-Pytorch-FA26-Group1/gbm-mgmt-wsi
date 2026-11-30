@@ -8,7 +8,8 @@ from torch import nn
 
 from training import models
 
-SETTINGS = {"attention_hidden": 8, "attention_dropout": 0.0}
+SETTINGS = {"attention_hidden": 8, "attention_dropout": 0.0, "input_size": None,
+            "model_kind": "bag"}
 
 
 def test_attention_sums_to_one_over_each_patients_own_tiles():

@@ -21,6 +21,8 @@ crop_scale: null                           # start (Experiment C, team chat Nov 
 color_jitter: null                         # start (Experiment C, team chat Nov 18); null = off; else brightness, contrast and
                                            # saturation each scaled by a factor in 1 +- this (0-1), after Macenko
 smoke_train_on_validation: false           # true = pipeline smoke run; its run record is marked invalid for results
+stain_method: macenko                      # macenko, or vahadane (one source matrix per slide, `training.run vahadane-fit`)
+vahadane_file: null                        # vahadane only: the .npz the fit wrote
 macenko_reference_file: configs/macenko/cohort_tcga_start.npz   # team (Nov 22): one static reference for all data;
                                            # start: TCGA A+B, 100 tiles per patient (`training.run cohort-reference`),
                                            # Couger's rebuild replaces it; null = a tile per fold, below
@@ -32,16 +34,31 @@ macenko_reference_patch_ids:               # per fold ("0".."4", "final"); a smo
   "4": TCGA_610b97f31266a1c9_16352_17024
 
 # --- model ---
+model_kind: bag                            # bag = attention pooling over a patient's tiles; tile = one logit per tile (He et al. 2024)
+input_size: null                           # null = tiles as packaged (224); else resized (bicubic) before the backbone
+label_smoothing: 0.0                       # targets moved this / 2 toward 0.5 (tile models)
+tile_batch_size: null                      # tile models only: tiles per step
+tiles_per_class_per_epoch: null            # tile models only: tiles drawn from each class per epoch
+tile_sampling: null                        # tile models only: class (uniform over a class's tiles) or patient (even over its patients)
+aggregation: null                          # tile models only: he_weighted (weights |p - 0.5|) or mean, for the patient score
 attention_hidden: 128                      # start
 attention_dropout: 0.0                     # start
 
 # --- optimization ---
-optimizer: adam                            # class (Sep 16 office hours); the only accepted value
+optimizer: adam                            # class (Sep 16 office hours); adamw is for the tile model (configs/he2024.yaml)
+weight_decay: 0.0                          # adamw only; adam takes 0
 patients_per_update: 1                     # start; set by GPU memory at the smoke run
 mixed_precision: false                     # start
 scheduler: none                            # proposal 3.5: each rate fixed within its stage; step is the class expectation
+warmup_epochs: null                        # warmup_cosine only (tile models): epochs of linear warmup
+min_learning_rate: null                    # warmup_cosine only: the rate the cosine ends at
 scheduler_step_size: null                  # epochs between decays, needed when scheduler is step
 scheduler_gamma: null                      # decay factor, needed when scheduler is step
+validation_patients: held_out              # who picks the epoch (and the tile model's cutoff): held_out = the held-out fold
+                                           # itself, as the runs so far (optimistic); inner = a share of each class of the
+                                           # training folds; none = a fixed epoch count, the last epoch kept
+inner_validation_fraction: null            # inner only: the share of each class (0-1)
+early_stopping_metric: loss                # loss or auroc (patient-level) on the validation patients
 early_stopping_patience: 5                 # class (Oct 7 office hours); null runs every epoch of the stage
 validation_tiles_per_patient: null         # tuning-time validation pool; null = every packaged tile (proposal 3.4)
 

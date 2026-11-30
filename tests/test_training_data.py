@@ -86,9 +86,11 @@ def test_roles_for_a_fold_and_for_the_final_fit(package):
     """Validation is the fold's patients; the final fit trains on every TCGA patient."""
     _, tiles = package
     _, groups = data.split_patients(tiles, 1)
-    assert groups == {"train": ["T1", "T3"], "validation": ["T2"], "external": ["C1"]}
+    assert groups == {"train": ["T1", "T3"], "validation": ["T2"], "test": ["T2"],
+                      "external": ["C1"]}
     _, groups = data.split_patients(tiles, "final")
-    assert groups == {"train": ["T1", "T2", "T3"], "validation": [], "external": ["C1"]}
+    assert groups == {"train": ["T1", "T2", "T3"], "validation": [], "test": [],
+                      "external": ["C1"]}
 
 
 def test_smoke_run_trains_on_the_validation_patients_and_still_validates_on_them(package):

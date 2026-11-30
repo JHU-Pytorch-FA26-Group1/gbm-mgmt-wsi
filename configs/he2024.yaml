@@ -1,0 +1,79 @@
+# He et al. 2024 "whole tissue" reproduction: Swin V2-T scores each tile, a weighted average scores the patient.
+# Every key of configs/train.yaml is here; the comments below name what changed and where it comes from. Use with
+# python -m training.run train --config configs/he2024.yaml --backbone swin_v2_t --fold N
+# A comment names where a decision comes from: He et al. 2024, mmpretrain (its swinv2-tiny 256 px config), a dated
+# decision, or start (a starting point with no source, to be tuned). Keys with no comment change are as in train.yaml.
+
+# --- data ---
+package_dir: data/packages/AB_qc-v5        # both halves (combined package)
+folds_csv: manifests/patient_folds.csv
+labels_csv: manifests/patient_labels.csv
+label_id_column: patient_id
+label_status_column: mgmt_status
+label_methylated_value: Methylated
+label_unmethylated_value: Unmethylated
+seed: 0                                    # same for both models (proposal 3.4); the loader's default
+tiles_per_bag: 64                          # proposal 3.4
+max_tiles_per_patient: null                # training pool; null = every packaged tile. Must not exceed the largest
+                                           # packaged count for any patient (checked when the package is read)
+max_eval_tiles_per_patient: null           # evaluation pool; null = every packaged tile (proposal 3.4)
+jpeg_quality: null                         # null = lossless as packaged; 1-100 re-encodes each tile as JPEG in memory
+crop_scale: null                           # start (Experiment C, team chat Nov 18); null = no crop; else the smallest fraction of
+                                           # the tile's area a random crop keeps (0-1), resized back to the tile
+color_jitter: null                         # start (Experiment C, team chat Nov 18); null = off; else brightness, contrast and
+                                           # saturation each scaled by a factor in 1 +- this (0-1), after Macenko
+smoke_train_on_validation: false           # true = pipeline smoke run; its run record is marked invalid for results
+stain_method: vahadane                     # He et al. 2024: Vahadane
+vahadane_file: configs/vahadane/ab_qc-v5.npz# written by `training.run vahadane-fit`
+macenko_reference_file: configs/macenko/cohort_tcga_start.npz   # team (Nov 22): one static reference for all data;
+                                           # start: TCGA A+B, 100 tiles per patient (`training.run cohort-reference`),
+                                           # Couger's rebuild replaces it; null = a tile per fold, below
+macenko_reference_patch_ids:               # per fold ("0".."4", "final"); a smoke run with no entry picks one itself
+  "0": TCGA_17912b19589d4ddb_29568_26880   # start: seeded random draw (python -m training.run references), not screened;
+  "1": TCGA_4f512c9ffcce4e9e_32928_14336   # repeat results once the team decides how the reference is chosen
+  "2": TCGA_905f0a6b361a8043_14784_38304
+  "3": TCGA_9e70b5feed8ac138_48608_21952
+  "4": TCGA_610b97f31266a1c9_16352_17024
+
+# --- model ---
+model_kind: tile                           # He et al. 2024: patch-level labels, no attention pooling
+input_size: 256                            # Swin V2-T ImageNet weights are 256 px (torchvision crop_size); tiles stay 224 px of tissue
+label_smoothing: 0.0                       # targets moved this / 2 toward 0.5 (tile models)
+tile_batch_size: 148                       # He et al. 2024
+tiles_per_class_per_epoch: 20000           # start; He et al. 2024 used 100,000 per class for 500 epochs
+tile_sampling: class                       # He et al. 2024 balanced classes only; patient is the planned variant
+aggregation: he_weighted                   # He et al. 2024: weights |p - 0.5| / sum |p - 0.5|
+attention_hidden: 128                      # start
+attention_dropout: 0.0                     # start
+
+# --- optimization ---
+optimizer: adamw                           # not reported for He et al.'s classifier; mmpretrain swinv2-tiny schedule
+weight_decay: 0.05                         # mmpretrain swin schedule; none on 1-D parameters
+patients_per_update: 1                     # start; set by GPU memory at the smoke run
+mixed_precision: true                      # start; float16 on a T4, bfloat16 on an L4 or newer
+scheduler: warmup_cosine                   # mmpretrain swin schedule: linear warmup, then cosine
+warmup_epochs: 2                           # start (mmpretrain: 20 of 300 epochs)
+min_learning_rate: 1.0e-5                  # mmpretrain swin schedule eta_min
+scheduler_step_size: null                  # epochs between decays, needed when scheduler is step
+scheduler_gamma: null                      # decay factor, needed when scheduler is step
+validation_patients: inner                 # Nov 29 decision: the held-out fold is only scored
+                                           # itself, as the runs so far (optimistic); inner = a share of each class of the
+                                           # training folds; none = a fixed epoch count, the last epoch kept
+inner_validation_fraction: 0.2             # start
+early_stopping_metric: auroc               # patient AUROC on the inner validation patients
+early_stopping_patience: 5                 # class (Oct 7 office hours); null runs every epoch of the stage
+validation_tiles_per_patient: 256          # start; per-epoch validation pool, the held-out fold is scored on every tile
+
+num_workers: 0                             # start; data-loading processes, kept alive between epochs when above 0
+
+# One entry per stage: learning_rate and epochs are starting points (proposal 3.5 tunes the rate on TCGA
+# validation; epochs is the cap when early stopping is on); class_weighted follows proposal 3.5.
+stages_real:
+  - {learning_rate: 1.45e-4, epochs: 30, class_weighted: false}   # rate: mmpretrain 5e-4 x batch / 512; epochs: start
+stages_synthetic:                          # stage 1 on synthetic bags, stage 2 on real (proposal 3.5); not read yet
+  - {learning_rate: 1.0e-5, epochs: 50, class_weighted: true}
+  - {learning_rate: 1.0e-5, epochs: 50, class_weighted: true}
+
+# --- outputs ---
+output_dir: data/runs                      # inside the ignored data/ folder
+wandb_project: null                        # proposal 3.7; null = off; a name logs runs to W&B when WANDB_API_KEY is set

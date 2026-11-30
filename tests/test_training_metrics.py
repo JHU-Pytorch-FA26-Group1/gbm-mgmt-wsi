@@ -8,7 +8,8 @@ def test_thresholded_metrics_on_a_hand_counted_case():
     """tp 1, fp 1, fn 1, tn 2 at a threshold of 0.5."""
     result = metrics.threshold_metrics([1, 1, 0, 0, 0], [0.9, 0.2, 0.8, 0.1, 0.1], 0.5)
     assert result == pytest.approx({"balanced_accuracy": (0.5 + 2 / 3) / 2, "f1": 0.5,
-                                    "recall_methylated": 0.5, "recall_unmethylated": 2 / 3})
+                                    "precision": 0.5, "recall_methylated": 0.5,
+                                    "recall_unmethylated": 2 / 3})
 
 
 def test_balanced_accuracy_ignores_the_class_sizes():

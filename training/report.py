@@ -43,15 +43,19 @@ def auroc(predictions):
 def out_of_fold(run_dirs, tiles):
     """Every TCGA patient's score from the run that held them out, as one table.
 
-    `run_dirs` is {fold 0 to 4: run folder}; `tiles` is the package's modeling table, which fixes
-    the patients each fold must hold. Stops on a missing fold, a run that is not valid for results,
-    or patients that differ from the table.
+    `run_dirs` is {fold 0 to 4: run folder}; `tiles` is the modeling table with the runs' folds
+    (experiment.read_tiles(settings)), which fixes the patients each fold must hold. Stops on a
+    missing fold, a run that is not valid for results, runs made with different fold files, or
+    patients that differ from the table.
     """
     if sorted(run_dirs) != list(range(5)):
         raise ValueError(f"need one run for each of folds 0 to 4, got {sorted(run_dirs)}")
-    parts = []
+    parts, fold_files = [], set()
     for fold, run_dir in sorted(run_dirs.items()):
         record = json.loads((Path(run_dir) / "run_record.json").read_text(encoding="utf-8"))
+        fold_files.add(record.get("folds_csv_sha256"))
+        if len(fold_files) > 1:
+            raise ValueError(f"fold {fold} run used another fold file: {run_dir}")
         predictions = pd.read_csv(Path(run_dir) / "predictions.csv")
         if not record["valid_for_results"]:
             raise ValueError(f"fold {fold} run is not valid for results: {run_dir}")
@@ -75,19 +79,38 @@ def out_of_fold_summary(pooled, threshold=None):
     return summary
 
 
+def cutoff_metrics(pooled):
+    """Thresholded metrics on pooled predictions, each patient at its own run's `cutoff`."""
+    return metric_tools.threshold_metrics(pooled["label"], pooled["score"],
+                                          pooled["cutoff"].to_numpy())
+
+
+def best_row(metrics, record):
+    """The metrics row of the epoch the run kept: the last stage's best epoch in the record; for an
+    older record, the lowest validation loss; with no validation, the last row."""
+    kept = record.get("best_epochs")
+    if kept:
+        match = metrics[(metrics["stage"] == len(kept)) & (metrics["epoch"] == kept[-1])]
+        if len(match) == 1:
+            return match.iloc[0]
+    losses = pd.to_numeric(metrics["validation_loss"], errors="coerce")
+    return metrics.loc[losses.idxmin()] if losses.notna().any() else metrics.iloc[-1]
+
+
 def summarize(runs):
     """One row per run ({name: run folder}): best validation loss and epoch, AUROC, time, memory."""
     rows = []
     for name, run_dir in runs.items():
         run = load_run(run_dir)
         metrics = run["metrics"]
-        best = metrics.loc[metrics["validation_loss"].idxmin()]
+        best = best_row(metrics, run["record"])
         rows.append({"run": name, "valid_for_results": run["record"]["valid_for_results"],
                      "best_validation_loss": best["validation_loss"], "best_epoch": best["epoch"],
                      "epochs_run": len(metrics), "validation_patients": len(run["predictions"]),
                      "auroc": auroc(run["predictions"]),
-                     "seconds_per_epoch": (metrics["train_seconds"]
-                                           + metrics["validation_seconds"]).mean(),
+                     "seconds_per_epoch": (pd.to_numeric(metrics["train_seconds"])
+                                           + pd.to_numeric(metrics["validation_seconds"],
+                                                           errors="coerce").fillna(0)).mean(),
                      "peak_memory_mb": pd.to_numeric(metrics["peak_memory_mb"],
                                                      errors="coerce").max()})
     return pd.DataFrame(rows)

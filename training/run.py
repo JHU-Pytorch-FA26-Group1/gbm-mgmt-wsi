@@ -5,6 +5,8 @@
     python -m training.run cohort-reference --package FOLDER --out FILE.npz
     python -m training.run train --backbone swin_v2_t --fold 0 [--set key=value ...]
     python -m training.run train --backbone swin_v2_t --fold final [--set key=value ...]
+    python -m training.run vahadane-fit --package FOLDER --out FILE.npz [--workers N]
+    python -m training.run benchmark --config configs/he2024.yaml --backbone swin_v2_t --device cuda
 
 Exit codes: 0 done, 1 problems found, 2 setup or usage problem.
 """
@@ -94,6 +96,41 @@ def cohort_reference(args):
     return 0
 
 
+def vahadane_fit(args):
+    """Fit the Vahadane target and one source per slide, and save them; return the exit code."""
+    # pylint: disable=import-outside-toplevel
+    from training import stain
+    try:
+        package = Path(args.package).expanduser()
+        tiles = loader.load_modeling(package)
+        target, target_max_c, slides, facts = stain.fit_package(
+            tiles, package, seed=args.seed, per_slide=args.per_slide,
+            target_tiles=args.target_tiles, workers=args.workers)
+        stain.save(Path(args.out).expanduser(), target, target_max_c, slides,
+                   {**facts, "package": package.name,
+                    "modeling_sha256": loader.sha256_file(package / "modeling_patches.csv")})
+    except (RuntimeError, ValueError, OSError) as error:
+        print(f"cannot fit Vahadane: {error}", file=sys.stderr)
+        return 2
+    print(f"{facts['slides']} slides, target from {facts['target_patients']} patients "
+          f"-> {args.out}")
+    return 0
+
+
+def benchmark(args):
+    """Print how fast the tile model's loader and GPU step run; return the exit code."""
+    # pylint: disable=import-outside-toplevel
+    import json
+    from training import benchmark as timer, config
+    try:
+        settings, _ = config.load_config(args.config, args.backbone, args.overrides)
+        print(json.dumps(timer.run(settings, args.device, args.steps), indent=2))
+    except (RuntimeError, ValueError, OSError) as error:
+        print(f"cannot benchmark: {error}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv=None):
     """Run the chosen command and return its exit code."""
     parser = argparse.ArgumentParser(prog="python -m training.run",
@@ -121,7 +158,26 @@ def main(argv=None):
     references_parser = commands.add_parser("references",
                                             help="draw provisional Macenko references")
     references_parser.add_argument("--config", default=DEFAULT_TRAIN_CONFIG)
+    vahadane_parser = commands.add_parser("vahadane-fit",
+                                          help="fit Vahadane stains: a target and one per slide")
+    vahadane_parser.add_argument("--package", required=True, help="package or combined folder")
+    vahadane_parser.add_argument("--out", required=True, help="the .npz to write (.json beside it)")
+    vahadane_parser.add_argument("--per-slide", type=int, default=16)
+    vahadane_parser.add_argument("--target-tiles", type=int, default=64)
+    vahadane_parser.add_argument("--workers", type=int, default=0)
+    vahadane_parser.add_argument("--seed", type=int, default=0)
+    bench_parser = commands.add_parser("benchmark", help="time a tile model's loader and GPU step")
+    bench_parser.add_argument("--config", default=DEFAULT_TRAIN_CONFIG)
+    bench_parser.add_argument("--backbone", required=True, choices=["swin_v2_t", "convnext_v2_t"])
+    bench_parser.add_argument("--set", dest="overrides", action="append", default=[],
+                              metavar="KEY=VALUE", help="override a config key (YAML value)")
+    bench_parser.add_argument("--device", default="cpu")
+    bench_parser.add_argument("--steps", type=int, default=20)
     args = parser.parse_args(argv)
+    if args.command == "vahadane-fit":
+        return vahadane_fit(args)
+    if args.command == "benchmark":
+        return benchmark(args)
     if args.command == "references":
         return references(args)
     if args.command == "cohort-reference":

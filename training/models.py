@@ -1,8 +1,10 @@
-"""Attention-pooling model: a backbone embeds each tile, attention pools them to one logit."""
+"""Models: a bag model (attention pools a patient's tiles to one logit) and a tile model (one logit
+per tile, each tile labelled with its patient's status). Both put the same backbones first."""
 import importlib
 
 import torch
 from torch import nn
+from torch.nn import functional
 
 BACKBONE_MODULES = {"swin_v2_t": "training.backbones.swin",
                     "convnext_v2_t": "training.backbones.convnext"}
@@ -44,10 +46,46 @@ class BagModel(nn.Module):
         return self.pool(embeddings)
 
 
+class Resize(nn.Module):
+    """Bicubic resize of (n, 3, H, W) to (n, 3, size, size); tiles of that size pass unchanged.
+
+    Swin V2-T's ImageNet weights were trained at 256 px, the tiles are 224 px.
+    """
+
+    def __init__(self, size):
+        super().__init__()
+        self.size = size
+
+    def forward(self, tiles):
+        """(n, 3, H, W) -> (n, 3, size, size)."""
+        if tiles.shape[-2:] == (self.size, self.size):
+            return tiles
+        return functional.interpolate(tiles, size=(self.size, self.size), mode="bicubic",
+                                      align_corners=False)
+
+
+class TileModel(nn.Module):
+    """Backbone plus a linear layer: one logit per tile."""
+
+    def __init__(self, backbone, length):
+        super().__init__()
+        self.backbone = backbone
+        self.head = nn.Linear(length, 1)
+
+    def forward(self, tiles):
+        """(n, 3, H, W) -> logits (n,)."""
+        return self.head(self.backbone(tiles)).squeeze(-1)
+
+
 def build_model(settings, backbone, pretrained=True):
-    """The BagModel for the named backbone; `pretrained` downloads ImageNet weights on first use."""
+    """The model for the named backbone and `model_kind`; `pretrained` downloads ImageNet weights
+    on first use. With `input_size` set, tiles are resized to it before the backbone."""
     if backbone not in BACKBONE_MODULES:
         raise ValueError(f"unknown backbone {backbone!r}, "
                          f"expected one of {sorted(BACKBONE_MODULES)}")
     module, length = importlib.import_module(BACKBONE_MODULES[backbone]).build(settings, pretrained)
+    if settings["input_size"] is not None:
+        module = nn.Sequential(Resize(settings["input_size"]), module)
+    if settings["model_kind"] == "tile":
+        return TileModel(module, length)
     return BagModel(module, length, settings)

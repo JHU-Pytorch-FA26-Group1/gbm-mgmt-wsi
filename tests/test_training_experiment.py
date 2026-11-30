@@ -270,7 +270,7 @@ def test_the_final_fit_trains_on_every_tcga_patient_and_scores_cptac_only(setup,
     rows = read(run / "predictions.csv")
     assert [(r["patient_id"], r["fold"], r["label"]) for r in rows] == [("C1", "final", "1")]
     record = json.loads((run / "run_record.json").read_text(encoding="utf-8"))
-    assert record["patients"] == {"train": 3, "validation": 0, "external": 1}
+    assert record["patients"] == {"train": 3, "validation": 0, "test": 0, "external": 1}
 
 
 def test_the_final_fit_runs_every_configured_epoch_with_no_validation(setup, tmp_path,
@@ -497,7 +497,8 @@ def test_metrics_rows_hold_every_column_in_header_order(setup, tmp_path, monkeyp
     run = run_with(setup, tmp_path)
     assert read(run / "metrics.csv") == [
         {"stage": "1", "epoch": str(epoch), "train_loss": "0.25", "validation_loss": "0.75",
-         "train_seconds": "2.0", "validation_seconds": "2.0", "peak_memory_mb": "7.5"}
+         "validation_auroc": "nan", "train_seconds": "2.0", "validation_seconds": "2.0",
+         "peak_memory_mb": "7.5"}
         for epoch in (1, 2)]
 
 
@@ -582,7 +583,7 @@ def test_a_fold_run_trains_on_the_other_folds_and_predicts_only_the_validation_p
     assert body["valid_for_results"] is True
     assert body["fold"] == 1 and body["seed"] == settings["seed"] and body["config"] == record
     assert len(body["best_epochs"]) == 1 and body["best_epochs"][0] in (1, 2)
-    assert body["patients"] == {"train": 2, "validation": 1, "external": 1}
+    assert body["patients"] == {"train": 2, "validation": 1, "test": 1, "external": 1}
 
 
 def test_a_smoke_run_is_marked_invalid_for_results(setup, tmp_path):

@@ -9,7 +9,9 @@ import numpy as np
 
 
 def threshold_metrics(labels, scores, threshold):
-    """Balanced accuracy, F1 and recall per class when `score >= threshold` predicts methylated."""
+    """Balanced accuracy, F1, precision and recall per class when `score >= threshold` predicts
+    methylated. `threshold` may be one number or one per patient (each run's own cutoff).
+    Precision is NaN when no patient is called methylated."""
     labels = np.asarray(labels).astype(bool)
     if labels.all() or not labels.any():
         raise ValueError("recall per class needs both classes")
@@ -21,9 +23,35 @@ def threshold_metrics(labels, scores, threshold):
     recall_methylated = true_positive / (true_positive + false_negative)
     recall_unmethylated = true_negative / (true_negative + false_positive)
     denominator = 2 * true_positive + false_positive + false_negative
+    called = true_positive + false_positive
     return {"balanced_accuracy": (recall_methylated + recall_unmethylated) / 2,
             "f1": 2 * true_positive / denominator,
+            "precision": true_positive / called if called else float("nan"),
             "recall_methylated": recall_methylated, "recall_unmethylated": recall_unmethylated}
+
+
+def auroc(labels, scores):
+    """Area under the ROC curve, or NaN when only one class is present."""
+    from sklearn.metrics import roc_auc_score  # pylint: disable=import-outside-toplevel
+    labels = np.asarray(labels)
+    if len(set(labels.tolist())) < 2:
+        return float("nan")
+    return float(roc_auc_score(labels, scores))
+
+
+def youden_cutoff(labels, scores):
+    """The score that maximizes sensitivity + specificity - 1 (the highest such score on a tie).
+
+    Calling `score >= cutoff` methylated reproduces the chosen ROC point. Returns None when no
+    cutoff beats chance.
+    """
+    from sklearn.metrics import roc_curve  # pylint: disable=import-outside-toplevel
+    false_positive, true_positive, thresholds = roc_curve(labels, scores)
+    youden = true_positive - false_positive
+    best = int(np.argmax(youden))
+    if youden[best] <= 0 or not np.isfinite(thresholds[best]):
+        return None
+    return float(thresholds[best])
 
 
 def choose_threshold(labels, scores):
