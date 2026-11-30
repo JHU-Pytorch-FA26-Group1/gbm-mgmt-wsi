@@ -3,6 +3,7 @@
     python -m training.run verify --package data/packages/B_qc-v5
     python -m training.run references
     python -m training.run cohort-reference --package FOLDER --out FILE.npz
+    python -m training.run fold-references --package FOLDER --out-dir DIR [--name tcga]
     python -m training.run train --backbone swin_v2_t --fold 0 [--set key=value ...]
     python -m training.run train --backbone swin_v2_t --fold final [--set key=value ...]
 
@@ -94,6 +95,30 @@ def cohort_reference(args):
     return 0
 
 
+def fold_references(args):
+    """Build a stain reference per fold and final from training patients; return the exit code."""
+    # pylint: disable=import-outside-toplevel
+    from training import references as builder
+    try:
+        package = Path(args.package).expanduser()
+        out_dir = Path(args.out_dir).expanduser()
+        tiles = loader.load_modeling(package)
+        with loader.TileReader(package) as reader:
+            built = builder.build_fold_references(tiles, reader, args.seed, args.per_patient)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        digest = loader.sha256_file(package / "modeling_patches.csv")
+        for name, (he, max_c, facts) in built.items():
+            builder.save_cohort_reference(out_dir / f"{args.name}_fold{name}.npz", he, max_c,
+                                          {**facts, "modeling_sha256": digest})
+    except (RuntimeError, ValueError, OSError) as error:
+        print(f"cannot build the references: {error}", file=sys.stderr)
+        return 2
+    print("macenko_reference_files:")
+    for name in built:
+        print(f'  "{name}": {out_dir / f"{args.name}_fold{name}.npz"}')
+    return 0
+
+
 def main(argv=None):
     """Run the chosen command and return its exit code."""
     parser = argparse.ArgumentParser(prog="python -m training.run",
@@ -118,6 +143,13 @@ def main(argv=None):
     cohort_parser.add_argument("--sources", nargs="+", default=["TCGA"], choices=["TCGA", "CPTAC"])
     cohort_parser.add_argument("--per-patient", type=int, default=100)
     cohort_parser.add_argument("--seed", type=int, default=0)
+    folds_parser = commands.add_parser("fold-references",
+                                       help="build a stain reference per fold")
+    folds_parser.add_argument("--package", required=True, help="package or combined folder")
+    folds_parser.add_argument("--out-dir", required=True, help="folder for the .npz files")
+    folds_parser.add_argument("--name", default="tcga", help="file name prefix")
+    folds_parser.add_argument("--per-patient", type=int, default=100)
+    folds_parser.add_argument("--seed", type=int, default=0)
     references_parser = commands.add_parser("references",
                                             help="draw provisional Macenko references")
     references_parser.add_argument("--config", default=DEFAULT_TRAIN_CONFIG)
@@ -126,6 +158,8 @@ def main(argv=None):
         return references(args)
     if args.command == "cohort-reference":
         return cohort_reference(args)
+    if args.command == "fold-references":
+        return fold_references(args)
     if args.command == "train":
         return train(args)
     return verify(args.package)

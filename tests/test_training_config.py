@@ -196,3 +196,14 @@ def test_pool_limits_refuse_what_the_package_cannot_supply():
     settings["max_eval_tiles_per_patient"] = 1_000_000
     with pytest.raises(RuntimeError, match="max_eval_tiles_per_patient"):
         config.check_pool_limits(settings, counts)
+
+
+def test_per_fold_reference_files_replace_the_single_file_and_cannot_join_it():
+    """Two references at once would leave it unclear which one normalized the run."""
+    files = "macenko_reference_files={'0': 'a.npz', 'final': 'b.npz'}"
+    settings, _ = load(overrides=["macenko_reference_file=null", files])
+    assert settings["macenko_reference_files"] == {"0": "a.npz", "final": "b.npz"}
+    with pytest.raises(RuntimeError, match="bad config values"):
+        load(overrides=["macenko_reference_file=configs/ref.npz", files])
+    with pytest.raises(RuntimeError, match="bad config values"):
+        load(overrides=["macenko_reference_file=null", "macenko_reference_files={'9': 'a.npz'}"])

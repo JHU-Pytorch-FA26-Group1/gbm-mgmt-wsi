@@ -1,6 +1,7 @@
 """Regression tests for training/references.py."""
 import json
 from contextlib import nullcontext
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -70,10 +71,10 @@ H_TRUE = np.array([0.55, 0.75, 0.37]) / np.linalg.norm([0.55, 0.75, 0.37])
 E_TRUE = np.array([0.12, 0.83, 0.55]) / np.linalg.norm([0.12, 0.83, 0.55])
 
 
-def stained_tile(seed, hematoxylin=H_TRUE, eosin=E_TRUE, size=48):
-    """A tile of pure H and E stain at random concentrations, with a white margin."""
+def stained_tile(seed, hematoxylin=H_TRUE, eosin=E_TRUE, size=48, high=1.6):
+    """A tile of pure H and E stain at random concentrations up to `high`, with a white margin."""
     rng = np.random.default_rng(seed)
-    conc = rng.uniform(0.2, 1.6, (size, size, 2))
+    conc = rng.uniform(0.2, high, (size, size, 2))
     od = conc[..., :1] * hematoxylin + conc[..., 1:] * eosin
     rgb = (255 * np.exp(-od)).clip(0, 255).astype(np.uint8)
     rgb[:6] = 255
@@ -211,3 +212,71 @@ def test_a_cohort_reference_that_cannot_be_built_is_a_setup_problem(monkeypatch)
 
     monkeypatch.setattr(references, "build_cohort_reference", refuse)
     assert run.main(COMMAND) == 2
+
+
+def fold_reference_tiles():
+    """Five TCGA patients, one per fold, three tiles each; P0 (fold 0) is stained much harder."""
+    rows = [{"source": "TCGA", "patient_id": f"P{fold}", "fold": str(fold),
+             "patch_id": f"P{fold}_{n}"} for fold in range(5) for n in range(3)]
+    frame = pd.DataFrame(rows)
+    frame["patch_id"] = [f"{p}_{i}" for i, p in enumerate(frame["patient_id"])]
+    reader = SimpleNamespace(read=lambda row: stained_tile(
+        int(row["patch_id"].rsplit("_", 1)[1]), high=4.8 if row["patient_id"] == "P0" else 1.6))
+    return frame, reader
+
+
+def test_a_folds_reference_never_uses_that_folds_own_patients():
+    """P0's strong stain must shape every reference except the one for the fold P0 validates."""
+    tiles, reader = fold_reference_tiles()
+    built = references.build_fold_references(tiles, reader, seed=0, per_patient=3)
+    assert list(built) == ["0", "1", "2", "3", "4", "final"]
+    assert built["0"][1][0] == pytest.approx(1.6, rel=0.25)
+    assert built["1"][1][0] == pytest.approx(4.8, rel=0.25)
+    assert built["0"][2]["patients"] == 4 and built["0"][2]["held_out_fold"] == "0"
+    assert built["final"][2]["patients"] == 5 and built["final"][2]["held_out_fold"] is None
+
+
+def test_the_final_reference_is_the_cohort_reference_from_the_same_draw():
+    """Building per fold must not change the draw, so "final" repeats the cohort reference."""
+    tiles, reader = fold_reference_tiles()
+    he, max_c, _ = references.build_cohort_reference(tiles, reader, seed=0, per_patient=3)
+    final = references.build_fold_references(tiles, reader, seed=0, per_patient=3)["final"]
+    assert np.allclose(final[0], he) and np.allclose(final[1], max_c)
+
+
+FOLDS_COMMAND = ["fold-references", "--package", "p", "--out-dir", "refs", "--name", "x"]
+
+
+def test_the_fold_references_command_saves_each_file_and_prints_the_config_lines(
+        monkeypatch, capsys, tmp_path):
+    """One file per fold plus final, named after the prefix, and the config lines to paste."""
+    seen = {"saved": []}
+    fake_command_environment(monkeypatch, seen)
+    monkeypatch.setattr(references, "build_fold_references", lambda *args: {
+        name: ("he", "max_c", {"patients": 1}) for name in ("0", "final")})
+    monkeypatch.setattr(references, "save_cohort_reference",
+                        lambda *args: seen["saved"].append(args))
+    assert run.main(FOLDS_COMMAND[:4] + [str(tmp_path / "refs"), "--name", "x"]) == 0
+    assert [Path(args[0]).name for args in seen["saved"]] == ["x_fold0.npz", "x_foldfinal.npz"]
+    assert seen["saved"][0][3]["modeling_sha256"] == "h"
+    out = capsys.readouterr().out.splitlines()
+    assert out[0] == "macenko_reference_files:" and out[1].endswith('x_fold0.npz')
+
+
+def test_fold_references_that_cannot_be_built_are_a_setup_problem(monkeypatch):
+    """No fittable tile must exit 2, not print a traceback."""
+    fake_command_environment(monkeypatch, {})
+
+    def refuse(*unused):
+        raise RuntimeError("no tile")
+
+    monkeypatch.setattr(references, "build_fold_references", refuse)
+    assert run.main(FOLDS_COMMAND) == 2
+
+
+def test_a_fold_with_no_fittable_training_tile_is_an_error():
+    """Blank tiles leave no stain to fit: stop the build, do not write an empty reference."""
+    tiles, _ = fold_reference_tiles()
+    blank = SimpleNamespace(read=lambda row: np.full((48, 48, 3), 255, np.uint8))
+    with pytest.raises(RuntimeError, match="could be fitted"):
+        references.build_fold_references(tiles, blank, seed=0, per_patient=3)

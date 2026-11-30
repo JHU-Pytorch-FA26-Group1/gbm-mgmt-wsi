@@ -77,9 +77,12 @@ def build_normalizer(settings, fold, tiles, reader, run_dir):
 
     A smoke run with no configured reference takes the first TCGA training tile and records it.
     """
-    if settings["macenko_reference_file"] is not None:
-        normalizer, record = normalizer_from_reference(
-            config.repo_path(settings["macenko_reference_file"]))
+    per_fold = settings["macenko_reference_files"]
+    if per_fold or settings["macenko_reference_file"] is not None:
+        if per_fold and str(fold) not in per_fold:
+            raise RuntimeError(f"macenko_reference_files needs an entry for fold {fold}")
+        normalizer, record = normalizer_from_reference(config.repo_path(
+            per_fold[str(fold)] if per_fold else settings["macenko_reference_file"]))
         record = {"fold": fold, **record,
                   "failure_log": str(Path(run_dir) / "normalization_failures.csv")}
         return normalizer, record

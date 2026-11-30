@@ -27,6 +27,7 @@ FILE_KEYS = {
     "max_tiles_per_patient", "max_eval_tiles_per_patient", "jpeg_quality",
     "crop_scale", "color_jitter",
     "smoke_train_on_validation", "macenko_reference_patch_ids", "macenko_reference_file",
+    "macenko_reference_files",
     "attention_hidden", "attention_dropout", "optimizer", "patients_per_update", "mixed_precision",
     "scheduler",
     "scheduler_step_size", "scheduler_gamma", "early_stopping_patience",
@@ -89,6 +90,8 @@ CHECKS = {
     "smoke_train_on_validation": lambda v, s: _is_bool(v),
     "macenko_reference_patch_ids": lambda v, s: _is_reference_map(v),
     "macenko_reference_file": lambda v, s: v is None or _is_text(v),
+    "macenko_reference_files": lambda v, s: _is_reference_map(v) and not (
+        v and s["macenko_reference_file"] is not None),
     "attention_hidden": lambda v, s: is_int(v) and v >= 1,
     "attention_dropout": lambda v, s: is_num(v) and 0 <= v < 1,
     "optimizer": lambda v, s: v == "adam",

@@ -643,3 +643,24 @@ def test_a_run_that_fails_its_checks_leaves_no_run_folder(setup, tmp_path):
     with pytest.raises(OSError):
         experiment.run_fold(bad, record, 1, tmp_path / "run")
     assert not (tmp_path / "run").exists()
+
+
+def test_per_fold_reference_files_give_each_fold_its_own_reference(tmp_path, monkeypatch):
+    """Fold 0 takes its file, fold 3 its own, and a fold with no entry stops the run."""
+    first = save_reference(tmp_path / "f0.npz", max_c=(2.0, 1.2))
+    second = save_reference(tmp_path / "f3.npz", max_c=(3.0, 1.9))
+    settings, _ = config.load_config(
+        backbone="swin_v2_t",
+        overrides=["macenko_reference_file=null", "macenko_reference_patch_ids={}",
+                   f"macenko_reference_files={{'0': '{first}', '3': '{second}'}}"])
+
+    def refuse(*args):
+        raise AssertionError("a per-fold tile was fitted")
+
+    monkeypatch.setattr(experiment.loader, "fit_fold_normalizer", refuse)
+    for fold, expected in ((0, [2.0, 1.2]), (3, [3.0, 1.9])):
+        normalizer, record = experiment.build_normalizer(settings, fold, None, None, tmp_path)
+        assert normalizer.maxC_target.ravel().tolist() == pytest.approx(expected)
+        assert record["reference_file"] == Path(first if fold == 0 else second).name
+    with pytest.raises(RuntimeError, match="needs an entry for fold 1"):
+        experiment.build_normalizer(settings, 1, None, None, tmp_path)

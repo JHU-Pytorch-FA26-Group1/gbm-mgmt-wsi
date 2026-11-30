@@ -71,11 +71,11 @@ def _stain_and_tissue_od(rgb, extractor):
 
 
 def _collect(rows, reader, per_patient, seed):
-    """([stain matrix], [tissue OD sample], tiles that failed) over the sampled tiles of `rows`."""
+    """([stain matrix], [tissue OD sample], failed tiles, [patient per kept tile]) over `rows`."""
     from tiatoolbox.tools.stainextract import MacenkoExtractor  # pylint: disable=import-outside-toplevel
     extractor = MacenkoExtractor()
     pixel_rng = np.random.default_rng([seed, 1_000_000])   # apart from the tile draws
-    stains, pixels, failed = [], [], 0
+    stains, pixels, owners, failed = [], [], [], 0
     for row in _sampled_rows(rows, per_patient, seed):
         try:
             stain, od = _stain_and_tissue_od(reader.read(row), extractor)
@@ -84,7 +84,8 @@ def _collect(rows, reader, per_patient, seed):
             continue
         stains.append(stain)
         pixels.append(od[pixel_rng.permutation(len(od))[:REFERENCE_PIXELS_PER_TILE]])
-    return stains, pixels, failed
+        owners.append(row["patient_id"])
+    return stains, pixels, failed, owners
 
 
 def build_cohort_reference(tiles, reader, seed, per_patient=100, sources=("TCGA",)):
@@ -96,7 +97,7 @@ def build_cohort_reference(tiles, reader, seed, per_patient=100, sources=("TCGA"
     ref_max_C is the 99th percentile of the stain concentrations of tissue pixels under it.
     """
     rows = tiles[tiles["source"].isin(sources)]
-    stains, pixels, failed = _collect(rows, reader, per_patient, seed)
+    stains, pixels, failed, _ = _collect(rows, reader, per_patient, seed)
     if not stains:
         raise RuntimeError(f"no tile of {list(sources)} could be fitted")
     ref_he, ref_max_c = _reference_from(stains, np.vstack(pixels))
@@ -105,6 +106,39 @@ def build_cohort_reference(tiles, reader, seed, per_patient=100, sources=("TCGA"
              "tiles_failed": failed, "tissue_pixels": sum(len(p) for p in pixels),
              "stain_std_across_tiles": np.stack(stains).std(axis=0).tolist()}
     return ref_he, ref_max_c, facts
+
+
+def _reference_of(keep, stains, pixels, owners):
+    """(ref_HE, ref_max_C, facts) from the collected tiles at the positions in `keep`."""
+    mine = [stains[i] for i in keep]
+    ref_he, ref_max_c = _reference_from(mine, np.vstack([pixels[i] for i in keep]))
+    return ref_he, ref_max_c, {
+        "patients": len({owners[i] for i in keep}), "tiles_used": len(keep),
+        "tissue_pixels": sum(len(pixels[i]) for i in keep),
+        "stain_std_across_tiles": np.stack(mine).std(axis=0).tolist()}
+
+
+def build_fold_references(tiles, reader, seed, per_patient=100):
+    """{fold name: (ref_HE, ref_max_C, facts)} for "0" to "4" and "final".
+
+    Fold k's reference uses only the patients outside fold k, so a validation patient's stains never
+    shape the reference its own run normalizes with; "final" uses every patient. The tiles are drawn
+    and fitted once, the same draw as `build_cohort_reference`, then split by patient.
+    """
+    rows = tiles[tiles["source"] == "TCGA"]
+    stains, pixels, failed, owners = _collect(rows, reader, per_patient, seed)
+    fold_of = dict(zip(rows["patient_id"], rows["fold"].astype(str)))
+    out = {}
+    for name in ("0", "1", "2", "3", "4", "final"):
+        keep = [i for i, owner in enumerate(owners) if name == "final" or fold_of[owner] != name]
+        if not keep:
+            raise RuntimeError(f"no tile outside fold {name} could be fitted")
+        reference = _reference_of(keep, stains, pixels, owners)
+        out[name] = (*reference[:2], {
+            "sources": ["TCGA"], "seed": seed, "per_patient": per_patient,
+            "held_out_fold": None if name == "final" else name, "tiles_failed": failed,
+            **reference[2]})
+    return out
 
 
 def save_cohort_reference(path, ref_he, ref_max_c, facts):
