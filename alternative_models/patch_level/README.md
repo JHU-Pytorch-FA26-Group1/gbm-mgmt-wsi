@@ -87,13 +87,19 @@ training allocation, 4 CPUs and 16 GB CPU memory. It never starts another GPU
 trainer in the active attention workspace. Existing attention and generation
 jobs continue unchanged. Cluster quota may queue or reject the new request.
 
+The `native1` launcher repairs missing OpenCV/TIAToolbox OS-library dependencies
+inside the new worker container before the smoke. It checks actual imports,
+installs Ubuntu runtime libraries only if the import check fails, records their
+versions and requires a successful fresh-process import afterward. It does not
+install or replace any Python package in the shared training environment.
+
 The worker first runs a bounded, real-pixel, pretrained ConvNeXt smoke with the
 same batch size and both training stages. This checks image loading, CUDA memory,
 backpropagation, aggregation and checkpoint writing before the full job. Smoke
 outputs are explicitly invalid for scientific results. It has a 30 minute limit;
 if it fails or runs out of memory, full CV does not start. A successful smoke
 leads automatically to folds 0 through 4. Total worker timeout is 94 hours.
-Training never falls back silently to CPU. No packages are installed or changed.
+Training never falls back silently to CPU. Python packages remain unchanged.
 
 ```bash
 bash alternative_models/patch_level/job.sh preflight

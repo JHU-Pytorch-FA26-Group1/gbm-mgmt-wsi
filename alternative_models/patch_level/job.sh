@@ -39,7 +39,7 @@ case "$MODE" in
     # Only CPU metadata work before allocating a new GPU.
     invoke preflight --out "$OUT/preflight"
     git -C "$CODE" diff --exit-code HEAD
-    JOB="mgmt-he-patch-$TAG-v1"
+    JOB="mgmt-he-patch-$TAG-native1"
     RECORD="$OUT/runai/$(date -u +%Y%m%d-%H%M%S)"
     mkdir -p "$RECORD"
     runai cluster set runai-cluster1
@@ -64,6 +64,8 @@ case "$MODE" in
     exec > >(tee -a "$PATCH_RECORD/runtime.log") 2>&1
     exec 8>"$OUT/.worker.lock"
     flock -n 8 || { echo "Another patch worker is active"; exit 1; }
+    # The shared venv contains Python wheels, but fresh pods need their OS libraries.
+    timeout --kill-after=30s 10m bash "$CODE/alternative_models/patch_level/bootstrap_native.sh" "$PY" "$PATCH_RECORD"
     # Same declared batch size as CV, actual pretrained weights and real pixels;
     # smoke patient/tile limits and two epochs make it invalid for scientific results.
     timeout --kill-after=30s 30m bash "$CODE/alternative_models/patch_level/job.sh" smoke "$BACKBONE"
