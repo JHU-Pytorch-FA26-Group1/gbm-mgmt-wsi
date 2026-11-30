@@ -134,3 +134,7 @@ patch coverage, multiple minibatch updates, frozen-encoder behavior, actual
 ConvNeXt final-stage gradients, checkpoint tamper/settings checks, exact
 mid-epoch resume including dropout, and a toy full selection/refit/outer-test run.
 CPU tests do not substitute for the Run:AI real-data CUDA smoke.
+
+## Operational update: November 30
+
+The original `job.sh` above records the workers=2/native1 attempt. It failed in DataLoader worker IPC. The deployed workers=0 launcher passed CUDA smoke and the real run moved to 0.5 GPU. See [current ConvNeXt operations](../jobs/patch-convnext/README.md), [exact recovery helpers](../jobs/deployed-patch/README.md), and [planned Swin](../jobs/patch-swin/README.md). Use the new catalog launcher only for a separate intended reproduction; preserve the active 1614c6fa scientific checkout and output root.

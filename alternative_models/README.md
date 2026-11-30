@@ -190,3 +190,7 @@ python3 -m alternative_models.shared_half_b --base "$BASE" --repo "$ALT" --copy
 ## Matched Half B diffusion generation
 
 - [HALF_B_GENERATION.md](HALF_B_GENERATION.md) is the runbook for the 2,000-source / 16,000-resize / 16,000-crop Half B extension: matching rules, portable-package evidence, tests, Git records, guarded GPU handoff, resumable jobs, unchanged blur-10 QC and archival transfer. It imports unchanged Half A engines from recorded hashes and keeps existing model-owner files untouched.
+
+## Training and generation jobs
+
+See [the job catalog](jobs/README.md) for per-workflow READMEs, published source versions, exact deployed launch/recovery scripts, current-versus-planned status and the separate team implementations. Publishing these files does not start a job.

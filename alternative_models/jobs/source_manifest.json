@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-11-30",
+  "note": "Exact source copies, not claims of current scheduler or model completion. Historical Half A copies are archival: use the pinned original checkout to execute.",
+  "files": [
+    {
+      "path": "alternative_models/jobs/deployed-patch/run_patch_inprocess.sh",
+      "sha256": "a49a89802b6f4113aba7a0b09ba6c559e453ab99f26243b329dc7829d14d3a7b",
+      "source": "run_patch_inprocess.sh",
+      "source_commit": "recovered original delivered to RunAI"
+    },
+    {
+      "path": "alternative_models/jobs/deployed-patch/switch_patch_to_full_gpu.py",
+      "sha256": "a458894cbfa8800ad351b7147e4edd4697509dccf069bb2cc742e7104e210fda",
+      "source": "switch_patch_to_full_gpu.py",
+      "source_commit": "recovered original delivered to RunAI"
+    },
+    {
+      "path": "alternative_models/jobs/deployed-patch/switch_patch_to_half_gpu.py",
+      "sha256": "e4227f261438af82b526917920380224132c232dc21099de90ff470e89f2644a",
+      "source": "switch_patch_to_half_gpu.py",
+      "source_commit": "recovered original delivered to RunAI"
+    },
+    {
+      "path": "alternative_models/jobs/deployed-patch/return_patch_to_half_gpu.py",
+      "sha256": "ac46fffd6afd0b0e6d8351e2beda1347e110fc96de133db5933f4ba79ee947c6",
+      "source": "return_patch_to_half_gpu.py",
+      "source_commit": "recovered original delivered to RunAI"
+    },
+    {
+      "path": "alternative_models/jobs/deployed-patch/repair_patch_inventory_paths.py",
+      "sha256": "c2ad4ac9ad8bde1762c88bafcc0894aa2f5108ec38f138338e20e3b1f8365151",
+      "source": "repair_patch_inventory_paths.py",
+      "source_commit": "recovered original delivered to RunAI"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/scripts/run_hismmdm_corners.sh",
+      "sha256": "6f25e6b636fea713240ad2f856b44c236756f34cdd52adb9f10d8823c97179b5",
+      "source": "scripts/run_hismmdm_corners.sh",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/scripts/run_hismmdm_gpu_check.sh",
+      "sha256": "4160a44de31a141b8c07339bd1000bb26980920aff921d62fbc2fdb331809f55",
+      "source": "scripts/run_hismmdm_gpu_check.sh",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/scripts/run_hismmdm_resize_extra.sh",
+      "sha256": "df47f6ae5855f82c1b52e23b186bdba4b60786455ab9f43c0aee9ce478180744",
+      "source": "scripts/run_hismmdm_resize_extra.sh",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/scripts/run_hismmdm_resize_matched.sh",
+      "sha256": "c0e2bd959cb192829c7bb6340ad659aa0328c6f8524e13bd1be7cb24b01772d0",
+      "source": "scripts/run_hismmdm_resize_matched.sh",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/his_mmdm_batch.py",
+      "sha256": "487f1d0a6cffec933090c5962717b6f992ac7fefa644522f7dfb3f8655a7b493",
+      "source": "experiments/hismmdm-pilot/his_mmdm_batch.py",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/his_mmdm_corners.py",
+      "sha256": "d953ba778b0980219c13c4c4963b3e1f9076967bc9fbeaeb108ccddfd2624f21",
+      "source": "experiments/hismmdm-pilot/his_mmdm_corners.py",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/his_mmdm_he_augment.py",
+      "sha256": "c0a97eacc522e66d330883875d78e1076b8b6ff7d5f1ad04778557464d0891c8",
+      "source": "experiments/hismmdm-pilot/his_mmdm_he_augment.py",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/his_mmdm_resize_matched.py",
+      "sha256": "40c71dbe2f7b67b74fd96cdf2e5fdf02517756025d88239d859bf929b749dec6",
+      "source": "experiments/hismmdm-pilot/his_mmdm_resize_matched.py",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/prepare_resize_extension.py",
+      "sha256": "3ea0e5211c01e7a367d5b05aa24c0fff50498eaa92446694e36e55071d543414",
+      "source": "experiments/hismmdm-pilot/prepare_resize_extension.py",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/CORNERS.md",
+      "sha256": "f20f01b5cb7904d47e6f9f0c82c716625029a2ee1f6eafeeb484f48c2d02dbce",
+      "source": "experiments/hismmdm-pilot/CORNERS.md",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/RESIZE_EXTRA.md",
+      "sha256": "35b2f76d85549d84b9aac8440d71af28b828c6d081a511bbea6701a11d820498",
+      "source": "experiments/hismmdm-pilot/RESIZE_EXTRA.md",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/historical-half-a/experiments/hismmdm-pilot/RESIZE_MATCHED.md",
+      "sha256": "0e0112857205f8f8127111116f2851932edcdc61f81b0949737969ec6354cdec",
+      "source": "experiments/hismmdm-pilot/RESIZE_MATCHED.md",
+      "source_commit": "aa1b02b085e887c4efbbef8601fe92ec4d396412"
+    },
+    {
+      "path": "alternative_models/jobs/deployed-patch/install-history/APPLY_AND_SUBMIT.sh",
+      "source": "APPLY_AND_SUBMIT.sh",
+      "source_commit": "original recovered installer",
+      "sha256": "4e919bb22975dc708badc8f2f651bd3d002a2aca1ea1f3173e4e7b354351be48"
+    },
+    {
+      "path": "alternative_models/jobs/deployed-patch/install-history/INSTALL_AND_RUN.sh",
+      "source": "INSTALL_AND_RUN.sh",
+      "source_commit": "original recovered installer",
+      "sha256": "2d1d13f82cf042723597d42c57fbe5864849ed0e6bf2b46c5fb8653aaa54bebe"
+    }
+  ]
+}
