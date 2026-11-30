@@ -28,3 +28,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# local Colab setup: holds a pasted rclone sign-in token
+notebooks/colab_setup.ipynb
