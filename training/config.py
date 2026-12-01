@@ -29,7 +29,7 @@ STAGE_KEYS = {"learning_rate", "epochs", "class_weighted"}
 FILE_KEYS = {
     "package_dir", "folds_csv", "labels_csv", "label_id_column", "label_status_column",
     "label_methylated_value", "label_unmethylated_value", "seed", "tiles_per_bag",
-    "max_tiles_per_patient", "max_eval_tiles_per_patient", "jpeg_quality",
+    "max_tiles_per_patient", "max_eval_tiles_per_patient", "tile_list_file", "jpeg_quality",
     "crop_scale", "color_jitter",
     "smoke_train_on_validation", "macenko_reference_patch_ids", "macenko_reference_file",
     "attention_hidden", "attention_dropout", "optimizer", "patients_per_update", "mixed_precision",
@@ -91,6 +91,7 @@ CHECKS = {
     "tiles_per_bag": lambda v, s: is_int(v) and v >= 1,
     "max_tiles_per_patient": lambda v, s: _is_count_or_none(v),
     "max_eval_tiles_per_patient": lambda v, s: _is_count_or_none(v),
+    "tile_list_file": lambda v, s: v is None or _is_text(v),
     "jpeg_quality": lambda v, s: v is None or (is_int(v) and 1 <= v <= 100),
     "crop_scale": lambda v, s: _is_fraction_or_none(v),
     "color_jitter": lambda v, s: _is_fraction_or_none(v),

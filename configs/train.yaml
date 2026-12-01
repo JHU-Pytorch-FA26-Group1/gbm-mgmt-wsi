@@ -15,6 +15,7 @@ tiles_per_bag: 64                          # proposal 3.4
 max_tiles_per_patient: null                # training pool; null = every packaged tile. Must not exceed the largest
                                            # packaged count for any patient (checked when the package is read)
 max_eval_tiles_per_patient: null           # evaluation pool; null = every packaged tile (proposal 3.4)
+tile_list_file: null                       # patch ids to keep, one per line (.gz ok); null = every tile of the package
 jpeg_quality: null                         # null = lossless as packaged; 1-100 re-encodes each tile as JPEG in memory
 crop_scale: null                           # start (Experiment C, team chat Nov 18); null = no crop; else the smallest fraction of
                                            # the tile's area a random crop keeps (0-1), resized back to the tile

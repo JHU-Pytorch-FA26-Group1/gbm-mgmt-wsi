@@ -1,6 +1,7 @@
 """Regression tests for the tile model (He et al. 2024 reproduction), inner validation, fold files
 and the per-slide Vahadane normalizer."""
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -154,6 +155,65 @@ def test_moved_folds_refuse_per_fold_macenko_tiles(package, tmp_path, monkeypatc
         experiment.read_tiles(settings)
     settings["macenko_reference_file"] = "configs/macenko/cohort_tcga_start.npz"
     assert experiment.read_tiles(settings).set_index("patient_id")["fold"]["T0M"].iloc[0] == "4"
+
+
+@pytest.mark.parametrize("name", ["tiles.txt", "tiles.txt.gz"])
+def test_a_tile_list_keeps_only_the_listed_tiles(package, tmp_path, monkeypatch, name):
+    """Patients with no listed tile drop out; the others keep exactly their listed tiles."""
+    _, tiles = package
+    kept = tiles[tiles["patient_id"].isin(["T0M", "T1M"])]
+    path = tmp_path / name
+    text = "\n".join(kept["patch_id"]) + "\n"
+    with (gzip.open(path, "wt") if name.endswith(".gz") else open(path, "w")) as handle:
+        handle.write(text)
+    folds_csv = tmp_path / "folds.csv"
+    folds_csv.write_text("source,patient_id,fold\n" + "".join(
+        f"{s},{p},{f}\n" for p, (s, f, _) in PATIENTS.items()))
+    monkeypatch.setattr(experiment.loader, "load_modeling", lambda _: tiles)
+    settings = config.load_config(backbone="swin_v2_t", overrides=[
+        f"tile_list_file={path}", f"folds_csv={folds_csv}",
+        "macenko_reference_file=configs/macenko/cohort_tcga_start.npz"])[0]
+    cut = experiment.read_tiles(settings)
+    assert sorted(cut["patch_id"]) == sorted(kept["patch_id"])
+    assert set(cut["patient_id"]) == {"T0M", "T1M"}
+
+
+def test_a_tile_list_with_a_tile_the_package_lacks_is_refused(package, tmp_path):
+    """A list made for another package must stop the run, not quietly train on fewer tiles."""
+    _, tiles = package
+    path = tmp_path / "tiles.txt"
+    path.write_text("\n".join([*tiles["patch_id"].iloc[:3], "NOT_A_TILE"]) + "\n")
+    with pytest.raises(RuntimeError, match="not in the package"):
+        experiment.keep_listed_tiles(tiles, path)
+
+
+def test_a_tile_list_that_repeats_a_tile_or_is_empty_is_refused(package, tmp_path):
+    """A repeated id or an empty list means the list is not what was meant."""
+    _, tiles = package
+    twice = tmp_path / "twice.txt"
+    twice.write_text("\n".join([tiles["patch_id"].iloc[0]] * 2) + "\n")
+    empty = tmp_path / "empty.txt"
+    empty.write_text("\n\n")
+    for path in (twice, empty):
+        with pytest.raises(RuntimeError, match="empty or repeats"):
+            experiment.keep_listed_tiles(tiles, path)
+
+
+def test_the_run_record_holds_the_hash_of_the_tile_list_or_none(tmp_path):
+    """A result must say which tile list produced it."""
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg" / "modeling_patches.csv").write_text("patch_id\n")
+    listing = tmp_path / "tiles.txt"
+    listing.write_text("a\n")
+    base = [f"package_dir={tmp_path / 'pkg'}",
+            "macenko_reference_file=configs/macenko/cohort_tcga_start.npz"]
+    for overrides, expected in (([f"tile_list_file={listing}"], hashlib.sha256(b"a\n").hexdigest()),
+                                ([], None)):
+        settings = config.load_config(backbone="swin_v2_t", overrides=[*base, *overrides])[0]
+        run = tmp_path / f"run{expected is None}"
+        run.mkdir()
+        experiment.write_record(run, settings, {})
+        assert json.loads((run / "run_record.json").read_text())["tile_list_sha256"] == expected
 
 
 # --- sampling -----------------------------------------------------------------------------------

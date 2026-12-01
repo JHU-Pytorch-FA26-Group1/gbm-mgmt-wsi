@@ -7,6 +7,7 @@ from the fold file in the config (`folds_csv`), not the package's own fold colum
 (`model_kind: tile`) run in training/tile_run.py.
 """
 import csv
+import gzip
 import json
 import os
 import sys
@@ -45,10 +46,28 @@ def assign_folds(tiles, folds):
     return tiles.assign(fold=assigned), moved
 
 
+def keep_listed_tiles(tiles, path):
+    """The rows of `tiles` whose patch id is in the list file (one per line, .gz allowed)."""
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as handle:
+        wanted = [line.strip() for line in handle if line.strip()]
+    listed = set(wanted)
+    if not wanted or len(listed) != len(wanted):
+        raise RuntimeError(f"{path}: the tile list is empty or repeats a patch id")
+    absent = listed - set(tiles["patch_id"])
+    if absent:
+        raise RuntimeError(f"{len(absent)} listed tiles are not in the package, "
+                           f"for example {sorted(absent)[:3]}")
+    return tiles[tiles["patch_id"].isin(listed)].reset_index(drop=True)
+
+
 def read_tiles(settings):
-    """The package's modeling list with folds from `folds_csv`, checked; stops if a pool limit is
-    above any patient's tiles, or if per-fold Macenko tiles were chosen for other folds."""
+    """The package's modeling list (cut to `tile_list_file` if set) with folds from `folds_csv`,
+    checked; stops if a pool limit is above any patient's tiles, or if per-fold Macenko tiles
+    were chosen for other folds."""
     tiles = loader.load_modeling(config.repo_path(settings["package_dir"]))
+    if settings["tile_list_file"] is not None:
+        tiles = keep_listed_tiles(tiles, config.repo_path(settings["tile_list_file"]))
     tiles, moved = assign_folds(tiles, read_folds(config.repo_path(settings["folds_csv"])))
     if (moved and settings["stain_method"] == "macenko"
             and settings["macenko_reference_file"] is None):
@@ -316,6 +335,8 @@ def write_record(run_dir, settings, facts):
         **facts, "condition": "real",
         "valid_for_results": not settings["smoke_train_on_validation"],
         "modeling_sha256": sha256_file(package / "modeling_patches.csv"),
+        "tile_list_sha256": (None if settings["tile_list_file"] is None
+                             else sha256_file(config.repo_path(settings["tile_list_file"]))),
         "seed": settings["seed"], "num_workers": settings["num_workers"],
         "library_versions": {"torch": torch.__version__, "torchvision": torchvision.__version__},
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
