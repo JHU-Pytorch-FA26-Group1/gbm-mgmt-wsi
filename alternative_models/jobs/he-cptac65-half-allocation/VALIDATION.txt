@@ -1,0 +1,17 @@
+Ten standard-library CPU tests passed:
+- Pending full-GPU request is suspended before a 0.5-GPU submission.
+- Checkpoint and manifest hashes remain unchanged across the switch.
+- An existing half-GPU request prevents duplicate submission.
+- Submission failure preserves the suspended run's committed state.
+- An unexpected manifest blocks scheduler mutations.
+- The previous benchmark is preserved, with scientific checkpoints untouched.
+- An active scientific worker lock blocks benchmark movement.
+- Hardware allocation metadata is corrected without modifying scientific state.
+- Stale hardware metadata is not mistaken for a current worker report.
+- Actual describe output is parsed; Pending/zero GPU is not considered released;
+  authentication errors stop visibly.
+
+RunAI calls and preflight subprocesses were mocked. No live workloads were changed
+here. No new GPU throughput or completion time is claimed. The scientific code,
+training parameters, manifest and fixed patient split are unchanged by this package.
+Shell syntax and Python compilation passed. The publication bundle was verified.
