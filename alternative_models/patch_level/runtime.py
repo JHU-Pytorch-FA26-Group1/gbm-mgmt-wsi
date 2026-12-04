@@ -132,6 +132,7 @@ def batches(dataset, size, seed, workers, start=0, shuffle=False):
 
 def evaluate(model, dataset, expected, config, out, patch_csv=None, reasons=None):
     scores = PatientScores()
+    from alternative_models.he_deadline.budget import deadline_check
     model.eval()
     writer = stream = None
     if out is not None:
@@ -145,6 +146,7 @@ def evaluate(model, dataset, expected, config, out, patch_csv=None, reasons=None
         with torch.no_grad():
             for images, labels, people, patch_ids in batches(
                     dataset, config["batch_size"], 0, config["workers"]):
+                deadline_check(config)
                 probability = model(images.to(config["device"])).sigmoid().cpu().tolist()
                 for p, y, patient, tile in zip(probability, labels.tolist(), people, patch_ids):
                     scores.add(patient, int(y), p)
@@ -195,7 +197,8 @@ def train_stage(model, dataset_factory, rows, labels, config, normalization,
     if encoder:
         groups.append({"params": encoder, "lr": config["encoder_lr"]})
     optimizer = torch.optim.Adam(groups)
-    counts = rows["patient_id"].map(labels).value_counts().to_dict()
+    from alternative_models.he_deadline.budget import epoch_rows, deadline_check
+    counts = epoch_rows(rows, labels, config, phase, 1)["patient_id"].map(labels).value_counts().to_dict()
     if set(counts) != {0, 1}:
         raise ValueError("Patch training needs both patient labels")
     # Each class contributes equally in the patch objective without dropping majority tiles.
@@ -222,12 +225,22 @@ def train_stage(model, dataset_factory, rows, labels, config, normalization,
     for epoch in range(first_epoch, epochs+1):
         model.train()
         model.stage(fine_tune)
-        dataset = dataset_factory(rows, epoch, True, out)
+        deadline_check(config)
+        epoch_started = time.monotonic()
+        selected = epoch_rows(rows, labels, config, phase, epoch)
+        selection_path = out/f"epoch-{epoch:03d}-tiles.csv"
+        selected[["patch_id","patient_id"]].to_csv(selection_path, index=False)
+        dataset = dataset_factory(selected, epoch, True, out)
         order_seed = seed_for(config["seed"], phase, epoch, "order")
         start = state["next_batch"]
         loader = batches(dataset, config["batch_size"], order_seed,
                          config["workers"], start=start, shuffle=True)
         for ordinal, (images, targets, _, _) in enumerate(loader, start):
+            try:
+                deadline_check(config)
+            except TimeoutError:
+                checkpoint()
+                raise
             optimizer.zero_grad(set_to_none=True)
             logits = model(images.to(config["device"]))
             loss = criterion(logits, targets.to(config["device"], dtype=torch.float32))
@@ -241,12 +254,16 @@ def train_stage(model, dataset_factory, rows, labels, config, normalization,
             state["next_batch"] = ordinal+1
             if state["steps"] % config["checkpoint_steps"] == 0:
                 checkpoint()
-                print(f"{phase} epoch {epoch}: {state['seen']}/{len(rows)} patches; checkpointed", flush=True)
-        if state["seen"] != len(rows):
+                print(f"{phase} epoch {epoch}: {state['seen']}/{len(selected)} patches; checkpointed", flush=True)
+        training_seconds = time.monotonic()-epoch_started
+        if state["seen"] != len(selected):
             raise ValueError("Epoch coverage mismatch: each declared training tile must appear once")
         history = dict(epoch=epoch, patch_loss=state["loss_sum"]/state["seen"],
                        patches=state["seen"], optimizer_steps=state["steps"],
                        patch_positive_weight=positive_weight)
+        if config.get("real_per_class"):
+            history.update(training_seconds=training_seconds, selected_tiles_sha256=sha(selection_path))
+        evaluation_started = time.monotonic()
         stop = False
         if validation is not None:
             validation_rows, expected = validation
@@ -267,6 +284,8 @@ def train_stage(model, dataset_factory, rows, labels, config, normalization,
             state["best_epoch"] = epoch
             state["best_path"] = str((out/"final.pt").resolve())
             save_torch(state["best_path"], dict(model=model.state_dict(), signature=signature))
+        if config.get("real_per_class"):
+            history.update(validation_seconds=time.monotonic()-evaluation_started)
         state["history"].append(history)
         write_csv(out/"epochs.csv", state["history"], list(history))
         print(f"{phase} epoch {epoch}: {json.dumps(history)}", flush=True)

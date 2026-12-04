@@ -1,0 +1,100 @@
+{
+  "protocol": "he-mixed-cohort-cptac65-holdout-v1",
+  "status": "preregistered patient split; full tile/variant hashes filled on RunAI before submission",
+  "canonical_folds_sha256": "1b4a8e95ac94ede497feb9ed875674d0e27454dd29f5fbbef24ffa8f7333acc7",
+  "canonical_labels_sha256": "ad388fb537bfde6151cc4a5f1b41df7769ce4602e0195c9e8b5844d315588242",
+  "patient_split_sha256": "15fdd5f8a5da2855feaadd68ba02ef634efc17eea590951c4082beda37ceeb8b",
+  "split_counts": [
+    {
+      "source": "CPTAC",
+      "role": "inner_train",
+      "label": 0,
+      "patients": 14
+    },
+    {
+      "source": "CPTAC",
+      "role": "inner_train",
+      "label": 1,
+      "patients": 9
+    },
+    {
+      "source": "CPTAC",
+      "role": "inner_validation",
+      "label": 0,
+      "patients": 4
+    },
+    {
+      "source": "CPTAC",
+      "role": "inner_validation",
+      "label": 1,
+      "patients": 2
+    },
+    {
+      "source": "CPTAC",
+      "role": "test",
+      "label": 0,
+      "patients": 33
+    },
+    {
+      "source": "CPTAC",
+      "role": "test",
+      "label": 1,
+      "patients": 21
+    },
+    {
+      "source": "TCGA",
+      "role": "inner_train",
+      "label": 0,
+      "patients": 69
+    },
+    {
+      "source": "TCGA",
+      "role": "inner_train",
+      "label": 1,
+      "patients": 51
+    },
+    {
+      "source": "TCGA",
+      "role": "inner_validation",
+      "label": 0,
+      "patients": 18
+    },
+    {
+      "source": "TCGA",
+      "role": "inner_validation",
+      "label": 1,
+      "patients": 13
+    }
+  ],
+  "gpu_request": 1.0,
+  "deadline_utc": "2026-12-08T17:00:00+00:00",
+  "maximum_worker_hours": 72,
+  "real_per_class_per_epoch": 20000,
+  "all_qc_accepted_variants_each_training_epoch": true,
+  "variants_expected_raw": 64000,
+  "normalization_candidates": [
+    "macenko",
+    "team_slide_vahadane"
+  ],
+  "selection": "inner patient log loss; no final CPTAC test feedback",
+  "frozen_epochs_cap": 3,
+  "finetune_epochs_cap": 12,
+  "patience": 4,
+  "min_delta": 0.0001,
+  "batch_size": 128,
+  "workers": 0,
+  "precision": "FP32",
+  "optimizer": "Adam",
+  "frozen_lr": 0.0001,
+  "head_lr": 1e-05,
+  "encoder_lr": 1e-06,
+  "final_test": "54 canonical CPTAC patients, all available tumor-selected real tiles; unscored patients retained in ledger",
+  "output_root": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/he-convnext-cptac65-aug-full-v1",
+  "pretrained_backbone": "timm/convnextv2_tiny.fcmae_ft_in22k_in1k",
+  "changes_from_previous_protocol": [
+    "CPTAC now contributes 29 development patients; 54 are reserved for testing.",
+    "Single prespecified inner split, not five-fold CV.",
+    "All QC-accepted A/B crop/resize variants are added to the rotating real patch draws.",
+    "Deadline experiment caps each trial/refit at 3 frozen + 12 final-stage fine-tuning epochs."
+  ]
+}
