@@ -62,14 +62,9 @@ def join_roi(table, folder, evidence):
         if expected:raise ValueError(f'Incomplete ROI score map: {f}')
     return selected
 
-def variant_catalog(pilot, originals, canonical, roles, evidence):
-    # Select only receipts whose exact immutable generation manifests are still present.
-    receipts=[]
-    for f in Path(pilot).rglob('accepted.csv'):
-        receipt=f.parent/'receipt.json'
-        if not receipt.exists():continue
-        r=json.loads(receipt.read_text())
-        if r.get('complete') and r.get('protocol')=='synthetic-light-v4':receipts.append((f,receipt,r))
+def variant_catalog(pilot, originals, canonical, roles, evidence, qc_manager=None):
+    from alternative_models.he_deadline.variant_qc import discover
+    receipts=qc_manager.discover() if qc_manager else discover([pilot])
     original=originals.set_index('patch_id',verify_integrity=True)
     variants=[]; seen=set(); summary=[]; generation_patients=set()
     for tag,(relative,expected,half,design) in BATCHES.items():
@@ -81,9 +76,21 @@ def variant_catalog(pilot, originals, canonical, roles, evidence):
             checked(manifest,done['manifest_sha256'],evidence)
             if int(done['outputs'])!=expected:raise ValueError(f'Incomplete generation {tag}/{shard}')
             evidence[str((folder/'completed.json').resolve())]=p.sha(folder/'completed.json')
-            matches=[(a,b,c) for a,b,c in receipts if Path(c.get('batch','')).resolve()==batch.resolve()
-                     and int(c['shard'])==shard and c['manifest_sha256']==p.sha(manifest)]
+            # Relocated receipts are recognized by immutable generation content, not old directory strings.
+            manifest_hash=p.sha(manifest)
+            matches=[(a,b,c) for a,b,c in receipts if int(c['shard'])==shard
+                     and c['manifest_sha256']==manifest_hash and int(c.get('images',expected))==expected]
+            if not matches and qc_manager:
+                candidate=qc_manager.complete(tag,batch,shard)
+                require_candidate=candidate[2]
+                if require_candidate.get('complete') is not True:
+                    raise ValueError('CPU QC did not produce a complete receipt')
+                if require_candidate['manifest_sha256']!=manifest_hash:
+                    raise ValueError('Completed QC belongs to another generation manifest')
+                receipts.append(candidate);matches=[candidate]
             if not matches:raise ValueError(f'No current completed v4 QC receipt: {tag}/shard-{shard}')
+            if qc_manager:
+                for _,_,candidate in matches:qc_manager.policy_check(candidate)
             # Multiple identical archived receipts are harmless, conflicting accepted tables are not.
             if len({c['output_sha256']['accepted.csv'] for _,_,c in matches})!=1:
                 raise ValueError(f'Conflicting QC acceptance receipts: {tag}/{shard}')
@@ -199,7 +206,10 @@ def prepare(base, repo, out):
         evidence[str(f.resolve())]=p.sha(f)
     selected=join_roi(table,base/'experiments/alternative-models/direct-wsi-roi-v1',evidence)
     table['tumor_selected']=table.patch_id.isin(selected)
-    variants,counts,gen_people=variant_catalog(base/'GBM_MGMT/hismmdm-pilot',table,canonical,roles,evidence)
+    from alternative_models.he_deadline.variant_qc import QCManager
+    qc_manager=QCManager(base)
+    evidence[str(qc_manager.reference_path.resolve())]=p.sha(qc_manager.reference_path)
+    variants,counts,gen_people=variant_catalog(base/'GBM_MGMT/hismmdm-pilot',table,canonical,roles,evidence,qc_manager)
     real=table.loc[table.tumor_selected].copy()
     real['parent_patch_id']=real.patch_id;real['kind']='real';real['design']='real'
     real['label']=real.patient_id.map({k:c['label'] for k,c in canonical.items()})

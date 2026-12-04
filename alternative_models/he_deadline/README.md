@@ -20,8 +20,10 @@ bash /workspace/persist/crivas4-microscopy/he-cptac65-fullgpu/RUN.sh status
 ```
 
 The first command builds/verifies the full input manifest on CPU before submission.
-It checks 12 completed QC shards covering all four A/B × crop/resize sets. Missing
-QC, changed inputs, a held-out ancestor, or a duplicate variant stops submission.
+It checks 12 completed QC shards covering all four A/B × crop/resize sets. Valid existing QC receipts are reused across recorded output locations. Genuinely
+missing QC shards are completed on CPU using the exact original frozen v4 code,
+policy, runtime and blur cutoff 10. No generation or new GPU job is started for QC.
+Changed inputs, a held-out ancestor, conflicting QC, or a duplicate variant stops submission.
 No GPU is used in the current workspace. Native libraries are bootstrapped only in
 the new worker container; no changes are made to the shared Python environment.
 
@@ -177,3 +179,26 @@ but no public patient-ID roster establishes an exact overlap audit. The old
 `training_patient_overlap_verified: false` is not silently promoted to true.
 This package can enforce the new experiment's split boundaries; it cannot prove
 undisclosed upstream patient identities. The finding is recorded in the manifest.
+
+
+## December 4 receipt-discovery / missing-QC correction
+
+The original A matched-resize launcher finishes generation and verification without
+automatically running pixel QC. Initial preflight consequently stopped at
+`A-resize-additional/shard-0`. The original locator also searched only the generation
+tree. The revised locator searches generation, experiment and package metadata,
+recognizing relocated receipts by immutable manifest content; plan, fold-map,
+batch-run and accepted-table hashes are still mandatory. Conflicting results stop.
+
+If a valid receipt is genuinely absent, preflight runs only that CPU QC shard with
+the exact recorded QC runner and a detached worktree of the original QC revision.
+All five QC modules and both configurations must match their frozen hashes. It
+uses the existing `patch-env` without installs or updates. Current active checkouts,
+original generation receipts, images, previous QC directories and the preregistered
+patient split are untouched. Policy and runtime equality are checked after QC.
+Incomplete new QC output is preserved before a retry; finished shards are reused.
+
+New QC outputs and logs live under the new training run's `preflight-qc/` folder.
+QC occurs before GPU submission. The full manifest then includes the final receipt
+and accepted-table hashes. The new code is a fast-forward update of the same
+`feat/he-cptac65-aug-full-v1` publication branch.
