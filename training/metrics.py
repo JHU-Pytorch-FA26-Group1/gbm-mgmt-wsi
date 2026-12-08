@@ -3,7 +3,8 @@
 The proposal (3.4, 3.5) names the metrics: AUROC with confidence intervals, balanced accuracy, F1
 and recall for each class, thresholds chosen on TCGA out-of-fold predictions and frozen before
 CPTAC, and paired patient-level bootstrap intervals for AUROC differences. It does not fix the
-threshold rule or the bootstrap settings, so those are stubs until the team decides.
+threshold rule, so that is a stub. The bootstrap settings were chosen on Dec 2: patients resampled
+with replacement within each class (stratified), 2,000 resamples, 95% percentile intervals.
 """
 import numpy as np
 
@@ -60,7 +61,29 @@ def choose_threshold(labels, scores):
     raise NotImplementedError("threshold rule is not decided")
 
 
-def bootstrap_interval(labels, scores):
-    """Confidence interval for AUROC, or for a paired AUROC difference, over patient resamples."""
-    # TODO: resample count, level and interval type are not decided
-    raise NotImplementedError("bootstrap settings are not decided")
+def bootstrap_interval(labels, scores, other=None, *, resamples=2000, level=0.95, seed=0):  # pylint: disable=too-many-arguments
+    """(estimate, low, high) for AUROC, or for AUROC(scores) - AUROC(other) on the same patients.
+
+    One entry per patient. Each resample draws the methylated and the unmethylated patients with
+    replacement, keeping both counts, so every resample has both classes; a paired difference
+    uses the same draw for both scores. The interval is the percentile interval at `level`.
+    """
+    from sklearn.metrics import roc_auc_score  # pylint: disable=import-outside-toplevel
+    labels = np.asarray(labels).astype(int)
+    scores = np.asarray(scores, dtype=float)
+    other = None if other is None else np.asarray(other, dtype=float)
+    if labels.all() or not labels.any():
+        raise ValueError("an AUROC interval needs both classes")
+
+    def value(index):
+        result = roc_auc_score(labels[index], scores[index])
+        return result if other is None else result - roc_auc_score(labels[index], other[index])
+
+    rng = np.random.default_rng(seed)
+    positives, negatives = np.flatnonzero(labels == 1), np.flatnonzero(labels == 0)
+    draws = np.array([value(np.concatenate([rng.choice(positives, len(positives)),
+                                            rng.choice(negatives, len(negatives))]))
+                      for _ in range(resamples)])
+    tail = (1 - level) / 2 * 100
+    low, high = np.percentile(draws, [tail, 100 - tail])
+    return float(value(np.arange(len(labels)))), float(low), float(high)
