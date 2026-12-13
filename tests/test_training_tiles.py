@@ -263,7 +263,7 @@ def test_adamw_skips_weight_decay_on_one_dimensional_parameters():
     """Norms and biases take no decay; weight matrices take the configured decay."""
     model = nn.Sequential(nn.Linear(4, 4), nn.LayerNorm(4))
     optimizer = train.make_optimizer({"optimizer": "adamw", "weight_decay": 0.05}, model, 1e-3)
-    decayed, flat = optimizer.param_groups
+    decayed, flat = optimizer.param_groups  # pylint: disable=unbalanced-tuple-unpacking
     assert decayed["weight_decay"] == 0.05 and [p.ndim for p in decayed["params"]] == [2]
     assert flat["weight_decay"] == 0.0 and all(p.ndim == 1 for p in flat["params"])
 

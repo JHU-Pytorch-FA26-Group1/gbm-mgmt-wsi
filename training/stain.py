@@ -79,7 +79,7 @@ def fit_stains(rgb, seed):
     return vectors, max_c
 
 
-class SlideTransform:
+class SlideTransform:  # pylint: disable=too-few-public-methods
     """Normalizes tiles of one slide: its stain statistics in, the target's out."""
 
     def __init__(self, source, source_max_c, target, target_max_c):
@@ -142,7 +142,8 @@ def _fit_one(job):
     return slide_id, None, None, error
 
 
-def fit_package(tiles, package, *, seed=0, per_slide=16, target_tiles=64, workers=0):
+def fit_package(tiles, package, *, seed=0, per_slide=16, target_tiles=64,  # pylint: disable=too-many-arguments,too-many-locals
+                workers=0):
     """(target, target_max_c, {slide_id: (vectors, max_c)}, facts) for every slide in `tiles`.
 
     The target is fitted on one tile from each of up to `target_tiles` TCGA patients (a seeded,

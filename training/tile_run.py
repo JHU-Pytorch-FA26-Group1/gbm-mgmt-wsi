@@ -14,7 +14,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
 
-from training import config, data, evaluate, experiment, metrics as metric_tools, models
+from training import config, data, evaluate, experiment, metrics as metric_tools, models  # pylint: disable=cyclic-import
 from training import tracking, train
 
 METRIC_FIELDS = ("stage", "epoch", "train_loss", "validation_loss", "validation_auroc",

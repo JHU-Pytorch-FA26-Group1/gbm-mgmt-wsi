@@ -316,7 +316,7 @@ class BalancedTileSampler(Sampler):
         self.groups = {}
         for label in (1, 0):
             positions = np.flatnonzero(labels == label)
-            if not len(positions):
+            if not len(positions):  # pylint: disable=use-implicit-booleaness-not-len
                 name = "methylated" if label else "unmethylated"
                 raise ValueError(f"no {name} tiles to train on")
             self.groups[label] = [positions[patients[positions] == patient]
