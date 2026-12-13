@@ -1,0 +1,17 @@
+run: swinA_cap1024
+group: Experiment A: tiles per patient in the training and scoring pools, fold 0, Swin V2-T
+fold: 0  seed: 0  condition: real  valid for results: True
+patients: train 55, validation 19, external 42
+settings given on the command line: {"max_eval_tiles_per_patient": 1024, "max_tiles_per_patient": 1024, "num_workers": 20, "package_dir": "B_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 5, "learning_rate": 1e-05}]}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.900579              0.887988                  21.1                 250.4                9630.6
+                   1                     2              0.851899              0.908703                   7.1                 250.4                9737.7
+                   1                     3              0.838687              0.931592                   7.4                 251.8                9737.7
+                   1                     4              0.842415              0.921094                   7.4                 251.7                9737.7
+                   1                     5              0.800775               1.10009                   7.4                 250.2                9737.7
+
+lowest validation loss 0.887988 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [1]
+held-out AUROC of this run: 0.3182 on 19 patients (8 methylated)
+total seconds: 1358.3

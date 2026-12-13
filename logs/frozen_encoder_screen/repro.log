@@ -1,0 +1,99 @@
+149 patients, 63 methylated, 19072 tiles, 39 variants, 20 shuffles
+[current] family-wise null, all variants: median 0.571, 95th 0.645, 99th 0.656; earlier variants only: 95th 0.645
+[site_grouped] family-wise null, all variants: median 0.586, 95th 0.644, 99th 0.692; earlier variants only: 95th 0.642
+                             current  site_grouped  p_family_current  p_own_current  null_mean_current  p_family_site_grouped  p_own_site_grouped  null_mean_site_grouped
+phikonv2_raw|site_centered     0.550         0.486             0.619          0.143              0.479                  1.000               0.524                   0.481
+swin_raw|site_centered         0.544         0.461             0.762          0.143              0.480                  1.000               0.762                   0.489
+convnext_norm|site_centered    0.540         0.516             0.762          0.143              0.469                  0.810               0.190                   0.483
+phikon_norm|site_centered      0.533         0.436             0.762          0.143              0.482                  1.000               0.762                   0.478
+swin_norm|site_centered        0.533         0.468             0.762          0.190              0.483                  1.000               0.667                   0.486
+phikonv2_norm|site_centered    0.519         0.488             0.905          0.286              0.486                  1.000               0.476                   0.481
+phikon_raw|mean+spread         0.515         0.439             0.905          0.333              0.492                  1.000               0.810                   0.488
+virchow_raw|mean+spread        0.510         0.508             0.905          0.429              0.494                  0.952               0.429                   0.490
+phikonv2_raw|mean              0.509         0.440             0.905          0.429              0.499                  1.000               0.762                   0.499
+phikonv2_raw|mean+spread       0.508         0.490             0.905          0.476              0.511                  0.952               0.524                   0.489
+uni_raw|mean+spread            0.502         0.464             0.905          0.429              0.503                  1.000               0.667                   0.496
+virchow_raw|mean               0.497         0.430             0.952          0.429              0.487                  1.000               0.762                   0.490
+virchow_norm|site_centered     0.470         0.408             1.000          0.524              0.475                  1.000               0.905                   0.472
+uni_norm|site_centered         0.466         0.420             1.000          0.714              0.494                  1.000               0.857                   0.477
+convnext_norm|mean             0.463         0.434             1.000          0.571              0.478                  1.000               0.714                   0.484
+virchow_raw|site_centered      0.460         0.428             1.000          0.619              0.471                  1.000               0.857                   0.473
+swin_raw|mean                  0.458         0.456             1.000          0.714              0.493                  1.000               0.667                   0.486
+swin_raw|mean+spread           0.456         0.428             1.000          0.667              0.483                  1.000               0.810                   0.486
+phikon_raw|mean                0.455         0.408             1.000          0.714              0.488                  1.000               0.905                   0.480
+phikonv2_norm|mean+spread      0.455         0.474             1.000          0.762              0.502                  1.000               0.524                   0.474
+phikon_norm|mean+spread        0.454         0.448             1.000          0.524              0.478                  1.000               0.571                   0.468
+uni_raw|mean                   0.453         0.416             1.000          0.619              0.495                  1.000               0.952                   0.500
+phikon_raw|site_centered       0.452         0.384             1.000          0.762              0.483                  1.000               0.952                   0.488
+uni_raw|site_centered          0.449         0.361             1.000          0.714              0.481                  1.000               0.952                   0.475
+virchow2_raw|mean+spread       0.444         0.415             1.000          0.762              0.499                  1.000               0.810                   0.483
+virchow2_raw|mean              0.440         0.434             1.000          0.762              0.497                  1.000               0.857                   0.493
+uni_norm|mean+spread           0.439         0.445             1.000          0.905              0.501                  1.000               0.667                   0.481
+virchow2_raw|site_centered     0.434         0.353             1.000          0.857              0.480                  1.000               0.952                   0.485
+virchow2_norm|mean+spread      0.431         0.410             1.000          0.762              0.499                  1.000               0.857                   0.488
+phikonv2_norm|mean             0.429         0.449             1.000          0.667              0.487                  1.000               0.667                   0.472
+virchow2_norm|site_centered    0.428         0.390             1.000          0.857              0.478                  1.000               0.952                   0.482
+virchow2_norm|mean             0.423         0.413             1.000          0.857              0.489                  1.000               0.857                   0.481
+swin_norm|mean                 0.421         0.450             1.000          0.810              0.489                  1.000               0.762                   0.474
+virchow_norm|mean+spread       0.412         0.451             1.000          0.857              0.482                  1.000               0.571                   0.467
+phikon_norm|mean               0.402         0.406             1.000          0.857              0.483                  1.000               0.857                   0.466
+convnext_norm|mean+spread      0.400         0.339             1.000          0.762              0.471                  1.000               1.000                   0.464
+uni_norm|mean                  0.395         0.402             1.000          0.905              0.497                  1.000               0.905                   0.478
+swin_norm|mean+spread          0.389         0.363             1.000          0.905              0.487                  1.000               1.000                   0.493
+virchow_norm|mean              0.347         0.378             1.000          0.905              0.478                  1.000               0.952                   0.463
+
+against screen_results_128.csv: 21 shared variants, largest change 0.0006
+                             current  site_grouped
+swin_raw|mean+spread          0.0004        0.0000
+swin_norm|site_centered       0.0002        0.0002
+convnext_norm|site_centered   0.0002        0.0002
+swin_raw|mean                 0.0002        0.0000
+swin_norm|mean+spread         0.0002        0.0000
+149 patients, 63 methylated, 20 shuffles, encoders ['swin_norm', 'phikon_norm', 'phikonv2_norm', 'convnext_norm']
+
+[current] tile_level: family-wise null median 0.557, 95th percentile 0.649
+   0.540  phikonv2_norm|tile_level|alpha=1000
+   0.523  phikonv2_norm|tile_level|alpha=10000
+   0.518  phikon_norm|tile_level|alpha=10000
+   0.515  phikon_norm|tile_level|alpha=1000
+   0.494  phikon_norm|tile_level|alpha=100000
+   0.485  phikonv2_norm|tile_level|alpha=100000
+   0.462  convnext_norm|tile_level|alpha=10000
+   0.461  convnext_norm|tile_level|alpha=1000
+
+[current] cluster: family-wise null median 0.557, 95th percentile 0.666
+   0.496  phikonv2_norm|cluster4 (17% of tiles)
+   0.479  convnext_norm|cluster7 (17% of tiles)
+   0.476  convnext_norm|cluster4 (16% of tiles)
+   0.469  swin_norm|cluster1 (20% of tiles)
+   0.462  convnext_norm|cluster0 (9% of tiles)
+   0.462  phikon_norm|cluster5 (18% of tiles)
+   0.460  phikon_norm|cluster7 (10% of tiles)
+   0.460  convnext_norm|cluster6 (17% of tiles)
+
+[site_grouped] tile_level: family-wise null median 0.540, 95th percentile 0.649
+   0.575  phikonv2_norm|tile_level|alpha=1000
+   0.528  phikonv2_norm|tile_level|alpha=10000
+   0.518  phikon_norm|tile_level|alpha=1000
+   0.511  convnext_norm|tile_level|alpha=1000
+   0.503  phikon_norm|tile_level|alpha=10000
+   0.498  convnext_norm|tile_level|alpha=10000
+   0.486  phikonv2_norm|tile_level|alpha=100000
+   0.481  swin_norm|tile_level|alpha=10000
+
+[site_grouped] cluster: family-wise null median 0.554, 95th percentile 0.647
+   0.499  swin_norm|cluster2 (10% of tiles)
+   0.489  convnext_norm|cluster7 (17% of tiles)
+   0.479  swin_norm|cluster4 (5% of tiles)
+   0.470  swin_norm|cluster1 (20% of tiles)
+   0.462  swin_norm|cluster3 (14% of tiles)
+   0.456  convnext_norm|cluster4 (16% of tiles)
+   0.454  swin_norm|cluster5 (13% of tiles)
+   0.451  swin_norm|cluster0 (16% of tiles)
+tile and cluster screens on the Nov 25 tiles: 58 of 88 variants comparable, largest change 0.0030
+protocol      variant                            
+site_grouped  swin_norm|cluster5 (13% of tiles)      0.0030
+current       swin_norm|cluster5 (13% of tiles)      0.0028
+site_grouped  phikon_norm|cluster5 (18% of tiles)    0.0024
+current       phikon_norm|cluster3 (11% of tiles)    0.0007
+site_grouped  phikon_norm|cluster2 (17% of tiles)    0.0007

@@ -1,0 +1,19 @@
+run: full_color_fold4
+group: Full-data baselines (stain reference and augmentation conditions), Swin V2-T, all TCGA patients, 5 folds
+fold: 4  seed: 0  condition: real  valid for results: True
+patients: train 119, validation 30, external 83
+settings given on the command line: {"color_jitter": 0.2, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "AB_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.853189               0.81219                  45.9                  82.6                9630.6
+                   1                     2              0.812724              0.810428                  14.5                  83.4                9737.7
+                   1                     3              0.802676              0.822348                  13.7                  83.4                9740.4
+                   1                     4              0.804786              0.838056                  13.9                    82                9740.4
+                   1                     5              0.768477              0.966586                  14.3                  83.2                9740.4
+                   1                     6              0.807849              0.837225                  14.2                  84.7                9740.4
+                   1                     7              0.780131               0.81873                  14.3                  83.2                9740.4
+
+lowest validation loss 0.810428 at stage 1 epoch 2; epoch kept by the run (best_epochs in the record): [2]
+held-out AUROC of this run: 0.4977 on 30 patients (13 methylated)
+total seconds: 809.2
