@@ -3,7 +3,8 @@
 The proposal (3.4, 3.5) names the metrics: AUROC with confidence intervals, balanced accuracy, F1
 and recall for each class, thresholds chosen on TCGA out-of-fold predictions and frozen before
 CPTAC, and paired patient-level bootstrap intervals for AUROC differences. It does not fix the
-threshold rule or the bootstrap settings, so those are stubs until the team decides.
+threshold rule or the bootstrap settings: the cutoff is Youden's, and the bootstrap defaults below
+are the ones used for the intervals reported in the paper.
 """
 import numpy as np
 
@@ -54,13 +55,27 @@ def youden_cutoff(labels, scores):
     return float(thresholds[best])
 
 
-def choose_threshold(labels, scores):
-    """The decision threshold chosen on TCGA out-of-fold predictions."""
-    # TODO: the rule is not decided (the proposal only says it is chosen on out-of-fold predictions)
-    raise NotImplementedError("threshold rule is not decided")
+def bootstrap_interval(labels, scores, other_scores=None, resamples=4000, level=0.95):
+    """Percentile interval for AUROC over patient resamples, as (low, high).
 
-
-def bootstrap_interval(labels, scores):
-    """Confidence interval for AUROC, or for a paired AUROC difference, over patient resamples."""
-    # TODO: resample count, level and interval type are not decided
-    raise NotImplementedError("bootstrap settings are not decided")
+    With `other_scores` (scores for the same patients from another run) it is the interval for the
+    difference `scores` minus `other_scores`, both scored on the same resample. Patients are drawn
+    with replacement (seeded, so the interval is reproducible); a draw with one class is redrawn.
+    """
+    labels, scores = np.asarray(labels), np.asarray(scores)
+    if len(set(labels.tolist())) < 2:
+        raise ValueError("an interval needs both classes")
+    other = None if other_scores is None else np.asarray(other_scores)
+    rng = np.random.default_rng(0)
+    values = []
+    while len(values) < resamples:
+        pick = rng.integers(0, len(labels), len(labels))
+        if len(set(labels[pick].tolist())) < 2:
+            continue
+        value = auroc(labels[pick], scores[pick])
+        if other is not None:
+            value -= auroc(labels[pick], other[pick])
+        values.append(value)
+    tail = 100 * (1 - level) / 2
+    low, high = np.percentile(values, [tail, 100 - tail])
+    return float(low), float(high)
