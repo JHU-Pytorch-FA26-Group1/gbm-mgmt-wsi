@@ -1,0 +1,21 @@
+run: full_crop_fold1
+group: Full-data baselines (stain reference and augmentation conditions), Swin V2-T, all TCGA patients, 5 folds
+fold: 1  seed: 0  condition: real  valid for results: True
+patients: train 119, validation 30, external 83
+settings given on the command line: {"crop_scale": 0.5, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "AB_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.835232              0.796795                  45.1                  87.5                9630.6
+                   1                     2              0.805421              0.787509                    14                  86.8                9737.7
+                   1                     3              0.802292              0.810203                  13.9                    88                9740.4
+                   1                     4              0.795731              0.787033                  13.5                  88.3                9740.4
+                   1                     5              0.795169               0.79454                  14.2                  87.9                9737.8
+                   1                     6              0.789366              0.801972                  13.5                  88.9                9737.8
+                   1                     7              0.784364              0.787775                  13.8                  86.9                9737.8
+                   1                     8              0.781125              0.830178                  14.1                  86.4                9737.8
+                   1                     9              0.769274              0.806262                  13.9                  87.6                9737.8
+
+lowest validation loss 0.787033 at stage 1 epoch 4; epoch kept by the run (best_epochs in the record): [4]
+held-out AUROC of this run: 0.5463 on 30 patients (12 methylated)
+total seconds: 1045.0

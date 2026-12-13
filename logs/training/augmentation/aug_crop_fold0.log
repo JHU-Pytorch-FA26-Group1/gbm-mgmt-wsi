@@ -1,0 +1,18 @@
+run: aug_crop_fold0
+group: Crop and color jitter, Swin V2-T, half of the cohort, 5 folds
+fold: 0  seed: 0  condition: real  valid for results: True
+patients: train 55, validation 19, external 42
+settings given on the command line: {"crop_scale": 0.5, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "B_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.899757              0.880432                    32                  66.9                9630.6
+                   1                     2               0.85427              0.896683                   8.7                  67.1                9737.7
+                   1                     3              0.844906              0.911491                   8.8                  67.9                9737.7
+                   1                     4              0.857352              0.906948                   9.1                  67.2                9737.7
+                   1                     5               0.81815              0.986126                     9                  67.7                9737.7
+                   1                     6              0.799069               1.04471                     9                  68.3                9737.7
+
+lowest validation loss 0.880432 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [1]
+held-out AUROC of this run: 0.3068 on 19 patients (8 methylated)
+total seconds: 564.4

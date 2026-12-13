@@ -1,0 +1,19 @@
+run: heperm3_all_fold4
+group: He-style tile model trained on labels shuffled within each fold (null), 5 folds
+fold: 4  seed: 0  condition: real  valid for results: True
+patients: train 95, validation 24, test 30, external 83
+settings given on the command line: {"labels_csv": "labels_perm3.csv", "macenko_reference_file": "configs/macenko/cohort_tcga_start.npz", "num_workers": 20, "package_dir": "AB_qc-v5", "stain_method": "macenko", "vahadane_file": null, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss      validation_auroc         learning_rate         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1               0.56788               1.01362              0.664286           7.25725e-05                  85.2                   7.6               16967.3
+                   1                     2              0.396005               1.19145              0.592857              0.000145                  56.3                   7.4               17075.6
+                   1                     3              0.320387               1.12225              0.628571           0.000144576                  56.2                   8.3               17075.6
+                   1                     4              0.252615                1.1847                  0.65           0.000143308                  56.4                   7.6               17075.6
+                   1                     5              0.218813               1.28788              0.521429           0.000141212                  56.8                   7.9               17075.6
+                   1                     6              0.188728                1.5613                   0.6           0.000138315                  56.6                   7.4               17075.6
+
+lowest validation loss 1.013620 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [1]
+held-out AUROC of this run: 0.6380 on 30 patients (13 methylated)
+note: this run was trained and scored on labels shuffled within each fold, so its AUROC is against the shuffled labels
+total seconds: 642.5

@@ -1,0 +1,20 @@
+run: aug_both_fold1
+group: Crop and color jitter, Swin V2-T, half of the cohort, 5 folds
+fold: 1  seed: 0  condition: real  valid for results: True
+patients: train 59, validation 15, external 42
+settings given on the command line: {"color_jitter": 0.2, "crop_scale": 0.5, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "B_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.799769              0.746487                  32.7                  57.5                9630.6
+                   1                     2              0.784037              0.750383                    10                  56.5                9737.7
+                   1                     3              0.767059              0.657644                  10.1                  57.5                9737.7
+                   1                     4              0.788062              0.775325                  10.1                  57.5                9740.4
+                   1                     5              0.772834              0.659874                  10.2                  57.1                9740.4
+                   1                     6              0.772636              0.675165                    10                  57.5                9740.4
+                   1                     7              0.747282              0.816709                   9.6                  57.1                9740.4
+                   1                     8              0.774377              0.692624                    10                  57.3                9740.4
+
+lowest validation loss 0.657644 at stage 1 epoch 3; epoch kept by the run (best_epochs in the record): [3]
+held-out AUROC of this run: 0.3333 on 15 patients (3 methylated)
+total seconds: 630.5

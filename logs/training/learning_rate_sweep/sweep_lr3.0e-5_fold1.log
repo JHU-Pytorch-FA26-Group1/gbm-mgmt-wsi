@@ -1,0 +1,20 @@
+run: sweep_lr3.0e-5_fold1
+group: Learning rate sweep, Swin V2-T, half of the cohort, 5 folds
+fold: 1  seed: 0  condition: real  valid for results: True
+patients: train 59, validation 15, external 42
+settings given on the command line: {"max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "B_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 3e-05}], "validation_tiles_per_patient": 2048}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.808009              0.749008                  25.8                  44.6                9630.6
+                   1                     2              0.789845              0.760541                   7.5                  42.4                9737.7
+                   1                     3              0.773993              0.664249                   7.8                  42.5                9737.7
+                   1                     4              0.795846              0.746645                     8                  42.7                9740.4
+                   1                     5              0.783744              0.710508                   7.6                  42.8                9740.4
+                   1                     6              0.782629              0.720236                   7.3                  44.1                9740.4
+                   1                     7              0.781064              0.733597                   7.4                    44                9740.4
+                   1                     8              0.796518              0.730326                   7.6                  42.7                9740.4
+
+lowest validation loss 0.664249 at stage 1 epoch 3; epoch kept by the run (best_epochs in the record): [3]
+held-out AUROC of this run: 0.4722 on 15 patients (3 methylated)
+total seconds: 480.1

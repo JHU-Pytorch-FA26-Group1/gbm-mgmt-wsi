@@ -1,0 +1,19 @@
+run: full_tileref_fold4
+group: Full-data baselines (stain reference and augmentation conditions), Swin V2-T, all TCGA patients, 5 folds
+fold: 4  seed: 0  condition: real  valid for results: True
+patients: train 119, validation 30, external 83
+settings given on the command line: {"macenko_reference_file": null, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "AB_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.854669              0.812324                    45                    83                9630.6
+                   1                     2              0.815066              0.806093                    14                  81.2                9737.7
+                   1                     3              0.807017              0.823429                  13.5                  81.6                9740.4
+                   1                     4              0.802586              0.837479                  13.8                  80.4                9740.4
+                   1                     5              0.772305              0.961515                  13.5                  83.7                9740.4
+                   1                     6              0.814462              0.844576                  13.7                  82.2                9740.4
+                   1                     7              0.788245              0.818178                  13.8                  83.4                9740.4
+
+lowest validation loss 0.806093 at stage 1 epoch 2; epoch kept by the run (best_epochs in the record): [2]
+held-out AUROC of this run: 0.5611 on 30 patients (13 methylated)
+total seconds: 806.1

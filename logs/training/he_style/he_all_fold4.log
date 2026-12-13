@@ -1,0 +1,22 @@
+run: he_all_fold4
+group: He-style tile model, all tiles versus tumor-selected tiles, 5 folds
+fold: 4  seed: 0  condition: real  valid for results: True
+patients: train 95, validation 24, test 30, external 83
+settings given on the command line: {"macenko_reference_file": "configs/macenko/cohort_tcga_start.npz", "num_workers": 20, "package_dir": "AB_qc-v5", "stain_method": "macenko", "vahadane_file": null, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss      validation_auroc         learning_rate         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.585764               1.31654              0.335714           7.25725e-05                  84.6                   7.6               16967.3
+                   1                     2              0.443034               2.05699              0.242857              0.000145                  56.6                   9.2               17075.6
+                   1                     3              0.370031               1.96443              0.278571           0.000144576                  56.4                   7.5               17075.6
+                   1                     4               0.31347               2.14573              0.242857           0.000143308                  56.5                   7.2               17075.6
+                   1                     5              0.272035               1.98048              0.357143           0.000141212                  56.8                   7.6               17075.6
+                   1                     6              0.244121               2.30134              0.271429           0.000138315                  56.9                   7.4               17073.7
+                   1                     7               0.21793               2.10762                  0.35           0.000134654                  56.6                   7.3               17073.7
+                   1                     8              0.189903               2.40625                   0.3           0.000130274                  56.6                   7.4               17073.7
+                   1                     9              0.183007               2.73752                   0.3            0.00012523                  56.2                   7.7               17073.7
+                   1                    10              0.171301               2.34685              0.314286           0.000119586                  56.4                   7.3               17073.7
+
+lowest validation loss 1.316542 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [5]
+held-out AUROC of this run: 0.4977 on 30 patients (13 methylated)
+total seconds: 898.9
