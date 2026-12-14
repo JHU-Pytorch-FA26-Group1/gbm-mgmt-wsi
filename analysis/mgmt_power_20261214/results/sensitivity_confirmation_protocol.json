@@ -1,0 +1,16 @@
+{
+  "registered_utc": "2026-12-14T01:09:55.530503+00:00",
+  "primary_checks_closed": true,
+  "primary_checks": 14,
+  "primary_error_spent_including_failures": 0.027083333333333334,
+  "remaining_error_budget": 0.02291666666666667,
+  "secondary_curves": 24,
+  "maximum_rounds": 4,
+  "error_per_secondary_attempt": "remaining_error_budget / (24 * 2**round)",
+  "candidate_rule": "above all failing tested points; midpoint of a bracket wider than 50 patients, rounded up to 25; otherwise passing upper point; if none pass, 1.25 times maximum tested N",
+  "next_candidate": "increase by max(25, 5% of N rounded up to 25) after failed confirmation",
+  "replicates": 5000,
+  "seed_index_offset": "2000000 + round*100000 + replicate_index",
+  "source_sha256": "e0ebbc4b153855fa72826af6b5e9b547d26b08045ceee68528ddfd8449eb4d13",
+  "interpretation": "Sequentially allocated, predictable error spending with fresh cohorts; combined primary/secondary Monte Carlo overstatement probability at most .05. This is conditional on the generators, not a biological recruitment confidence statement."
+}

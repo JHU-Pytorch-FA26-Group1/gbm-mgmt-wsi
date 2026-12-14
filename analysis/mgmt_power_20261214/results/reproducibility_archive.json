@@ -1,0 +1,6 @@
+{
+  "file": "MGMT_power_followup_all_replicates.npz",
+  "bytes": 158479114,
+  "sha256": "d5402f947bb0969b3c648b97eb4d400c726c8efdf4529f6f4186ce79b696978c",
+  "includes": "Exact input bytes, all 694000 saved cohort outputs, recovered source, original seeded SD diagnostics, code and scientific records. Retained separately; excluded from Git."
+}
