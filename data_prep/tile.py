@@ -1,11 +1,11 @@
 """Extract tissue tiles from downloaded slides with TIAToolbox (224 px at 0.5 um/px by default).
 
 Examples:
-    python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --dry-run
-    python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --masks-only --slides C3N-02786-23
-    python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --slides C3N-02786-23
-    python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --workers 8
-    python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --audit
+    python data_prep/tile.py --root ~/gbm-data --subset B --dry-run
+    python data_prep/tile.py --root ~/gbm-data --subset B --masks-only --slides C3N-02786-23
+    python data_prep/tile.py --root ~/gbm-data --subset B --slides C3N-02786-23
+    python data_prep/tile.py --root ~/gbm-data --subset B --workers 8
+    python data_prep/tile.py --root ~/gbm-data --subset B --audit
 
 The tile grid and tile reads are TIAToolbox's SlidingWindowPatchExtractor; the mask, grid, roles and
 scores live in slides.py. This script adds lossless storage, receipts, an integrity audit and

@@ -3,6 +3,68 @@
 Predicting MGMT promoter methylation in IDH-wildtype glioblastoma from H&E whole-slide images.
 TCGA-GBM is the training and cross-validation cohort; CPTAC-GBM is held out for external evaluation.
 
+The report (`final_report.pdf`) found no detectable MGMT signal in H&E features: fine-tuned Swin V2-T and
+ConvNeXt V2-T models, linear probes on seven frozen encoders and permutation tests on three scored at chance,
+while the same features identified IDH status and the submitting hospital. "Reproducing the report" below
+maps each table and figure to its command and log.
+
+## Team
+
+| Member | Role |
+|---|---|
+| Couger Jaramillo | Pathologist review, ConvNeXt V2-T model testing, experiments |
+| Tian Liu | Data preparation, signal analysis, He et al. 2024 replication |
+| David Carrillo | Swin V2-T model testing, experiments |
+| Carlos Rivas | Data preparation, power analysis |
+
+
+## Reproducing the report
+
+**1. Set up the environment.** From the repository folder:
+
+```
+conda env create -f environment.yml
+conda activate gbm-mgmt
+```
+
+Model weights are downloaded from the Hugging Face Hub on first use. If the hub asks you to sign in or accept
+a model's terms, run `huggingface-cli login`. Instead of activating the environment yourself, you can pass
+`--create-env` to the script below: it creates `gbm-mgmt` if it is missing and runs every step with its
+Python. Colab, version pins and model licences are under "Environment details".
+
+**2. Rebuild the data.** `scripts/reproduce_data.sh` checks that the environment imports the pipeline's
+packages, downloads the slides, runs the tiling pipeline with the frozen settings (tiling-v7, QC policies
+qc-v5 and qc-v5-cptac) and writes the 1,000-tile package; `--extra` also builds the extra IDH-wildtype cohort
+and the IDH-mutant control and joins the extra cohort to the main one. It needs about 190 GB for the slides
+and the GrandQC masks in `<root>/external/grandqc/` (see "GrandQC artifact fractions"); `--dry-run` prints
+every command first. `--root` and `--packages` can be any folders on a disk with about 200 GB free (not
+inside a cloud-synced folder); `~/gbm-data` and `~/gbm-packages` below are only examples.
+
+```
+scripts/reproduce_data.sh --root ~/gbm-data --packages ~/gbm-packages --dry-run
+scripts/reproduce_data.sh --root ~/gbm-data --packages ~/gbm-packages --workers 8 --extra
+```
+
+**3. Run the models and analyses.** Embeddings, probes, signal tests and power simulations run from the
+packages with the commands in "Frozen-encoder analysis" (each embedding takes hours, on a GPU or Apple
+Silicon). The fine-tuned models run with `python -m training.run train` (see "Training").
+
+**4. Results and logs.** Every result below was produced from these packages. Logs are in `logs/`, one
+folder per experiment.
+
+| Report | What | Command | Log |
+|---|---|---|---|
+| 3.2–3.4, Table 5 | Masking, tiling, GrandQC, QC, export, packages | `scripts/run_pipeline.sh`, `package.py`, `combine.py` | `logs/preprocessing/` |
+| 3.5, 3.7, 4.1, 4.2 | Stain, tile-cap, augmentation, freezing and learning-rate runs (Swin V2-T) | `python -m training.run train` | `logs/training/` (`INDEX.txt` lists every run) |
+| 3.5, 3.7, 4.3, 4.4 | ConvNeXt V2-T runs: Vahadane vs Macenko, bag size, tile quality, site-specific folds, mixed cohort | TODO | TODO |
+| 5.1.2, Table 4 | He et al. replication and the leaky split | `configs/he2024.yaml`; `probe --split tiles` | `logs/training/he_style*/`, `logs/replication/` |
+| 5.1.2, Figs 2–3 | Tumor-only vs all-tissue tiles | TODO | TODO |
+| 5.2.1, Table 2 | Linear probes on seven frozen encoders | TODO (`experiments/frozen_features/` on branch `frozen-feature-screen`) | `logs/frozen_encoder_screen/` |
+| 5.2.2 | ResNet50 fine-tune | TODO | TODO |
+| 5.3, Table 3 | MGMT signal tests, IDH control, hospital accuracy | `embed`, `signal`, `probe` (see "Frozen-encoder analysis") | `logs/embedding/`, `logs/signal/`, `logs/probe/` |
+| 5.4, Tables 6–7, Fig 1 | MMD power simulations | TODO | TODO |
+| — | Power without hospital effects (149 patients, PC1) | `signal --part power --no-strata` | `logs/power/` |
+
 
 ## Data
 
@@ -13,31 +75,33 @@ No image data is stored in this repository. Slides are downloaded from the publi
 | TCGA-GBM | [GDC Data Portal](https://portal.gdc.cancer.gov/projects/TCGA-GBM) (diagnostic H&E SVS) | 151 | 320 | 149.9 GB |
 | CPTAC-GBM | [TCIA PathDB](https://www.cancerimagingarchive.net/collection/cptac-gbm/) | 83 | 204 | 40.1 GB |
 
+Two more TCGA-GBM cohorts were added later, each with its own manifest and pipeline wrapper (see "Extra
+cohorts"): the IDH-wildtype patients missing from the team table, and an IDH-mutant control.
+
 `manifests/collection_manifest.json` is the frozen slide list: one record per slide with patient ID,
 slide ID, file name, download URL, byte size and, for TCGA, the GDC MD5. `download.py` refuses to run
 unless this file's SHA-256 matches the hash pinned in the script, so everyone downloads the same slides.
 
-## Environment
+## Environment details
 
-Local (conda):
-
-```
-conda env create -f environment.yml
-conda activate gbm-mgmt
-```
-
-Google Colab (pip):
+Local setup is step 1 of "Reproducing the report". On Google Colab, use pip instead:
 
 ```
 !pip install -r requirements.txt
 ```
 
-Both install everything in `requirements.txt`, including TIAToolbox 2.1.3 for tiling. The libraries that
+conda and pip both install everything in `requirements.txt`, including TIAToolbox 2.1.3 for tiling and timm for
+ConvNeXt V2-T and the frozen encoders. The libraries that
 decode, resample or normalize pixels (NumPy, OpenCV, Pillow, h5py, scikit-image, OpenSlide's Python
 binding) are pinned to the versions the pilot ran with, so every machine that trains from a package uses the
 same code; every output also records the versions it was made with. TIAToolbox is large (it pulls in
 PyTorch) and pins versions of NumPy and PyTorch. On Colab, if you only need to download
 slides, `!pip install requests tqdm` is enough and leaves Colab's own packages alone.
+
+Model weights are downloaded from the Hugging Face Hub on first use (`timm/convnextv2_tiny.fcmae_ft_in22k_in1k`,
+`bioptimus/H0-mini`). If the hub asks you to sign in or accept a model's terms, run `huggingface-cli login`
+first. H0-mini is CC BY-NC-ND 4.0 and the ConvNeXt V2 weights are CC BY-NC 4.0, so no embeddings or
+checkpoints are stored in this repository.
 
 ## Downloading slides
 
@@ -53,8 +117,8 @@ version `gbm-team-halves-v1`) and does not use MGMT labels. It is a work split o
 Check the selection first, then download:
 
 ```
-python data_prep/download.py --root ~/Bioinformatics/WSI/data --subset B --dry-run
-python data_prep/download.py --root ~/Bioinformatics/WSI/data --subset B
+python data_prep/download.py --root ~/gbm-data --subset B --dry-run
+python data_prep/download.py --root ~/gbm-data --subset B
 ```
 
 On Colab, mount Drive in a notebook cell first and flush it afterwards:
@@ -138,8 +202,8 @@ Then, outside the shell script: `package.py` copies an export and its model tile
 and `combine.py` joins the packages of halves A and B (see "Packages for training").
 
 ```
-scripts/run_pipeline.sh --root ~/Bioinformatics/WSI/data --subset B                 # tile, audit, grandqc, qc, export
-scripts/run_pipeline.sh --root ~/Bioinformatics/WSI/data --subset B --steps masks --workers 8
+scripts/run_pipeline.sh --root ~/gbm-data --subset B                 # tile, audit, grandqc, qc, export
+scripts/run_pipeline.sh --root ~/gbm-data --subset B --steps masks --workers 8
 scripts/run_pipeline.sh --root /workspace/GBM_MGMT --subset A --steps register,tile,audit,qc
 scripts/run_pipeline.sh --help
 ```
@@ -171,9 +235,7 @@ loader.py   for training code: read tiles, patient bags, Macenko per fold (not u
 TIAToolbox's `SlidingWindowPatchExtractor`; the mask, roles and scores are in `slides.py`. It reads, scores
 and records **every** tissue tile, stores the pixels of all of them or of a seeded sample per slide
 (`max_tiles_per_slide`), and makes no quality decisions: those come from `configs/qc_policy.yaml`, so
-changing a QC cutoff never means re-tiling. The real-patch cache feeds both training conditions
-(real-only and real + synthetic); synthetic patches are generated separately and matched to the same
-224 px, 0.5 µm/px geometry.
+changing a QC cutoff never means re-tiling. The same tile cache feeds every model.
 
 The settings live in `configs/tiling.yaml`:
 
@@ -198,11 +260,11 @@ overwrites an old one. Change any setting, or `CODE_VERSION` in `common.py`, and
 `tile.py` refuses to add slides to a folder that already holds slides from another config or code.
 
 ```
-python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --dry-run
-python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --masks-only --slides C3N-02786-23
-python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --slides C3N-02786-23
-python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B
-python data_prep/tile.py --root ~/Bioinformatics/WSI/data --subset B --audit
+python data_prep/tile.py --root ~/gbm-data --subset B --dry-run
+python data_prep/tile.py --root ~/gbm-data --subset B --masks-only --slides C3N-02786-23
+python data_prep/tile.py --root ~/gbm-data --subset B --slides C3N-02786-23
+python data_prep/tile.py --root ~/gbm-data --subset B
+python data_prep/tile.py --root ~/gbm-data --subset B --audit
 ```
 
 | Option | Meaning |
@@ -352,11 +414,11 @@ One policy per cohort: to give CPTAC its own policy (for example because its sta
 `patient_index.csv`), so the external result can be reported with and without them. Run `qc.py` once per policy and pass both to `export.py`:
 
 ```
-python data_prep/qc.py --root ~/Bioinformatics/WSI/data --subset B
-python data_prep/qc.py --root ~/Bioinformatics/WSI/data --subset B --policy configs/qc_policy_cptac.yaml   # one per cohort
-python data_prep/export.py --root ~/Bioinformatics/WSI/data --subset B \
+python data_prep/qc.py --root ~/gbm-data --subset B
+python data_prep/qc.py --root ~/gbm-data --subset B --policy configs/qc_policy_cptac.yaml   # one per cohort
+python data_prep/export.py --root ~/gbm-data --subset B \
     --policy configs/qc_policy.yaml configs/qc_policy_cptac.yaml
-scripts/run_pipeline.sh --root ~/Bioinformatics/WSI/data --subset B --steps qc,export \
+scripts/run_pipeline.sh --root ~/gbm-data --subset B --steps qc,export \
     --policy configs/qc_policy.yaml --policy configs/qc_policy_cptac.yaml
 ```
 
@@ -381,7 +443,7 @@ and its 10× artifact checkpoint, `GrandQC_MPP1.pth`.
 
 ```
 tar -xf external/grandqc/GBM.tar -C external/grandqc && mv external/grandqc/GBM/mask_qc external/grandqc/TCGA
-python data_prep/grandqc.py --root ~/Coding/WSI/data --subset B
+python data_prep/grandqc.py --root ~/gbm-data --subset B
 ```
 
 For each tiled slide it checks that the mask matches the slide's size at 1.0 µm/px (within 1%), then
@@ -431,7 +493,7 @@ of review.
 `data_prep/export.py` builds `modeling_patches.csv`, the only list the model should read:
 
 ```
-python data_prep/export.py --root ~/Bioinformatics/WSI/data --subset B
+python data_prep/export.py --root ~/gbm-data --subset B
 ```
 
 A tile is included only if:
@@ -505,6 +567,14 @@ cap) from its slide, checks
   234 patients; otherwise it is refused unless `--allow-partial`. It copies no tiles: its rows point at
   each part's folder (relative paths), so keep the parts next to the combined folder, for example all in
   one `packages/` folder.
+- `package.py --max-tiles-per-patient N --stored-only` writes a slim package: at most N stored tiles per
+  patient, a seeded draw spread over the patient's slides. With `--package` instead of `--export` it slims an
+  existing package. The frozen-encoder analysis and the expanded-cohort runs read 1,000-tile packages
+  (`AB_qc-v5_cap1000`, `ABW_qc-v5_cap1000`):
+
+  ```
+  python data_prep/package.py --package <full package> --out <new folder> --max-tiles-per-patient 1000 --stored-only
+  ```
 
 Store packages on OneDrive (or any shared drive) and copy them to local disk on the training machine:
 reading thousands of random tiles per epoch through a sync client is slow. After copying, run
@@ -571,7 +641,77 @@ Folds come from `folds_csv`, not from the package's own fold column, so a differ
 
 `configs/he2024.yaml` reproduces He et al. 2024's "whole tissue" model (`model_kind: tile`): every tile carries its patient's label, Swin V2-T scores each tile (tiles resized to 256 px for its ImageNet weights, `input_size`), each epoch draws `tiles_per_class_per_epoch` tiles from each class (`tile_sampling: class` as in the paper, or `patient` to split a class evenly over its patients), AdamW with a per-step warmup and cosine schedule (mmpretrain's Swin schedule), mixed precision on CUDA, and a patient score from the tiles (`aggregation: he_weighted`, weights |p - 0.5|, or `mean`). With inner validation the cutoff is Youden's on the validation patients, else 0.5; `predictions.csv` holds each held-out patient's score and the run's cutoff (`report.cutoff_metrics` pools them), and `tile_predictions.csv.gz` every scored tile. Its stain normalization is Vahadane with one source matrix per slide: `python -m training.run vahadane-fit --package FOLDER --out configs/vahadane/ab_qc-v5.npz --workers 4` fits the target on one tile from each of up to 64 TCGA patients and each slide on up to 16 of its tiles (`training/stain.py` says why it does not use TIAToolbox's Vahadane extractor), and `stain_method: vahadane` with `vahadane_file` uses it. Before a long run, `python -m training.run benchmark --config configs/he2024.yaml --backbone swin_v2_t --device cuda --set num_workers=4` prints the loader and GPU rates and the minutes per epoch.
 
-Each backbone is one file in `training/backbones/` with `build(settings, pretrained=True)` returning the module and its embedding length for a batch of 224 x 224 tiles. Not built yet: the synthetic-data condition, loading a checkpoint to resume training, mixed precision for bag models, and the threshold rule and bootstrap intervals for the metrics.
+Each backbone is one file in `training/backbones/` with `build(settings, pretrained=True)` returning the module and its embedding length for a batch of 224 x 224 tiles. Not built yet: the synthetic-data condition, loading a checkpoint to resume training, and mixed precision for bag models. Thresholded metrics use Youden's cutoff (`metrics.youden_cutoff`), and
+AUROC intervals use a class-stratified patient bootstrap (`metrics.bootstrap_interval`: 2,000 resamples, 95%
+percentile intervals; a paired difference uses the same draw for both runs).
+
+## Frozen-encoder analysis
+
+Three subcommands test whether the image features carry any MGMT signal at all, without fine-tuning.
+
+**Embeddings.** `embed` runs a frozen encoder over every tile of a package and saves one vector per tile:
+
+```
+python -m training.run embed --model h0-mini --package data/packages/AB_qc-v5_cap1000 --out ../embeddings/h0-mini_ab_qc-v5_cap1000
+```
+
+`--model` is `h0-mini` (1,536 features: class token plus mean patch token), `swin_v2_t` or `convnext_v2_t`
+(768 features, the pretrained weights our fine-tuned runs start from). Tiles are not stain-normalized unless
+`--vahadane-file` is given. The run is resumable and writes `record.json` with the model, timm version and
+file hashes (copies in `logs/embedding/`).
+
+**Probes.** `probe` fits linear classifiers on the embeddings, patient-mean or per-tile, scores the held-out
+fold of each split with a bootstrap interval, and writes `site_diagnostic.json`: how well the same features
+predict the submitting hospital (balanced accuracy, 5-fold, hospitals with at least 5 patients).
+`--split tiles` or `--split slides` with `--hold-out FOLD` reproduces a leaky split, where tiles or slides of
+one patient fall on both sides.
+
+**Signal tests.** `signal` runs permutation tests on patient-mean features. `--part tests` (default): a
+fixed-C logistic classifier, energy distance and MMD (on z-scored features and on the top 10 and 50
+principal components), and a per-feature test with Benjamini–Hochberg correction; labels are shuffled within
+hospital unless `--no-strata`. Other parts: `information`, `samples`, `equivalence`, `power`, `paired`
+(needs `--tile-list`) and `external` (TCGA to CPTAC). `--labels-csv`, `--label-column`, `--positive` and
+`--negative` switch the label, for example to IDH.
+
+Commands behind Table 3 (repeat with `swin_v2_t` and `convnext_v2_t`; outputs go to `data/runs/`, which git
+ignores, and the console output is in `logs/`):
+
+```
+python -m training.run signal --embeddings ../embeddings/h0-mini_ab_qc-v5_cap1000 --out data/runs/mgmt_signal_h0-mini
+python -m training.run signal --embeddings ../embeddings/h0-mini_ab_qc-v5_cap1000 ../embeddings/h0-mini_idh_qc-v5_cap1000 \
+    --folds-csv manifests/idh_mutant/idh_cv_folds.csv --labels-csv manifests/idh_mutant/idh_labels.csv \
+    --label-column idh_status --positive Mutant --negative Wildtype --out data/runs/idh_signal_h0-mini
+python -m training.run probe --embeddings ../embeddings/h0-mini_ab_qc-v5_cap1000 --classifiers patient_mean \
+    --site-options none --no-final --out data/runs/probe_sites_h0-mini
+python -m training.run signal --part power --no-strata --effects 0.1 0.2 0.35 --sizes 149 500 1000 2000 4000 \
+    --directions pc1 --embeddings ../embeddings/h0-mini_ab_qc-v5_cap1000 --out data/runs/power_h0-mini
+python -m training.run probe --embeddings ../embeddings/h0-mini_ab_qc-v5_cap1000 --folds-csv manifests/he2024_split_folds.csv \
+    --split tiles --hold-out 0 --site-options none standardize coral --out data/runs/leak_tiles_holdout0
+```
+
+## Extra cohorts
+
+Two TCGA-GBM cohorts were processed after the main one, each through a wrapper that calls the unchanged
+`data_prep` steps with its own manifest, fold file and data folder:
+
+- **Extra IDH-wildtype patients** (`scripts/wt_extra/`, `manifests/wt_extra/`): 43 TCGA-GBM patients that
+  Ceccarelli et al. 2016 call IDH-wildtype with an MGMT call and that have a diagnostic slide in GDC, but
+  that are not in the team table. `make_manifest.py` builds their slide manifest, `run.py` runs download,
+  tiling, GrandQC, QC (`configs/qc_policy_wt_extra.yaml`: the frozen cutoffs plus this batch's pen list),
+  export and package, `make_experiments.py` writes matched label and fold files with every TCGA label taken
+  from Ceccarelli et al. (one patient is left unlabelled), and `combine.py` joins packages A, B and this
+  batch into `ABW_qc-v5_cap1000` (193 TCGA patients).
+- **IDH-mutant control** (`scripts/idh_mutant/`, `manifests/idh_mutant/`): the IDH-mutant TCGA-GBM patients,
+  processed with the frozen QC policy. `idh_labels.csv` and `idh_cv_folds.csv` give the IDH control of
+  Table 3 (149 IDH-wildtype against 23 IDH-mutant patients with tiles).
+
+```
+python scripts/wt_extra/run.py download
+python scripts/wt_extra/run.py register tile audit grandqc
+python scripts/wt_extra/run.py qc export package
+python scripts/wt_extra/make_experiments.py
+python scripts/wt_extra/combine.py
+```
 
 ## Tests
 
@@ -614,11 +754,20 @@ data_prep/loader.py     read tiles, patient bags and Macenko per fold, for train
 training/               train and evaluate a backbone on a fold (python -m training.run)
 notebooks/experiments.ipynb  launch runs from a table of config overrides
 scripts/run_pipeline.sh run the steps in order for one subset
+scripts/reproduce_data.sh download, pipeline and packages end to end (--extra for the added cohorts)
 configs/tiling.yaml     tiling settings
 configs/qc_policy.yaml  tile QC cutoffs
-manifests/              frozen slide manifest, shared patient fold map
-tests/                  end-to-end tests on synthetic slides
-logs/                   run logs (ignored by git; add submitted logs with git add -f)
+configs/train.yaml      training settings; configs/backbones/ per-model overrides
+configs/he2024.yaml     He et al. 2024 replication settings
+manifests/              frozen slide manifest, shared patient fold map and labels
+manifests/wt_extra/     extra IDH-wildtype cohort: labels and fold files
+manifests/idh_mutant/   IDH-mutant control: labels and fold files
+scripts/fetch_package.sh copy a package from OneDrive or Google Drive with rclone
+scripts/wt_extra/       pipeline wrapper, experiment files and package join for the extra IDH-wildtype patients
+scripts/idh_mutant/     pipeline wrapper for the IDH-mutant control
+tests/                  end-to-end tests on synthetic slides, and training tests
+logs/                   submitted logs, one folder per experiment (new run logs are ignored by git;
+                        add submitted ones with git add -f)
 environment.yml         conda environment
 requirements.txt        pip requirements (also used by environment.yml)
 ```
@@ -626,6 +775,7 @@ requirements.txt        pip requirements (also used by environment.yml)
 ## Status
 
 - [x] Slide download and verification
-- [ ] Tissue masking and patch extraction (pipeline built; mask review and full run pending)
-- [ ] UNI2-h embeddings and PixCell synthetic bags
-- [ ] Model training (ConvNeXt V2-Tiny, Swin V2-Tiny) and evaluation
+- [x] Tissue masking, tiling, GrandQC, QC and export (TCGA, CPTAC, extra IDH-wildtype and IDH-mutant cohorts)
+- [x] Model training and evaluation (Swin V2-T, ConvNeXt V2-T; He et al. 2024 replication)
+- [x] Frozen-encoder embeddings, probes, signal tests and power simulations
+- Not done: the synthetic-data condition (PixCell) was dropped

@@ -1,7 +1,7 @@
 """Build the model input: modeling_patches.csv and a patient index, from QC decisions and reviews.
 
 Examples:
-    python data_prep/export.py --root ~/Bioinformatics/WSI/data --subset B
+    python data_prep/export.py --root ~/gbm-data --subset B
 
 A tile is in modeling_patches.csv only if all of these hold:
   - its slide was tiled with the current config and CODE_VERSION, and the latest tile.py --audit
