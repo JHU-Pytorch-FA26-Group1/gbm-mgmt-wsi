@@ -288,7 +288,8 @@ def print_external(summary):
 def print_power(summary):
     """Print the Part 5 summary; return 0."""
     print(f"{summary['source']}: {summary['patients']} patients ({summary['positives']} positive), "
-          f"{summary['replicates']} cohorts per cell, generator {summary['generator']}")
+          f"{summary['replicates']} cohorts per cell, generator {summary['generator']}, "
+          f"hospitals {'kept' if summary.get('hospital_strata', True) else 'ignored'}")
     for size, rates in summary["null_rejection_rate"].items():
         print(f"{size} patients: null rejection classifier {rates['classifier']:.3f}, "
               f"energy {rates['energy']:.3f} (expected about 0.05)")
@@ -329,7 +330,6 @@ def signal_command(args):
                 *where, c_value=args.c, permutations_count=args.permutations,
                 classifier_permutations=args.classifier_permutations, **common))
         if args.part == "power":
-            common.pop("within_strata")
             return print_power(signal_check.run_power(
                 *where, effects=tuple(args.effects), sizes=tuple(args.sizes),
                 directions=tuple(args.directions), replicates=args.replicates, c_value=args.c,
@@ -464,7 +464,8 @@ def main(argv=None):
     signal_parser.add_argument("--c", type=float, default=0.01, help="fixed logistic C")
     signal_parser.add_argument("--seed", type=int, default=0)
     signal_parser.add_argument("--no-strata", action="store_true",
-                               help="shuffle labels overall, not within each hospital")
+                               help="shuffle labels overall, not within each hospital; "
+                                    "power: simulate labels independent of hospital")
     signal_parser.add_argument("--part",
                                choices=["tests", "information", "samples", "equivalence", "power",
                                         "paired", "external"],

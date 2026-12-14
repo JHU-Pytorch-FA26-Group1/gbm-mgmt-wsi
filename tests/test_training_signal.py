@@ -385,6 +385,22 @@ def test_power_rises_with_effect_and_cohort_size_and_the_null_holds(tmp_path, ca
     assert run.print_power(summary) == 0 and "80% power, pc1 2.0 SD" in capsys.readouterr().out
 
 
+def test_power_can_ignore_hospitals(tmp_path, capsys):
+    """within_strata=False: one pooled stratum, a calibrated null on hospital-confounded data, and a
+    large planted shift still found; the summary and printout say hospitals were ignored."""
+    labels, folds_csv = make(tmp_path / "emb", seed=18, patients=120, site_shift=2.0,
+                             site_rates=[0.1, 0.2, 0.4, 0.6, 0.8, 0.9])
+    summary = signal_check.run_power(tmp_path / "emb", tmp_path / "o", folds_csv=folds_csv,
+                                     labels=labels, effects=(2.0,), sizes=(60, 240),
+                                     directions=("pc1",), replicates=40, within_strata=False)
+    assert summary["strata"] == 1 and summary["hospital_strata"] is False
+    table = pd.read_csv(tmp_path / "o" / "power.csv")
+    assert (table[table["patients"] == 240]["power"] >= 0.9).all()
+    assert all(rate <= 0.2 for rates in summary["null_rejection_rate"].values()
+               for rate in rates.values())
+    assert run.print_power(summary) == 0 and "hospitals ignored" in capsys.readouterr().out
+
+
 def test_mmd_matches_its_definition():
     """The vectorised unbiased MMD squared equals the double sums written out."""
     rng = np.random.default_rng(16)

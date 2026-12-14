@@ -1065,13 +1065,19 @@ def power_plot(table, path):
 
 def run_power(embeddings_dir, out, *, folds_csv, labels, source="TCGA", tile_lists=None,
               effects=POWER_EFFECTS, sizes=POWER_SIZES, directions=POWER_DIRECTIONS,
-              replicates=200, c_value=0.01, seed=0, generator="gaussian"):
-    """Part 5: simulated power on the real embeddings; write the folder, return the summary."""
+              replicates=200, c_value=0.01, seed=0, generator="gaussian", within_strata=True):
+    """Part 5: simulated power on the real embeddings; write the folder, return the summary.
+
+    With `within_strata` false, hospitals are ignored: generated patients come from one pooled
+    mean and covariance and labels are drawn independently of hospital, so a planted shift is the
+    only link between label and features (no hospital-mix association in the null or the shifts)."""
     # pylint: disable=too-many-arguments,too-many-locals
     started = time.perf_counter()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     ids, means, y, strata, _, facts = cohort(embeddings_dir, folds_csv, labels, source, tile_lists)
+    if not within_strata:
+        strata = np.full(len(ids), "all")
     spread = means.std(axis=0)
     z = (means - means.mean(axis=0)) / np.where(spread > 0, spread, 1)
     rows, thresholds, null_rates = power_simulation(
@@ -1086,7 +1092,7 @@ def run_power(embeddings_dir, out, *, folds_csv, labels, source="TCGA", tile_lis
         "patients_for_80_percent": {
             f"{d} {e} SD {t}": first_size(rows, d, e, t)
             for d in directions for e in effects for t in ("classifier", "energy")},
-        "generator": generator,
+        "generator": generator, "hospital_strata": bool(within_strata),
         "note": ("gaussian: new patients from each hospital's mean and the pooled within-hospital "
                  "covariance of the real patients" if generator == "gaussian" else
                  "resample: real patients, reused above the cohort size (copies share a fold), "
@@ -1097,7 +1103,8 @@ def run_power(embeddings_dir, out, *, folds_csv, labels, source="TCGA", tile_lis
     (out / "record.json").write_text(json.dumps({
         "part": "power", "generator": generator, "effects": list(effects), "sizes": list(sizes),
         "directions": list(directions), "replicates": replicates, "c": c_value, "seed": seed,
-        "energy_components": ENERGY_COMPONENTS, **facts, "folds_csv": str(folds_csv),
+        "energy_components": ENERGY_COMPONENTS, "within_strata": bool(within_strata), **facts,
+        "folds_csv": str(folds_csv),
         "folds_csv_sha256": sha256_file(folds_csv), "labels_sha256": probe.labels_hash(labels),
         "patients": list(map(str, ids)), "seconds": round(time.perf_counter() - started, 1),
         "finished_at_utc": datetime.now(timezone.utc).isoformat()}, indent=2), encoding="utf-8")
