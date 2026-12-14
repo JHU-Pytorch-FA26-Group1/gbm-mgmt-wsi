@@ -1,0 +1,18 @@
+run: sweep_lr3.0e-6_fold3
+group: Learning rate sweep, Swin V2-T, half of the cohort, 5 folds
+fold: 3  seed: 0  condition: real  valid for results: True
+patients: train 59, validation 15, external 42
+settings given on the command line: {"max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "B_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 3e-06}], "validation_tiles_per_patient": 2048}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.883106              0.901473                  25.9                  43.9                9630.6
+                   1                     2              0.885813              0.961088                   7.4                  43.1                9737.7
+                   1                     3              0.867562              0.966646                   7.6                    44                9737.7
+                   1                     4              0.848212              0.935135                   7.5                  43.8                9737.7
+                   1                     5              0.846638              0.960529                   7.5                  42.9                9737.7
+                   1                     6              0.838298               1.00347                   7.5                  42.9                9737.7
+
+lowest validation loss 0.901473 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [1]
+held-out AUROC of this run: 0.6071 on 15 patients (7 methylated)
+total seconds: 378.9

@@ -1,0 +1,18 @@
+run: full_stages0_lr1e-3_fold3
+group: Freezing parts of the backbone, Swin V2-T, all TCGA patients, 5 folds
+fold: 3  seed: 0  condition: real  valid for results: True
+patients: train 120, validation 29, external 83
+settings given on the command line: {"max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "AB_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 0.001}], "trainable_stages": 0, "validation_tiles_per_patient": 2048, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.824244              0.844355                  34.2                  58.9                1093.9
+                   1                     2              0.814816              0.856425                   6.9                  59.4                1202.3
+                   1                     3              0.808269              0.893564                   6.5                  60.4                1202.3
+                   1                     4              0.789881              0.900687                   6.7                  58.6                1202.3
+                   1                     5              0.758943              0.854047                   6.8                  58.5                1202.3
+                   1                     6              0.756961              0.865491                     7                  58.3                1202.3
+
+lowest validation loss 0.844355 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [1]
+held-out AUROC of this run: 0.3382 on 29 patients (12 methylated)
+total seconds: 491.4

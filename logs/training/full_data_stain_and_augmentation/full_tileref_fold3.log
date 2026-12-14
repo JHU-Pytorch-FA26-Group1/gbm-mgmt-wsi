@@ -1,0 +1,18 @@
+run: full_tileref_fold3
+group: Full-data baselines (stain reference and augmentation conditions), Swin V2-T, all TCGA patients, 5 folds
+fold: 3  seed: 0  condition: real  valid for results: True
+patients: train 120, validation 29, external 83
+settings given on the command line: {"macenko_reference_file": null, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "AB_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.816296              0.804549                  41.8                    87                9630.6
+                   1                     2              0.802595              0.805938                  14.1                  86.2                9737.7
+                   1                     3              0.801023              0.814092                  13.6                  83.6                9737.7
+                   1                     4              0.801639               0.85864                  13.7                  86.1                9737.7
+                   1                     5              0.786047              0.872461                  13.8                  85.4                9737.7
+                   1                     6              0.780438              0.830442                    14                    85                9737.7
+
+lowest validation loss 0.804549 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [1]
+held-out AUROC of this run: 0.3431 on 29 patients (12 methylated)
+total seconds: 731.8

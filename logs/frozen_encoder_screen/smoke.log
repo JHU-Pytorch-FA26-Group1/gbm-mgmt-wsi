@@ -1,0 +1,47 @@
+|2026-12-03|17:17:18.319| [INFO] Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+|2026-12-03|17:17:18.429| [INFO] HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+|2026-12-03|17:17:18.520| [INFO] HTTP Request: HEAD https://huggingface.co/timm/convnextv2_tiny.fcmae_ft_in22k_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+|2026-12-03|17:17:20.067| [INFO] [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+|2026-12-03|17:17:20.188| [INFO] HTTP Request: HEAD https://huggingface.co/owkin/phikon/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+|2026-12-03|17:17:20.283| [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/owkin/phikon/057cc0295895c2df3dd7681a89680da6015cbefe/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:20.379| [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/owkin/phikon/057cc0295895c2df3dd7681a89680da6015cbefe/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:20.483| [INFO] HTTP Request: HEAD https://huggingface.co/owkin/phikon/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 200/200 [00:00<00:00, 8087.35it/s]
+|2026-12-03|17:17:23.900| [INFO] HTTP Request: HEAD https://huggingface.co/owkin/phikon-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+|2026-12-03|17:17:23.999| [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/owkin/phikon-v2/2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:24.093| [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/owkin/phikon-v2/2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:24.195| [INFO] HTTP Request: HEAD https://huggingface.co/owkin/phikon-v2/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 439/439 [00:00<00:00, 7898.84it/s]
+|2026-12-03|17:17:27.614| [INFO] HTTP Request: HEAD https://huggingface.co/MahmoodLab/UNI/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:27.708| [INFO] HTTP Request: GET https://huggingface.co/MahmoodLab/UNI/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:30.230| [INFO] Loading pretrained weights from Hugging Face hub (MahmoodLab/UNI)
+|2026-12-03|17:17:30.319| [INFO] HTTP Request: HEAD https://huggingface.co/MahmoodLab/UNI/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+|2026-12-03|17:17:30.412| [INFO] HTTP Request: HEAD https://huggingface.co/MahmoodLab/UNI/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+|2026-12-03|17:17:35.455| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:35.552| [INFO] HTTP Request: GET https://huggingface.co/paige-ai/Virchow/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:41.199| [INFO] Loading pretrained weights from Hugging Face hub (paige-ai/Virchow)
+|2026-12-03|17:17:41.305| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+|2026-12-03|17:17:45.929| [INFO] [paige-ai/Virchow] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+|2026-12-03|17:17:46.483| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow2/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:46.578| [INFO] HTTP Request: GET https://huggingface.co/paige-ai/Virchow2/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:17:51.618| [INFO] Loading pretrained weights from Hugging Face hub (paige-ai/Virchow2)
+|2026-12-03|17:17:51.727| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow2/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+|2026-12-03|17:17:57.051| [INFO] [paige-ai/Virchow2] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+1/149 chunks, 2/298 tiles, 12s
+26/149 chunks, 52/298 tiles, 15s
+51/149 chunks, 102/298 tiles, 19s
+76/149 chunks, 152/298 tiles, 23s
+101/149 chunks, 202/298 tiles, 26s
+126/149 chunks, 252/298 tiles, 30s
+|2026-12-03|17:18:36.437| [INFO] HTTP Request: GET https://huggingface.co/api/models/owkin/phikon "HTTP/1.1 200 OK"
+|2026-12-03|17:18:36.526| [INFO] HTTP Request: GET https://huggingface.co/api/models/owkin/phikon-v2 "HTTP/1.1 200 OK"
+|2026-12-03|17:18:36.618| [INFO] HTTP Request: GET https://huggingface.co/api/models/MahmoodLab/UNI "HTTP/1.1 200 OK"
+|2026-12-03|17:18:36.777| [INFO] HTTP Request: GET https://huggingface.co/api/models/paige-ai/Virchow "HTTP/1.1 200 OK"
+|2026-12-03|17:18:36.870| [INFO] HTTP Request: GET https://huggingface.co/api/models/paige-ai/Virchow2 "HTTP/1.1 200 OK"
+done in 38.9s: 298 tiles, ['convnext_norm', 'phikon_norm', 'phikon_raw', 'phikonv2_norm', 'phikonv2_raw', 'swin_norm', 'swin_raw', 'uni_norm', 'uni_raw', 'virchow2_norm', 'virchow2_raw', 'virchow_norm', 'virchow_raw']
+smoke ok: 298 tiles; seconds per encoder for 149,000 tiles at this rate (both stains): {'swin': 1900.0, 'convnext': 600.0, 'phikon': 700.0, 'phikonv2': 1400.0, 'uni': 1700.0, 'virchow': 2350.0, 'virchow2': 2350.0}
+estimated embedding total (minutes): 183.3

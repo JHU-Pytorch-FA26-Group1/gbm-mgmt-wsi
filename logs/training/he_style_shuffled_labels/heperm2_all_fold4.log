@@ -1,0 +1,26 @@
+run: heperm2_all_fold4
+group: He-style tile model trained on labels shuffled within each fold (null), 5 folds
+fold: 4  seed: 0  condition: real  valid for results: True
+patients: train 95, validation 24, test 30, external 83
+settings given on the command line: {"labels_csv": "labels_perm2.csv", "macenko_reference_file": "configs/macenko/cohort_tcga_start.npz", "num_workers": 20, "package_dir": "AB_qc-v5", "stain_method": "macenko", "vahadane_file": null, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss      validation_auroc         learning_rate         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.567337              0.893104              0.592857           7.25725e-05                  85.6                   7.6               16967.3
+                   1                     2              0.399388               1.16199                  0.65              0.000145                  56.5                   7.4               17075.6
+                   1                     3              0.318675                1.3777              0.578571           0.000144576                  56.5                   8.9               17073.7
+                   1                     4              0.255563               1.59696              0.535714           0.000143308                  56.6                   7.6               17073.7
+                   1                     5               0.22404               1.44002              0.592857           0.000141212                  56.5                   7.4               17073.7
+                   1                     6              0.200861                1.5878              0.678571           0.000138315                  56.7                   7.4               17073.7
+                   1                     7              0.182759               1.63093              0.628571           0.000134654                  56.8                   7.5               17077.3
+                   1                     8              0.172754               1.25164              0.721429           0.000130274                  56.5                   7.4               17077.3
+                   1                     9              0.158969               2.00513              0.621429            0.00012523                  56.5                   7.4                 17080
+                   1                    10              0.143161               1.49563                   0.7           0.000119586                  56.6                   7.4                 17080
+                   1                    11               0.13584               2.14252              0.628571           0.000113412                  56.5                   7.3                 17080
+                   1                    12              0.127763               1.82914              0.692857           0.000106787                  56.7                   7.4                 17080
+                   1                    13              0.119152                1.7481              0.621429           9.97938e-05                  56.4                   7.6                 17080
+
+lowest validation loss 0.893104 at stage 1 epoch 1; epoch kept by the run (best_epochs in the record): [8]
+held-out AUROC of this run: 0.5882 on 30 patients (13 methylated)
+note: this run was trained and scored on labels shuffled within each fold, so its AUROC is against the shuffled labels
+total seconds: 1090.0

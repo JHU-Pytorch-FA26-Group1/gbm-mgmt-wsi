@@ -1,0 +1,82 @@
+149 patients, 63 methylated, 200 shuffles, encoders ['swin_norm', 'phikonv2_norm', 'uni_norm', 'virchow_norm', 'virchow2_norm']
+
+[current] tile_level: family-wise null median 0.543, 95th percentile 0.634
+   0.523  phikonv2_norm|tile_level|alpha=1000
+   0.507  virchow_norm|tile_level|alpha=1000
+   0.507  phikonv2_norm|tile_level|alpha=10000
+   0.501  virchow2_norm|tile_level|alpha=1000
+   0.488  phikonv2_norm|tile_level|alpha=100000
+   0.468  virchow_norm|tile_level|alpha=10000
+   0.452  uni_norm|tile_level|alpha=1000
+   0.449  virchow2_norm|tile_level|alpha=10000
+
+[current] cluster: family-wise null median 0.555, 95th percentile 0.652
+   0.500  swin_norm|cluster5 (9% of tiles)
+   0.491  swin_norm|cluster7 (5% of tiles)
+   0.481  phikonv2_norm|cluster1 (17% of tiles)
+   0.465  uni_norm|cluster2 (9% of tiles)
+   0.460  virchow2_norm|cluster7 (11% of tiles)
+   0.457  virchow2_norm|cluster4 (14% of tiles)
+   0.454  virchow_norm|cluster1 (10% of tiles)
+   0.453  virchow2_norm|cluster0 (8% of tiles)
+
+[site_grouped] tile_level: family-wise null median 0.549, 95th percentile 0.638
+   0.552  virchow_norm|tile_level|alpha=1000
+   0.547  phikonv2_norm|tile_level|alpha=1000
+   0.539  virchow2_norm|tile_level|alpha=1000
+   0.512  phikonv2_norm|tile_level|alpha=10000
+   0.503  virchow_norm|tile_level|alpha=10000
+   0.489  uni_norm|tile_level|alpha=1000
+   0.487  phikonv2_norm|tile_level|alpha=100000
+   0.481  uni_norm|tile_level|alpha=10000
+
+[site_grouped] cluster: family-wise null median 0.568, 95th percentile 0.648
+   0.546  swin_norm|cluster5 (9% of tiles)
+   0.511  swin_norm|cluster7 (5% of tiles)
+   0.474  virchow2_norm|cluster7 (11% of tiles)
+   0.473  swin_norm|cluster4 (21% of tiles)
+   0.469  uni_norm|cluster2 (9% of tiles)
+   0.461  phikonv2_norm|cluster2 (19% of tiles)
+   0.459  virchow2_norm|cluster5 (22% of tiles)
+   0.457  uni_norm|cluster7 (14% of tiles)
+149 patients, 63 methylated, 200 shuffles, encoders ['swin_norm', 'phikonv2_norm', 'uni_norm', 'virchow_norm', 'virchow2_norm']
+
+[current] tile_level: family-wise null median 0.544, 95th percentile 0.644
+   0.512  phikonv2_norm|tile_level|alpha=1000
+   0.500  phikonv2_norm|tile_level|alpha=10000
+   0.499  virchow2_norm|tile_level|alpha=1000
+   0.498  virchow_norm|tile_level|alpha=1000
+   0.492  phikonv2_norm|tile_level|alpha=100000
+   0.461  virchow_norm|tile_level|alpha=10000
+   0.449  virchow2_norm|tile_level|alpha=10000
+   0.439  uni_norm|tile_level|alpha=1000
+
+[current] cluster: family-wise null median 0.553, 95th percentile 0.647
+   0.519  virchow2_norm|cluster2 (9% of tiles)
+   0.500  uni_norm|cluster5 (19% of tiles)
+   0.492  swin_norm|cluster5 (20% of tiles)
+   0.477  virchow2_norm|cluster4 (16% of tiles)
+   0.469  swin_norm|cluster3 (12% of tiles)
+   0.464  virchow2_norm|cluster7 (21% of tiles)
+   0.460  swin_norm|cluster2 (6% of tiles)
+   0.456  virchow2_norm|cluster5 (11% of tiles)
+
+[site_grouped] tile_level: family-wise null median 0.552, 95th percentile 0.635
+   0.559  phikonv2_norm|tile_level|alpha=1000
+   0.551  virchow2_norm|tile_level|alpha=1000
+   0.544  virchow_norm|tile_level|alpha=1000
+   0.528  phikonv2_norm|tile_level|alpha=10000
+   0.508  uni_norm|tile_level|alpha=1000
+   0.507  virchow_norm|tile_level|alpha=10000
+   0.501  phikonv2_norm|tile_level|alpha=100000
+   0.500  virchow2_norm|tile_level|alpha=10000
+
+[site_grouped] cluster: family-wise null median 0.562, 95th percentile 0.653
+   0.513  virchow2_norm|cluster2 (9% of tiles)
+   0.500  swin_norm|cluster0 (9% of tiles)
+   0.497  swin_norm|cluster3 (12% of tiles)
+   0.496  swin_norm|cluster2 (6% of tiles)
+   0.494  swin_norm|cluster7 (14% of tiles)
+   0.477  virchow2_norm|cluster4 (16% of tiles)
+   0.474  phikonv2_norm|cluster6 (11% of tiles)
+   0.472  virchow2_norm|cluster5 (11% of tiles)

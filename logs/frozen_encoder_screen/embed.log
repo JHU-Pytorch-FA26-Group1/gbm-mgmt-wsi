@@ -1,0 +1,125 @@
+|2026-12-03|17:19:04.589| [INFO] Loading pretrained weights from Hugging Face hub (timm/convnextv2_tiny.fcmae_ft_in22k_in1k)
+|2026-12-03|17:19:04.706| [INFO] HTTP Request: HEAD https://huggingface.co/timm/convnextv2_tiny.fcmae_ft_in22k_in1k/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+|2026-12-03|17:19:04.707| [INFO] [timm/convnextv2_tiny.fcmae_ft_in22k_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+|2026-12-03|17:19:04.823| [INFO] HTTP Request: HEAD https://huggingface.co/owkin/phikon/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+|2026-12-03|17:19:04.845| [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/owkin/phikon/057cc0295895c2df3dd7681a89680da6015cbefe/config.json "HTTP/1.1 200 OK"
+
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 200/200 [00:00<00:00, 7624.76it/s]
+|2026-12-03|17:19:05.090| [INFO] HTTP Request: HEAD https://huggingface.co/owkin/phikon-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+|2026-12-03|17:19:05.112| [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/owkin/phikon-v2/2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd/config.json "HTTP/1.1 200 OK"
+
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 439/439 [00:00<00:00, 8001.44it/s]
+|2026-12-03|17:19:05.508| [INFO] HTTP Request: HEAD https://huggingface.co/MahmoodLab/UNI/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:19:08.038| [INFO] Loading pretrained weights from Hugging Face hub (MahmoodLab/UNI)
+|2026-12-03|17:19:08.134| [INFO] HTTP Request: HEAD https://huggingface.co/MahmoodLab/UNI/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+|2026-12-03|17:19:08.229| [INFO] HTTP Request: HEAD https://huggingface.co/MahmoodLab/UNI/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+|2026-12-03|17:19:09.264| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:19:14.856| [INFO] Loading pretrained weights from Hugging Face hub (paige-ai/Virchow)
+|2026-12-03|17:19:14.962| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+|2026-12-03|17:19:14.963| [INFO] [paige-ai/Virchow] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+|2026-12-03|17:19:15.577| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow2/resolve/main/config.json "HTTP/1.1 200 OK"
+|2026-12-03|17:19:21.462| [INFO] Loading pretrained weights from Hugging Face hub (paige-ai/Virchow2)
+|2026-12-03|17:19:21.569| [INFO] HTTP Request: HEAD https://huggingface.co/paige-ai/Virchow2/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+|2026-12-03|17:19:21.570| [INFO] [paige-ai/Virchow2] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+1/2347 chunks, 64/146535 tiles, 77s
+26/2347 chunks, 1640/146535 tiles, 123s
+51/2347 chunks, 3192/146535 tiles, 170s
+76/2347 chunks, 4768/146535 tiles, 219s
+101/2347 chunks, 6320/146535 tiles, 268s
+126/2347 chunks, 7896/146535 tiles, 317s
+151/2347 chunks, 9448/146535 tiles, 366s
+176/2347 chunks, 11000/146535 tiles, 416s
+201/2347 chunks, 12576/146535 tiles, 466s
+226/2347 chunks, 14128/146535 tiles, 515s
+251/2347 chunks, 15704/146535 tiles, 565s
+276/2347 chunks, 17256/146535 tiles, 614s
+301/2347 chunks, 18832/146535 tiles, 664s
+326/2347 chunks, 20384/146535 tiles, 712s
+351/2347 chunks, 21960/146535 tiles, 762s
+376/2347 chunks, 23512/146535 tiles, 811s
+401/2347 chunks, 25064/146535 tiles, 860s
+426/2347 chunks, 26640/146535 tiles, 909s
+451/2347 chunks, 28192/146535 tiles, 958s
+476/2347 chunks, 29768/146535 tiles, 1007s
+501/2347 chunks, 31320/146535 tiles, 1056s
+526/2347 chunks, 32896/146535 tiles, 1105s
+551/2347 chunks, 34448/146535 tiles, 1153s
+576/2347 chunks, 36000/146535 tiles, 1202s
+601/2347 chunks, 37576/146535 tiles, 1251s
+626/2347 chunks, 39128/146535 tiles, 1300s
+651/2347 chunks, 40704/146535 tiles, 1349s
+676/2347 chunks, 42256/146535 tiles, 1398s
+701/2347 chunks, 43832/146535 tiles, 1447s
+726/2347 chunks, 45384/146535 tiles, 1495s
+751/2347 chunks, 46960/146535 tiles, 1545s
+776/2347 chunks, 48512/146535 tiles, 1593s
+801/2347 chunks, 50073/146535 tiles, 1642s
+826/2347 chunks, 51649/146535 tiles, 1692s
+851/2347 chunks, 53201/146535 tiles, 1740s
+876/2347 chunks, 54777/146535 tiles, 1790s
+901/2347 chunks, 56329/146535 tiles, 1838s
+926/2347 chunks, 57881/146535 tiles, 1886s
+951/2347 chunks, 59457/146535 tiles, 1936s
+976/2347 chunks, 61009/146535 tiles, 1984s
+1001/2347 chunks, 62585/146535 tiles, 2034s
+1026/2347 chunks, 64137/146535 tiles, 2082s
+1051/2347 chunks, 65713/146535 tiles, 2131s
+1076/2347 chunks, 67265/146535 tiles, 2180s
+1101/2347 chunks, 68817/146535 tiles, 2228s
+1126/2347 chunks, 70393/146535 tiles, 2277s
+1151/2347 chunks, 71945/146535 tiles, 2326s
+1176/2347 chunks, 73521/146535 tiles, 2375s
+1201/2347 chunks, 75073/146535 tiles, 2424s
+1226/2347 chunks, 76649/146535 tiles, 2473s
+1251/2347 chunks, 78201/146535 tiles, 2521s
+1276/2347 chunks, 79777/146535 tiles, 2571s
+1301/2347 chunks, 81329/146535 tiles, 2619s
+1326/2347 chunks, 82881/146535 tiles, 2668s
+1351/2347 chunks, 84457/146535 tiles, 2717s
+1376/2347 chunks, 86009/146535 tiles, 2766s
+1401/2347 chunks, 87585/146535 tiles, 2815s
+1426/2347 chunks, 89137/146535 tiles, 2864s
+1451/2347 chunks, 90713/146535 tiles, 2913s
+1476/2347 chunks, 92265/146535 tiles, 2961s
+1501/2347 chunks, 93813/146535 tiles, 3010s
+1526/2347 chunks, 95389/146535 tiles, 3059s
+1551/2347 chunks, 96889/146535 tiles, 3106s
+1576/2347 chunks, 98441/146535 tiles, 3154s
+1601/2347 chunks, 99999/146535 tiles, 3203s
+1626/2347 chunks, 101551/146535 tiles, 3251s
+1651/2347 chunks, 103127/146535 tiles, 3301s
+1676/2347 chunks, 104679/146535 tiles, 3349s
+1701/2347 chunks, 106255/146535 tiles, 3398s
+1726/2347 chunks, 107807/146535 tiles, 3447s
+1751/2347 chunks, 109383/146535 tiles, 3496s
+1776/2347 chunks, 110935/146535 tiles, 3545s
+1801/2347 chunks, 112487/146535 tiles, 3593s
+1826/2347 chunks, 114063/146535 tiles, 3643s
+1851/2347 chunks, 115615/146535 tiles, 3691s
+1876/2347 chunks, 117191/146535 tiles, 3740s
+1901/2347 chunks, 118743/146535 tiles, 3789s
+1926/2347 chunks, 120319/146535 tiles, 3838s
+1951/2347 chunks, 121871/146535 tiles, 3887s
+1976/2347 chunks, 123447/146535 tiles, 3936s
+2001/2347 chunks, 124999/146535 tiles, 3984s
+2026/2347 chunks, 126551/146535 tiles, 4033s
+2051/2347 chunks, 128127/146535 tiles, 4082s
+2076/2347 chunks, 129679/146535 tiles, 4131s
+2101/2347 chunks, 131255/146535 tiles, 4180s
+2126/2347 chunks, 132793/146535 tiles, 4228s
+2151/2347 chunks, 134369/146535 tiles, 4277s
+2176/2347 chunks, 135921/146535 tiles, 4326s
+2201/2347 chunks, 137473/146535 tiles, 4375s
+2226/2347 chunks, 139049/146535 tiles, 4424s
+2251/2347 chunks, 140601/146535 tiles, 4472s
+2276/2347 chunks, 142177/146535 tiles, 4522s
+2301/2347 chunks, 143729/146535 tiles, 4570s
+2326/2347 chunks, 145305/146535 tiles, 4619s
+|2026-12-03|18:37:09.248| [INFO] HTTP Request: GET https://huggingface.co/api/models/owkin/phikon "HTTP/1.1 200 OK"
+|2026-12-03|18:37:09.324| [INFO] HTTP Request: GET https://huggingface.co/api/models/owkin/phikon-v2 "HTTP/1.1 200 OK"
+|2026-12-03|18:37:09.402| [INFO] HTTP Request: GET https://huggingface.co/api/models/MahmoodLab/UNI "HTTP/1.1 200 OK"
+|2026-12-03|18:37:09.482| [INFO] HTTP Request: GET https://huggingface.co/api/models/paige-ai/Virchow "HTTP/1.1 200 OK"
+|2026-12-03|18:37:09.565| [INFO] HTTP Request: GET https://huggingface.co/api/models/paige-ai/Virchow2 "HTTP/1.1 200 OK"
+done in 4667.1s: 146535 tiles, ['convnext_norm', 'phikon_norm', 'phikon_raw', 'phikonv2_norm', 'phikonv2_raw', 'swin_norm', 'swin_raw', 'uni_norm', 'uni_raw', 'virchow2_norm', 'virchow2_raw', 'virchow_norm', 'virchow_raw']

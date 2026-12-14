@@ -1,0 +1,21 @@
+run: sweep_lr1.0e-4_fold3
+group: Learning rate sweep, Swin V2-T, half of the cohort, 5 folds
+fold: 3  seed: 0  condition: real  valid for results: True
+patients: train 59, validation 15, external 42
+settings given on the command line: {"max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "B_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 0.0001}], "validation_tiles_per_patient": 2048}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1              0.940014              0.918052                  25.9                  44.2                9630.6
+                   1                     2              0.908374               1.00146                   7.8                  44.9                9737.7
+                   1                     3               1.00539              0.902521                   7.5                  44.1                9737.7
+                   1                     4              0.880539              0.894051                   7.4                  45.1                9740.4
+                   1                     5              0.883157              0.923379                   7.4                  44.3                9737.8
+                   1                     6              0.892892              0.957946                   7.5                  44.4                9737.8
+                   1                     7              0.878301              0.948937                   7.3                  44.4                9737.8
+                   1                     8              0.879298              0.936811                   7.7                  43.2                9737.8
+                   1                     9              0.885025               0.93394                   7.5                  44.7                9737.8
+
+lowest validation loss 0.894051 at stage 1 epoch 4; epoch kept by the run (best_epochs in the record): [4]
+held-out AUROC of this run: 0.4464 on 15 patients (7 methylated)
+total seconds: 540.5

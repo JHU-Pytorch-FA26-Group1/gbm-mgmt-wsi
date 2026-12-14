@@ -132,7 +132,7 @@ CHECKS = {
 }
 
 
-def _combination_problems(settings):
+def _combination_problems(settings):  # pylint: disable=too-many-branches
     """Settings that are each valid but do not fit together, as short messages."""
     problems = []
     tile = settings["model_kind"] == "tile"

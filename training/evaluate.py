@@ -36,7 +36,7 @@ def predict(model, tiles, patients, settings, pipeline, *, device="cpu",  # pyli
 AGGREGATIONS = ("he_weighted", "mean")
 
 
-def predict_tiles(model, tiles, patients, settings, pipeline, *,  # pylint: disable=too-many-arguments
+def predict_tiles(model, tiles, patients, settings, pipeline, *,  # pylint: disable=too-many-arguments,too-many-locals
                   device="cpu", batch_size=64, num_workers=0, autocast=None):
     """One row per scored tile (patient_id, slide_id, patch_id, logit, probability), patients in
     order; leaves the model in eval. `autocast` is a context manager factory for mixed precision."""

@@ -1,0 +1,19 @@
+run: full_both_fold3
+group: Full-data baselines (stain reference and augmentation conditions), Swin V2-T, all TCGA patients, 5 folds
+fold: 3  seed: 0  condition: real  valid for results: True
+patients: train 120, validation 29, external 83
+settings given on the command line: {"color_jitter": 0.2, "crop_scale": 0.5, "max_eval_tiles_per_patient": 2048, "num_workers": 20, "package_dir": "AB_qc-v5", "stages_real": [{"class_weighted": true, "epochs": 12, "learning_rate": 1e-05}], "validation_tiles_per_patient": 2048, "wandb_project": "en705643-project"}
+libraries: {"torch": "2.14.0a0", "torchvision": "0.29.0a0"}
+
+               stage                 epoch            train_loss       validation_loss         train_seconds    validation_seconds        peak_memory_mb
+                   1                     1               0.81664              0.810628                  43.5                  85.7                9630.6
+                   1                     2              0.803012              0.804091                  14.4                  86.1                9737.7
+                   1                     3              0.802396               0.81158                  13.4                  85.3                9740.4
+                   1                     4              0.804796              0.832938                  14.2                  84.4                9740.4
+                   1                     5              0.796359              0.828338                  14.3                  86.4                9740.4
+                   1                     6              0.791975              0.841493                  14.3                  85.8                9740.4
+                   1                     7              0.789407              0.927234                    14                  85.8                9740.4
+
+lowest validation loss 0.804091 at stage 1 epoch 2; epoch kept by the run (best_epochs in the record): [2]
+held-out AUROC of this run: 0.3529 on 29 patients (12 methylated)
+total seconds: 825.9

@@ -10,7 +10,7 @@ import torch
 from training import config, data, experiment, models, tile_run, train
 
 
-def time_loader(settings, steps):
+def time_loader(settings, steps):  # pylint: disable=too-many-locals
     """(tiles per second through fold 0's training loader, one batch from it); the first batch is
     not timed, since the workers start then."""
     tiles, groups, labels = experiment.split_for_run(settings, 0)

@@ -2,9 +2,9 @@
 
 The proposal (3.4, 3.5) names the metrics: AUROC with confidence intervals, balanced accuracy, F1
 and recall for each class, thresholds chosen on TCGA out-of-fold predictions and frozen before
-CPTAC, and paired patient-level bootstrap intervals for AUROC differences. It does not fix the
-threshold rule, so that is a stub. The bootstrap settings were chosen on Dec 2: patients resampled
-with replacement within each class (stratified), 2,000 resamples, 95% percentile intervals.
+CPTAC, and paired patient-level bootstrap intervals for AUROC differences. The cutoff is Youden's.
+The bootstrap settings were chosen on Dec 2: patients resampled with replacement within each class
+(stratified), 2,000 resamples, 95% percentile intervals.
 """
 import numpy as np
 
@@ -53,12 +53,6 @@ def youden_cutoff(labels, scores):
     if youden[best] <= 0 or not np.isfinite(thresholds[best]):
         return None
     return float(thresholds[best])
-
-
-def choose_threshold(labels, scores):
-    """The decision threshold chosen on TCGA out-of-fold predictions."""
-    # TODO: the rule is not decided (the proposal only says it is chosen on out-of-fold predictions)
-    raise NotImplementedError("threshold rule is not decided")
 
 
 def bootstrap_interval(labels, scores, other=None, *, resamples=2000, level=0.95, seed=0):  # pylint: disable=too-many-arguments
