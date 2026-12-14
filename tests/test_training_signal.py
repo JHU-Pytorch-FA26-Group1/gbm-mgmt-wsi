@@ -13,7 +13,7 @@ from training.probe import sha256_file
 WIDTH = 24
 
 
-def make(folder, *, signal=0.0, site_shift=0.0, site_rates=None, seed=0, patients=120, sites=6):
+def make(folder, *, signal=0.0, site_shift=0.0, site_rates=None, seed=0, patients=120, sites=6):  # pylint: disable=too-many-arguments,too-many-locals
     """TCGA embeddings: `patients` over `sites` hospitals, 6 tiles each. Features 0-2 move with the
     label by `signal`; feature 3 moves with the hospital by `site_shift`; `site_rates` sets each
     hospital's share of positives (default 0.45 everywhere). Returns (labels, fold file)."""

@@ -182,7 +182,7 @@ def fit(features, labels, sample_weight, c_value):
     return model
 
 
-class Data:  # pylint: disable=too-few-public-methods
+class Data:  # pylint: disable=too-few-public-methods,too-many-instance-attributes
     """The embeddings, by tile and by patient, with labels, folds and sites."""
 
     def __init__(self, features, tiles, labels, folds, site_option):
@@ -213,7 +213,7 @@ def score_patient_mean(model, dataset, patients):
     return dict(zip(patients, model.predict_proba(dataset.patient_features[rows])[:, 1]))
 
 
-def fit_tile(dataset, patients, option, c_value, per_patient, seed):  # pylint: disable=too-many-arguments
+def fit_tile(dataset, patients, option, c_value, per_patient, seed):  # pylint: disable=too-many-arguments,too-many-positional-arguments
     """The tile classifier fitted on up to `per_patient` seeded tiles of each of `patients`."""
     rows = np.flatnonzero(np.isin(dataset.patients, patients))
     return fit_tile_rows(dataset, rows, option, c_value, per_patient, seed)
@@ -247,7 +247,7 @@ def score_tile_rows(model, dataset, rows):
              "mean": table["score_mean"].to_dict()}, probability)
 
 
-def scores_for(classifier, dataset, train, test, option, c_value, settings):  # pylint: disable=too-many-arguments
+def scores_for(classifier, dataset, train, test, option, c_value, settings):  # pylint: disable=too-many-arguments,too-many-positional-arguments
     """{aggregation: {patient: score}} for `test` from a classifier fitted on `train`."""
     if classifier == "patient_mean":
         return {"mean": score_patient_mean(fit_patient_mean(dataset, train, option, c_value),
@@ -270,7 +270,7 @@ def run_split(dataset, train_all, test, fold, settings):  # pylint: disable=too-
         refits = {}
         for aggregation in tried[C_GRID[0]]:
             def inner_auroc(c_value, agg=aggregation):
-                found = tried[c_value][agg]
+                found = tried[c_value][agg]  # pylint: disable=cell-var-from-loop
                 return metrics.auroc([dataset.labels[p] for p in inner], [found[p] for p in inner])
             best = max(C_GRID, key=lambda c, f=inner_auroc: (f(c), -c))
             if best not in refits:
@@ -324,7 +324,7 @@ def site_diagnostic(features, tiles, options=SITE_OPTIONS, minimum=5, seed=0):
     return result
 
 
-def summarize(predictions, settings):
+def summarize(predictions, settings):  # pylint: disable=too-many-locals
     """(results table, paired comparison table) from all patient predictions."""
     results, paired = [], []
     keys = ["classifier", "site_option", "aggregation"]
@@ -463,7 +463,7 @@ def slide_parts(slides, seed):
     return tuple(np.flatnonzero(np.isin(slides, names[part])) for part in np.split(order, cut))
 
 
-def run_tile_split(embeddings_dir, out, *, folds_csv, labels, folds_to_run=None,
+def run_tile_split(embeddings_dir, out, *, folds_csv, labels, folds_to_run=None,  # pylint: disable=too-many-statements
                    site_options=DEFAULT_SITE_OPTIONS, tile_fit_per_patient=200, seed=0,
                    resamples=2000, tile_lists=None, unit="tiles", hold_out=None):
     """The patch-level split (see the module docstring); writes the output folder and returns

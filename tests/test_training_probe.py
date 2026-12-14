@@ -14,7 +14,7 @@ sha256_file = probe.sha256_file
 WIDTH = 6
 
 
-def synthetic(folder, signal=2.0, site_shift=3.0, seed=0):
+def synthetic(folder, signal=2.0, site_shift=3.0, seed=0):  # pylint: disable=too-many-locals
     """An embeddings folder: 50 TCGA patients over 5 folds and two sites (02, 06), 10 CPTAC
     patients, 8 tiles each. Feature 0 carries the label; feature 1 carries the site."""
     rng = np.random.default_rng(seed)
@@ -427,7 +427,7 @@ def test_the_command_takes_several_folders_and_label_options(tmp_path, monkeypat
     split_folder(tmp_path / "emb", tmp_path / "a", tmp_path / "b", ["TCGA-06-0000"])
     seen = {}
 
-    def fake_labels(labels_csv=None, **options):
+    def fake_labels(labels_csv=None, **options):  # pylint: disable=unused-argument
         seen.update(options)
         return labels, folds_csv
     monkeypatch.setattr(probe, "labels_from_config", fake_labels)

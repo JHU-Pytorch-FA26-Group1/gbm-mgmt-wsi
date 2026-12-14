@@ -41,7 +41,7 @@ TILE_COLUMNS = ("source", "patient_id", "slide_id", "patch_id")
 SAVE_EVERY = 20   # batches between progress saves
 
 
-class SwinInput:
+class SwinInput:  # pylint: disable=too-few-public-methods
     """PIL tile -> the tensor our training feeds a backbone: ImageNet-normalized, then resized
     (bicubic, no crop) to `size` px, as training/models.py's Resize does; 224 leaves tiles as they
     are (ConvNeXt)."""
@@ -160,7 +160,7 @@ def _sha256_text(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def run(package, out, *, device="auto",  # pylint: disable=too-many-arguments,too-many-locals
+def run(package, out, *, device="auto",  # pylint: disable=too-many-arguments,too-many-locals,too-many-statements
         batch_size=64, workers=0, vahadane_file=None, model_loader=load_model):
     """Embed every tile of `package` into `out`, resuming a run that stopped; returns record.json's
     contents. `model_loader` returns (model, transform, facts), H0-mini-style (features(), width
@@ -212,7 +212,7 @@ def run(package, out, *, device="auto",  # pylint: disable=too-many-arguments,to
                                              "tiles_sha256": _sha256_text(index_text),
                                              "model": model_facts}, indent=2), encoding="utf-8")
 
-    with torch.inference_mode(), tqdm(total=len(tiles), initial=done, unit="tile") as bar:
+    with torch.inference_mode(), tqdm(total=len(tiles), initial=done, unit="tile") as bar:  # pylint: disable=disallowed-name
         for number, images in enumerate(batches, start=1):
             if str(device).startswith("cuda"):
                 with torch.autocast("cuda", dtype=torch.float16):
