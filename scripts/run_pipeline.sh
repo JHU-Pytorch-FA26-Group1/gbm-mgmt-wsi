@@ -2,8 +2,8 @@
 # Run the tiling pipeline for one subset: register -> masks -> tile -> audit -> grandqc -> qc -> export.
 #
 # Usage:
-#   scripts/run_pipeline.sh --root ~/Bioinformatics/WSI/data --subset B
-#   scripts/run_pipeline.sh --root ~/Bioinformatics/WSI/data --subset B --steps tile,audit --workers 8
+#   scripts/run_pipeline.sh --root ~/gbm-data --subset B
+#   scripts/run_pipeline.sh --root ~/gbm-data --subset B --steps tile,audit --workers 8
 #   scripts/run_pipeline.sh --root /workspace/GBM_MGMT --subset A --steps register,tile,audit,qc
 #
 # Options (or the environment variables in brackets):

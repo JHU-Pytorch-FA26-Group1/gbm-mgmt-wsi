@@ -1,8 +1,8 @@
 """Download the frozen GBM WSI cohort (full or one team subset) with resume and verification.
 
 Examples:
-    python data_prep/download.py --root ~/Bioinformatics/WSI/data --subset B --dry-run
-    python data_prep/download.py --root ~/Bioinformatics/WSI/data --subset B
+    python data_prep/download.py --root ~/gbm-data --subset B --dry-run
+    python data_prep/download.py --root ~/gbm-data --subset B
     python data_prep/download.py --root /content/drive/MyDrive/GBM_MGMT --subset A --minutes 600
     python data_prep/download.py --root /workspace/GBM_MGMT --subset A --register
 

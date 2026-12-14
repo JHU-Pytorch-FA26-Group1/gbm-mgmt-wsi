@@ -1,9 +1,9 @@
 """Apply the QC policy to tiled slides: an accept / review / reject decision for every scored tile.
 
 Examples:
-    python data_prep/qc.py --root ~/Bioinformatics/WSI/data --subset B
-    python data_prep/qc.py --root ~/Bioinformatics/WSI/data --subset B --policy configs/qc_policy.yaml
-    python data_prep/qc.py --root ~/Bioinformatics/WSI/data --subset B --policy configs/qc_policy_cptac.yaml
+    python data_prep/qc.py --root ~/gbm-data --subset B
+    python data_prep/qc.py --root ~/gbm-data --subset B --policy configs/qc_policy.yaml
+    python data_prep/qc.py --root ~/gbm-data --subset B --policy configs/qc_policy_cptac.yaml
 
 tile.py stores every tissue tile's scores and makes no quality decisions. This script reads
 patches/<tiling version>/index_<subset>.csv and each slide's _patches.csv, applies

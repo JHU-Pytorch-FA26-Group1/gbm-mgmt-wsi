@@ -1,9 +1,9 @@
 """Copy one export and exactly its model tiles into a portable folder for training on any machine.
 
 Examples:
-    python data_prep/package.py --root ~/Bioinformatics/WSI/data \
-        --export ~/Bioinformatics/WSI/data/patches/tiling-v7/export/qc-v2/B_<time> \
-        --out ~/Bioinformatics/WSI/packages/B_qc-v2
+    python data_prep/package.py --root ~/gbm-data \
+        --export ~/gbm-data/patches/tiling-v7/export/qc-v2/B_<time> \
+        --out ~/gbm-packages/B_qc-v2
     python data_prep/package.py --root <root> --export <export folder> --out <new folder> --allow-partial   # a preview
 
 Run it on the processing machine (it needs the data root of the export (--root, the one export.py used; the
