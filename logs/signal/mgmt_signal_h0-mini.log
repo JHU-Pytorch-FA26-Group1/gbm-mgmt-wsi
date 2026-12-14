@@ -1,0 +1,9 @@
+TCGA: 149 patients (63 positive), 11 strata, labels shuffled within strata
+features: 0 of 1536 with q < 0.05; largest AUROC 0.3734 (family-wise p 0.9658)
+energy, zscored_features: 1.24179 (p 0.9510)
+energy, pca_10: 0.85854 (p 0.9161)
+energy, pca_50: 1.16129 (p 0.9528)
+MMD, zscored_features: -0.002901 (p 0.9550)
+MMD, pca_10: -0.004054 (p 0.9174)
+MMD, pca_50: -0.003251 (p 0.9572)
+classifier (C 0.01): AUROC 0.4448 (p 0.7542, 1000 permutations)

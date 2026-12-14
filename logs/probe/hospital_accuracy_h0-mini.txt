@@ -1,0 +1,8 @@
+{
+  "sites": 8,
+  "chance": 0.125,
+  "patients": 145,
+  "balanced_accuracy": {
+    "none": 0.848
+  }
+}
