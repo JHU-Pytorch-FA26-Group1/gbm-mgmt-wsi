@@ -1,0 +1,4 @@
+2026-11-29 18:28:50,928 INFO Command: data_prep/package.py --package /Users/kevin/Coding/WSI/packages/A_qc-v5 --out /Users/kevin/Coding/WSI/packages/A_qc-v5_cap1000 --max-tiles-per-patient 1000 --stored-only
+2026-11-29 18:28:51,063 INFO Slimming package A_qc-v5 (989810 tiles) into /Users/kevin/Coding/WSI/packages/A_qc-v5_cap1000 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/package_20261129_182850.log
+2026-11-29 18:28:54,517 INFO Keeping 111394 of 989810 tiles (at most 1000 per patient, stored at tiling only)
+2026-11-29 18:31:13,057 INFO Packaged 111394 tiles from 263 slides (0 reread from slides), 11.39 GB: /Users/kevin/Coding/WSI/packages/A_qc-v5_cap1000

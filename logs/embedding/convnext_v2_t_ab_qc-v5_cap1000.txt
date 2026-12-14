@@ -1,0 +1,35 @@
+{
+  "package": "AB_qc-v5_cap1000",
+  "modeling_sha256": "1d6549cc3e959f2488ad32fa695e344882f08d97ea03112ae457761655cba5eb",
+  "tiles": 225068,
+  "stain": "none",
+  "vahadane_file": null,
+  "features": "pooled final stage",
+  "model": "timm convnextv2_tiny.fcmae_ft_in22k_in1k",
+  "timm": "1.0.27",
+  "data_config": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "none (224 px tiles)",
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ]
+  },
+  "width": 768,
+  "device": "mps",
+  "batch_size": 64,
+  "embeddings_sha256": "5f85b1754861236ae7deb2d687d757873a09e0fa3d6923f5b6f6c00afc250772",
+  "tiles_csv_sha256": "75d0eefd1e263552908a98c8d40e60a7956f6c57e76233d50faf71d7ed78d4fa",
+  "seconds_this_session": 2638.1,
+  "finished_at_utc": "2026-12-08T06:31:27.006263+00:00"
+}

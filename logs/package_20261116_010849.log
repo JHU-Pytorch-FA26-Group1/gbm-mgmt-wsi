@@ -1,0 +1,3 @@
+2026-11-16 01:08:49,714 INFO Command: data_prep/package.py --root /Users/kevin/Coding/WSI/data --export /Users/kevin/Coding/WSI/data/patches/tiling-v7/export/qc-v5+qc-v5-cptac/B_20261116_075549 --out /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5
+2026-11-16 01:08:50,016 INFO Packaging B_20261116_075549 (complete, 997407 model tiles) into /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/package_20261116_010849.log
+2026-11-16 02:48:52,072 INFO Packaged 997407 tiles from 258 slides (58587 reread from slides), 104.09 GB: /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5

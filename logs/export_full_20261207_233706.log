@@ -1,0 +1,4 @@
+2026-12-07 23:37:06,828 INFO Command: scripts/wt_extra/run.py qc export package
+2026-12-07 23:37:06,833 INFO Tiling tiling-v7 | policy qc-v5-wtx for TCGA (frozen by Tian) | 50 slides expected in subset full | cap 5508 tiles per slide | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/export_full_20261207_233706.log
+2026-12-07 23:37:21,148 INFO 3 QC calibration patients (kept, marked qc_calibration): TCGA-19-5950, TCGA-26-5132, TCGA-26-A7UX
+2026-12-07 23:37:21,148 INFO 43 of 43 patients included (0 empty bags); 239607 model tiles: 234505 stored, 3250 unstored tissue, 1852 edge (341421 accepted tiles beyond the cap left out); complete; written to /Users/kevin/Coding/WSI/data_wt_extra/patches/tiling-v7/export/qc-v5-wtx/full_20261208_063706

@@ -1,0 +1,37 @@
+{
+  "package": "WTX_qc-v5_cap1000",
+  "modeling_sha256": "58adbd6efd166185b3bc49932c9e718fb0ebdf9fa23516e2c60523dba2010900",
+  "tiles": 42971,
+  "stain": "none",
+  "vahadane_file": null,
+  "features": "cls + mean of patch tokens",
+  "model": "hf-hub:bioptimus/H0-mini",
+  "timm": "1.0.27",
+  "data_config": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.707223,
+      0.578729,
+      0.703617
+    ],
+    "std": [
+      0.211883,
+      0.230117,
+      0.177517
+    ],
+    "crop_pct": 1.0,
+    "crop_mode": "center"
+  },
+  "width": 1536,
+  "device": "mps",
+  "batch_size": 64,
+  "embeddings_sha256": "ddde930498f85dced691fb9b44e2d3455c9860d4c04bddf1a19d33f1c569251f",
+  "tiles_csv_sha256": "df64c2b6a0eab3cb1d4bb4e7ed30f7ffe75c21eeca87b78c442ecd6ee1b29600",
+  "seconds_this_session": 1079.5,
+  "finished_at_utc": "2026-12-08T07:10:12.308773+00:00"
+}

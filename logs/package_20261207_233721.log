@@ -1,0 +1,4 @@
+2026-12-07 23:37:21,177 INFO Command: scripts/wt_extra/run.py qc export package
+2026-12-07 23:37:21,234 INFO Packaging full_20261208_063706 (complete, 239607 model tiles) into /Users/kevin/Coding/WSI/packages/WTX_qc-v5_cap1000 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/package_20261207_233721.log
+2026-12-07 23:37:22,453 INFO Keeping 42971 of 239607 tiles (at most 1000 per patient, stored at tiling only)
+2026-12-07 23:38:18,530 INFO Packaged 42971 tiles from 50 slides (0 reread from slides), 4.85 GB: /Users/kevin/Coding/WSI/packages/WTX_qc-v5_cap1000

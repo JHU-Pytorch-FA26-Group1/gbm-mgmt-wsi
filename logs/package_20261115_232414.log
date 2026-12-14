@@ -1,0 +1,1 @@
+2026-11-15 23:24:14,913 INFO Command: data_prep/package.py --root /Users/kevin/Coding/WSI/data --export /Users/kevin/Coding/WSI/data/patches/tiling-v7/export/qc-v5+qc-v5-cptac/B_20261116_051527 --out /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5

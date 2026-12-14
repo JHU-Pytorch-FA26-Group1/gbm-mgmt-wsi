@@ -1,0 +1,8 @@
+2026-12-04 14:08:26,351 INFO Command: scripts/idh_mutant/run.py download --dry-run
+2026-12-04 14:08:26,351 INFO Root /Users/kevin/Coding/WSI/data_idh | subset full | sources TCGA | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/download_full_20261204_140826.log
+2026-12-04 14:08:26,352 INFO Manifest sha256 OK: 66 slides
+2026-12-04 14:08:26,354 INFO Start of run (subset full):
+2026-12-04 14:08:26,354 INFO   cohort patients slides complete partial pending  total_GB  saved_GB
+2026-12-04 14:08:26,354 INFO   TCGA         23     66        0       0      66     42.04      0.00
+2026-12-04 14:08:26,354 INFO Remaining for TCGA: 42.04 GB; free disk: 206.1 GB
+2026-12-04 14:08:26,354 INFO Dry run: nothing downloaded.

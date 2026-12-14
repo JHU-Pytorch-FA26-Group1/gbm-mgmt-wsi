@@ -1,0 +1,2 @@
+2026-11-29 18:31:27,920 INFO Command: data_prep/combine.py --parts A=/Users/kevin/Coding/WSI/packages/A_qc-v5_cap1000 B=/Users/kevin/Coding/WSI/packages/B_qc-v5_cap1000 --out /Users/kevin/Coding/WSI/packages/AB_qc-v5_cap1000
+2026-11-29 18:31:29,184 INFO Combined 2 parts: 225068 tiles, 234 patients (complete) into /Users/kevin/Coding/WSI/packages/AB_qc-v5_cap1000 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/combine_20261129_183127.log

@@ -1,0 +1,4 @@
+2026-11-15 22:26:44,553 INFO Command: data_prep/package.py --root /Users/kevin/Coding/WSI/data --export /Users/kevin/Coding/WSI/data/patches/tiling-v7/export/qc-v5+qc-v5-cptac/B_20261116_051527 --out /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5
+2026-11-15 22:26:46,963 INFO Packaging B_20261116_051527 (complete, 997407 model tiles) into /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/package_20261115_222644.log
+2026-11-15 23:12:01,885 ERROR [Errno 5] Can't synchronously read data (file read failed: time = Sun Nov 15 23:12:01 2026
+, filename = '/Users/kevin/Coding/WSI/data/patches/tiling-v7/CPTAC/C3N-00665/C3N-00665-24.h5', file descriptor = 6, errno = 5, error message = 'Input/output error', buf = 0x341509000, total read size = 110256, bytes this sub-read = 110256, offset = 78045320); nothing written to /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5

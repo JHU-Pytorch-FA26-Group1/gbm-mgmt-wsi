@@ -1,0 +1,2 @@
+2026-11-15 22:19:02,125 INFO Command: data_prep/package.py --export /Users/kevin/Coding/WSI/data/patches/tiling-v7/export/qc-v5+qc-v5-cptac/B_20261116_051527 --out /Volumes/LaCie /GBM_MGMT/packages/B_qc-v5
+2026-11-15 22:19:07,053 ERROR export is stale (review/tiling-v7/slide_signoff.csv removed; state/tiling/tiling-v7/audit_B_20261108_235739.json removed; state/tiling/tiling-v7/audit_B_20261109_050724.json removed); rerun export.py
