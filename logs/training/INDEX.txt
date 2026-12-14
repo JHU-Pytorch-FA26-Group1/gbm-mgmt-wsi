@@ -126,3 +126,20 @@ experiment_a_tile_caps               swinA_cap1024                          1   
 experiment_a_tile_caps               swinA_cap2048                          1   0.8862  0.3068
 experiment_a_tile_caps               swinA_cap4096                          1   0.8774  0.3636
 experiment_a_tile_caps               swinA_cap512                           1   0.8754  0.3636
+
+Colab runs added Dec 14 (Kevin). For the *_final runs there is no validation set and the last column is the CPTAC AUROC.
+he_replication_colab                 he_vahadane_fold0                      4   1.6294  0.4957
+he_replication_colab                 he_regularized_fold0                   1   0.8248  0.4402
+he_replication_colab                 he_split_fold0                         4   0.9564  0.4824
+abw_bag_models                       abw_swin_v2_t_0                        2   0.8205  0.3990
+abw_bag_models                       abw_swin_v2_t_1                        2   0.7789  0.5054
+abw_bag_models                       abw_swin_v2_t_2                        2   0.8219  0.4942
+abw_bag_models                       abw_swin_v2_t_3                        3   0.7779  0.4424
+abw_bag_models                       abw_swin_v2_t_4                        1   0.7690  0.3913
+abw_bag_models                       abw_swin_v2_t_final                    2   -       0.5637
+abw_bag_models                       abw_convnext_v2_t_0                    5   0.8253  0.3914
+abw_bag_models                       abw_convnext_v2_t_1                    4   0.7708  0.5163
+abw_bag_models                       abw_convnext_v2_t_2                    3   0.8237  0.5877
+abw_bag_models                       abw_convnext_v2_t_3                    3   0.7750  0.5697
+abw_bag_models                       abw_convnext_v2_t_4                    1   0.7875  0.3565
+abw_bag_models                       abw_convnext_v2_t_final                3   -       0.5110

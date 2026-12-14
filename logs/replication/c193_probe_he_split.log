@@ -1,0 +1,10 @@
+  classifier site_option aggregation  pooled_auroc   low  high
+patient_mean        none        mean         0.468 0.366 0.576
+        tile        none he_weighted         0.497 0.390 0.606
+        tile        none        mean         0.493 0.385 0.604
+patient_mean standardize        mean         0.481 0.379 0.593
+        tile standardize he_weighted         0.433 0.325 0.534
+        tile standardize        mean         0.434 0.328 0.538
+patient_mean     balance        mean         0.470 0.364 0.578
+        tile     balance he_weighted         0.512 0.406 0.619
+        tile     balance        mean         0.521 0.411 0.631

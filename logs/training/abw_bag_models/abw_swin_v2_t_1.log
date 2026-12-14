@@ -1,0 +1,20 @@
+run: abw_swin_v2_t_1
+group: Bag models on the expanded 193-patient cohort (ABW_qc-v5_cap1000) on Colab, 5 folds plus a final CPTAC fit
+fold: 1  seed: 0  condition: real  valid for results: True
+patients: train 152, validation 39, test 39, external 83
+validation patients: held_out  epoch chosen on the held-out fold: True
+settings given on the command line: {"package_dir": "ABW_qc-v5_cap1000", "num_workers": 12, "folds_csv": "manifests/wt_extra/mgmt_cv_folds.csv", "labels_csv": "manifests/wt_extra/mgmt_labels.csv"}
+libraries: {"torch": "2.12.1+cu130", "torchvision": "0.27.1+cu130"}
+
+                 stage                 epoch            train_loss       validation_loss      validation_auroc         train_seconds    validation_seconds        peak_memory_mb
+                     1                     1              0.809376              0.779836              0.442935                 123.8                 137.1                9581.8
+                     1                     2              0.794236              0.778925              0.505435                 103.2                 136.9                9689.2
+                     1                     3              0.785908              0.783171              0.467391                 103.2                 137.3                  9690
+                     1                     4               0.79544              0.782883              0.456522                 103.3                 136.9                  9690
+                     1                     5              0.782398               0.79763              0.418478                 103.3                 137.1                  9690
+                     1                     6              0.785137              0.787636              0.467391                 103.4                 137.1                  9690
+                     1                     7              0.783784              0.789986              0.429348                 103.4                 137.4                  9690
+
+lowest validation loss 0.778925 at stage 1 epoch 2; epoch kept by the run: [2]
+held-out AUROC of this run: 0.5054 on 39 patients (16 methylated)
+total seconds: 1857.5

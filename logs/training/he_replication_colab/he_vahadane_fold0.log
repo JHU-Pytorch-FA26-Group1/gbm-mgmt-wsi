@@ -1,0 +1,23 @@
+run: he_vahadane_fold0  (Drive folder: swin_v2_t_fold0_20261130T055007Z)
+group: He et al. replication on Colab (L4): Swin V2-T tile model, Vahadane, configs/he2024.yaml, original cohort
+fold: 0  seed: 0  condition: real  valid for results: True
+patients: train 94, validation 24, test 31, external 83
+validation patients: inner  epoch chosen on the held-out fold: False
+settings given on the command line: {"package_dir": "AB_qc-v5_cap1000", "num_workers": 12, "vahadane_file": "configs/vahadane/ab_qc-v5_cap1000.npz"}
+libraries: {"torch": "2.12.1+cu130", "torchvision": "0.27.1+cu130"}
+
+                 stage                 epoch            train_loss       validation_loss      validation_auroc         learning_rate         train_seconds    validation_seconds        peak_memory_mb
+                     1                     1              0.514723                1.6294              0.314286           7.25725e-05                 354.3                    21               16922.1
+                     1                     2              0.255805               1.87147              0.385714              0.000145                 334.9                  20.2               17029.2
+                     1                     3              0.175566                 2.653              0.435714           0.000144576                   335                  19.9               17031.5
+                     1                     4               0.12061               2.19894              0.507143           0.000143308                 335.3                  19.9               17033.3
+                     1                     5             0.0983895               3.15442                  0.35           0.000141212                   335                  19.8               17035.5
+                     1                     6             0.0819303               3.33035              0.342857           0.000138315                 335.1                  19.8               17035.5
+                     1                     7             0.0729195               3.11304              0.435714           0.000134654                 335.3                  19.9               17035.5
+                     1                     8             0.0653807               3.54645                  0.45           0.000130274                 334.8                  19.9               17035.5
+                     1                     9             0.0534781               3.47588              0.435714            0.00012523                 334.9                    20               17035.5
+
+lowest validation loss 1.629397 at stage 1 epoch 1; epoch kept by the run: [4]
+held-out AUROC of this run: 0.4957 on 31 patients (13 methylated)
+held-out AUROC in the run record: 0.4957
+total seconds: 3327.8

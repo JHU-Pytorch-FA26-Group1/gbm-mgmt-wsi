@@ -1,0 +1,7 @@
+site_option aggregation  tile_auroc  all_auroc  all_low  all_high  held_out_tile_auroc  held_out_auroc  held_out_low  held_out_high
+       none he_weighted       0.889      1.000    1.000     1.000                0.517           0.518         0.413          0.624
+       none        mean       0.889      1.000    1.000     1.000                0.517           0.516         0.410          0.621
+standardize he_weighted       0.882      1.000    1.000     1.000                0.466           0.439         0.335          0.552
+standardize        mean       0.882      1.000    1.000     1.000                0.466           0.434         0.332          0.544
+      coral he_weighted       0.704      0.989    0.969     1.000                0.489           0.488         0.383          0.596
+      coral        mean       0.704      0.990    0.969     1.000                0.489           0.493         0.386          0.603

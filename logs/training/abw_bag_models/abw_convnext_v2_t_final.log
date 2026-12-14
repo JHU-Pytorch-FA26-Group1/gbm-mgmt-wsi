@@ -1,0 +1,16 @@
+run: abw_convnext_v2_t_final
+group: Bag models on the expanded 193-patient cohort (ABW_qc-v5_cap1000) on Colab, 5 folds plus a final CPTAC fit
+fold: final  seed: 0  condition: real  valid for results: True
+patients: train 191, validation 0, test 0, external 83
+validation patients: fixed  epoch chosen on the held-out fold: False
+settings given on the command line: {"package_dir": "ABW_qc-v5_cap1000", "num_workers": 12, "folds_csv": "manifests/wt_extra/mgmt_cv_folds.csv", "labels_csv": "manifests/wt_extra/mgmt_labels.csv", "stages_real": [{"learning_rate": 1e-05, "epochs": 3, "class_weighted": true}]}
+libraries: {"torch": "2.12.1+cu130", "torchvision": "0.27.1+cu130"}
+
+                 stage                 epoch            train_loss       validation_loss      validation_auroc         train_seconds    validation_seconds        peak_memory_mb
+                     1                     1              0.831011                                                             186.9                                     10853.9
+                     1                     2              0.818506                                                             163.6                                     10853.9
+                     1                     3              0.779218                                                               164                                     10853.9
+
+no validation set (final fit on all TCGA training patients); epochs trained: [3]
+CPTAC AUROC of this run: 0.5110 on 83 patients (32 methylated)
+total seconds: 806.5
