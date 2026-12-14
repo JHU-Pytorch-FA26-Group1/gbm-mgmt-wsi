@@ -118,3 +118,18 @@ with np.load("MGMT_power_followup_all_replicates.npz", allow_pickle=False) as sa
 ```
 
 Published figures consistently use “Source tissue” and “Tumor-selected tissue.” Original code/data keys `qc_source` and `tumor_roi` are retained for reproducibility. Numerical TeX tables are supplied for the appendix; no manuscript body text has been edited.
+
+CPTAC export (subsequent preparation; not part of the completed TCGA results)
+
+`export_cptac_for_power.py` is a standalone NumPy/standard-library script for the user's RunAI filesystem. Upload it into `/workspace/persist/crivas4-microscopy` and run it with the existing training-environment Python. It writes only a fresh directory and verified ZIP under `experiments/alternative-models/cptac-power-export`; it does not change jobs, source data, caches or checkpoints.
+
+The original CV cache builder explicitly excluded CPTAC. The exporter therefore inventories existing patient arrays and CPTAC-containing caches. Existing patient arrays remain unverified candidates until their provenance is reviewed. Original-format caches are pooled only when their recorded encoder weights, preprocessing and Macenko target/reference match a valid TCGA reference cache; each pooled patient file must pass its recorded SHA256 and structural checks. TCGA reference checks include a checksum-verified patient mean probe against the original saved patient array, not a complete re-audit of every tile. Pooled caches are exported under the generic key `embeddings`, without guessing whether they represent source tissue, tumor selection or a capped sample. Tissue coverage and prior exposure still require review.
+
+If compatible vectors are absent, the same script produces a diagnostic archive containing cache/provenance inventory and errors. This does not run new encoding, fit normalization, train a model, request a GPU or certify CPTAC as untouched. Known earlier mixed-cohort split files are included when present. Only after inspecting the archive can external replication be planned accurately.
+
+```bash
+/workspace/persist/crivas4-microscopy/alternative-models-training-env/bin/python \
+  /workspace/persist/crivas4-microscopy/export_cptac_for_power.py
+```
+
+Four synthetic-fixture integration tests cover pooled patient means and labels, checksum corruption, incompatible normalization, archive checksums, and explicit unverified-candidate handling. They do not validate actual CPTAC files.
