@@ -1,0 +1,69 @@
+{
+  "fold": 0,
+  "config": {
+    "train_config_sha256": "13f38e5cf8b3636295c4c4fdd3cbee1d96caa31c551d4142439a2d6f60474643",
+    "backbone_config_sha256": "b7c7900ec6c773caa4b59cb820a8d6285eb9a372a158a3a1ec0426aab5d30c4d",
+    "backbone_config_keys": [],
+    "overrides": {
+      "tiles_per_bag": 192,
+      "num_workers": 8,
+      "max_tiles_per_patient": null,
+      "stages_real": [
+        {
+          "learning_rate": 1e-05,
+          "epochs": 5,
+          "class_weighted": true
+        }
+      ]
+    },
+    "settings_sha256": "aa46e5776aefe00dd318f3749570beaa5148e704a2b36051560f729e9679a180"
+  },
+  "best_epochs": [
+    2
+  ],
+  "checkpoint": {
+    "file": "model.pt",
+    "sha256": "c4995a5354f9611df178ad80074fa6f429abf1c48263fb34f5560d2657f95883"
+  },
+  "patients": {
+    "train": 55,
+    "validation": 19,
+    "external": 42
+  },
+  "normalizer": {
+    "fold": 0,
+    "reference_file": "cohort_tcga_start.npz",
+    "reference_sha256": "ef9163067aee060371528eb4543d95b4a9da61cb3c01042e00a7e0f0dacf6ab6",
+    "stain_matrix_target": [
+      [
+        0.5578447580337524,
+        0.7342870235443115,
+        0.3868226706981659
+      ],
+      [
+        0.1455882489681244,
+        0.8276047110557556,
+        0.5421019196510315
+      ]
+    ],
+    "maxC_target": [
+      [
+        3.080596446990967,
+        2.389277935028076
+      ]
+    ],
+    "fitted_at_utc": "2026-11-25T16:32:00.755601+00:00",
+    "failure_log": "/workspace/gbm-mgmt-wsi/data/runs/bag_192/normalization_failures.csv"
+  },
+  "seconds": 2612.5,
+  "condition": "real",
+  "valid_for_results": true,
+  "modeling_sha256": "e9d8037385ab6475f108f8323853e85e0938f33125c876ab090d359317a21a61",
+  "seed": 0,
+  "num_workers": 8,
+  "library_versions": {
+    "torch": "2.12.1+cu130",
+    "torchvision": "0.27.1+cu130"
+  },
+  "finished_at_utc": "2026-11-25T17:15:28.737903+00:00"
+}

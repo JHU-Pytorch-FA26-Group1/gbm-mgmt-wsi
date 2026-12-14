@@ -1,0 +1,11 @@
+arm,fold,run_dir,best_val_loss,best_val_ep,total_sec,peak_vram_mb,n,n_pos,n_neg,roc_auc,pr_auc,brier,logloss,acc@0.5,f1@0.5
+Arm A,0,convnext_v2_t_bag128_ep3_w8_armA_fold0_20261126T165009Z_armA,,,,,31,13,18,0.594,0.5072,0.2424,0.6778,0.5484,0.0
+Arm B,0,convnext_v2_t_bag128_ep3_w8_armB_fold0_20261126T165009Z_armB,,,,,31,13,18,0.6068,0.5207,0.2414,0.6757,0.5484,0.0
+Arm A,1,convnext_v2_t_bag128_ep3_w8_armA_fold1_20261126T165009Z_armA,,,,,30,12,18,0.5926,0.6387,0.2508,0.6947,0.5,0.5161
+Arm B,1,convnext_v2_t_bag128_ep3_w8_armB_fold1_20261126T165009Z_armB,,,,,30,12,18,0.5509,0.5947,0.2559,0.7048,0.3667,0.4865
+Arm A,2,convnext_v2_t_bag128_ep3_w8_armA_fold2_20261126T165009Z_armA,,,,,29,13,16,0.5817,0.502,0.2633,0.721,0.4483,0.619
+Arm B,2,convnext_v2_t_bag128_ep3_w8_armB_fold2_20261126T165009Z_armB,,,,,29,13,16,0.5337,0.4696,0.2657,0.7255,0.4483,0.619
+Arm A,3,convnext_v2_t_bag128_ep3_w8_armA_fold3_20261126T165009Z_armA,,,,,29,12,17,0.4853,0.4888,0.2627,0.719,0.4138,0.5143
+Arm B,3,convnext_v2_t_bag128_ep3_w8_armB_fold3_20261126T165009Z_armB,,,,,29,12,17,0.2892,0.3206,0.2616,0.7165,0.4138,0.0
+Arm A,4,convnext_v2_t_bag128_ep3_w8_armA_fold4_20261126T165009Z_armA,,,,,30,13,17,0.4299,0.4305,0.2593,0.7118,0.4,0.4706
+Arm B,4,convnext_v2_t_bag128_ep3_w8_armB_fold4_20261126T165009Z_armB,,,,,30,13,17,0.4072,0.471,0.2611,0.7155,0.3667,0.4242
