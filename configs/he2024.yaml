@@ -45,6 +45,7 @@ tile_sampling: class                       # He et al. 2024 balanced classes onl
 aggregation: he_weighted                   # He et al. 2024: weights |p - 0.5| / sum |p - 0.5|
 attention_hidden: 128                      # start
 attention_dropout: 0.0                     # start
+trainable_stages: 4                        # all backbone stages train, as in train.yaml
 
 # --- optimization ---
 optimizer: adamw                           # not reported for He et al.'s classifier; mmpretrain swinv2-tiny schedule
