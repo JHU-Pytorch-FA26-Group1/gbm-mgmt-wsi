@@ -1,6 +1,0 @@
-experiment,bag_size,num_workers,backbone,fold,status,auroc,best_validation_loss,best_epoch,final_train_loss,final_val_loss,epochs_run,wall_time_sec,sec_per_epoch,peak_vram_total_gb,peak_vram_delta_gb,vram_delta_gb_per_100_tiles,run_dir,error
-bag_64,64,8,convnext_v2_t,0,ok,0.375,0.92422217130661,2.0,0.7532608330249786,,5,2064.93,412.99,12.684,12.681,19.814,/workspace/gbm-mgmt-wsi/data/runs/bag_64,
-bag_128,128,8,convnext_v2_t,0,ok,0.3181818181818182,0.9130710959434508,2.0,0.7540589153766633,,5,2324.44,464.89,23.316,23.313,18.213,/workspace/gbm-mgmt-wsi/data/runs/bag_128,
-bag_192,192,8,convnext_v2_t,0,ok,0.3522727272727273,0.9203324317932128,2.0,0.7515443078496239,,5,2622.13,524.43,34.301,34.298,17.864,/workspace/gbm-mgmt-wsi/data/runs/bag_192,
-bag_256,256,8,convnext_v2_t,0,ok,0.3522727272727273,0.9222472310066224,2.0,0.7464078047058799,,5,2744.72,548.94,45.09,45.087,17.612,/workspace/gbm-mgmt-wsi/data/runs/bag_256,
-bag_300,300,8,convnext_v2_t,0,ok,0.36363636363636365,0.9223835468292236,2.0,0.7445328799161044,,5,3043.4,608.68,51.938,51.935,17.312,/workspace/gbm-mgmt-wsi/data/runs/bag_300,
