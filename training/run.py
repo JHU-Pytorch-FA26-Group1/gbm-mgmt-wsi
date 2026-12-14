@@ -301,7 +301,7 @@ def print_power(summary):
     return 0
 
 
-def signal_command(args):
+def signal_command(args):  # pylint: disable=too-many-return-statements
     """Permutation tests for any label signal in the embeddings; return the exit code."""
     # pylint: disable=import-outside-toplevel
     from training import probe as prober, signal_check, signal_compare
@@ -322,11 +322,11 @@ def signal_command(args):
                 trend_permutations=args.trend_permutations, trend_draws=args.trend_draws, **common))
         if args.part == "paired":
             common.pop("within_strata")
-            return print_paired(signal_compare.run_paired(
+            return print_paired(signal_compare.run_paired(  # pylint: disable=unexpected-keyword-arg
                 *where, c_value=args.c, resamples=args.resamples, **common))
         if args.part == "external":
             common.pop("source")
-            return print_external(signal_compare.run_external(
+            return print_external(signal_compare.run_external(  # pylint: disable=unexpected-keyword-arg
                 *where, c_value=args.c, permutations_count=args.permutations,
                 classifier_permutations=args.classifier_permutations, **common))
         if args.part == "power":
@@ -336,7 +336,7 @@ def signal_command(args):
                 generator=args.generator, **common))
         if args.part == "equivalence":
             common.pop("within_strata")
-            return print_equivalence(signal_check.run_equivalence(
+            return print_equivalence(signal_check.run_equivalence(  # pylint: disable=unexpected-keyword-arg
                 *where, margins=tuple(args.margins), level=args.level, c_value=args.c,
                 resamples=args.resamples, **common))
         if args.part == "information":
@@ -365,7 +365,7 @@ def signal_command(args):
     return 0
 
 
-def main(argv=None):
+def main(argv=None):  # pylint: disable=too-many-return-statements,too-many-statements
     """Run the chosen command and return its exit code."""
     parser = argparse.ArgumentParser(prog="python -m training.run",
                                      description=__doc__.split("\n", maxsplit=1)[0])

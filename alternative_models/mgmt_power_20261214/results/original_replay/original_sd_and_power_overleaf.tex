@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{PC-score SDs before and after the injected shifts in the original $N=149$ simulated cohorts, with the corresponding original MMD power.}
+\label{tab:original-sd-power}
+\begin{tabular}{llcrrrr}
+\toprule
+Tissue & PC & Shift (SD) & Training SD & Pooled before & Pooled after & Power \\
+\midrule
+Source tissue & PC1 & 0.35 & 3.6824 & 3.6482 & 3.7005 & 0.115 \\
+Source tissue & PC1 & 0.65 & 3.6824 & 3.6335 & 3.8214 & 0.520 \\
+Source tissue & PC1 & 1.00 & 3.6824 & 3.6332 & 4.0745 & 0.985 \\
+Source tissue & PC5 & 0.35 & 2.1703 & 2.1515 & 2.1858 & 0.030 \\
+Source tissue & PC5 & 0.65 & 2.1703 & 2.1460 & 2.2511 & 0.135 \\
+Source tissue & PC5 & 1.00 & 2.1703 & 2.1514 & 2.4071 & 0.465 \\
+Tumor-selected tissue & PC1 & 0.35 & 3.8290 & 3.8087 & 3.8687 & 0.095 \\
+Tumor-selected tissue & PC1 & 0.65 & 3.8290 & 3.7679 & 3.9837 & 0.545 \\
+Tumor-selected tissue & PC1 & 1.00 & 3.8290 & 3.7611 & 4.2212 & 0.930 \\
+Tumor-selected tissue & PC5 & 0.35 & 2.2967 & 2.2542 & 2.2937 & 0.030 \\
+Tumor-selected tissue & PC5 & 0.65 & 2.2967 & 2.2598 & 2.3825 & 0.150 \\
+Tumor-selected tissue & PC5 & 1.00 & 2.2967 & 2.2517 & 2.5367 & 0.490 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Training SDs come from the original fold-training PC scores. Simulated SDs average the five fold-level sample SDs over the original 200 seeded cohorts; they are pooled across the two simulated classes within each fold. A constant class translation preserves within-class SD but can change pooled SD. These diagnostics replay the original donor and permutation random-number calls; the original power counts were separately reproduced exactly. Power uses 199 label permutations per cohort and a per-arm significance threshold of 0.025. Shifts are assumed effects, not estimates of the observed MGMT effect.
+\end{minipage}
+\end{table}

@@ -1,0 +1,5 @@
+run_id,status,folds_logged,epochs_logged,mean_final_train_loss,mean_best_val_loss,mean_val_acc,mean_val_auroc,best_backbone_overall_msg
+run_1_convnext_v2_t_macenko,COMPLETE,5,17,,,,,
+run_2_convnext_v2_t_vahadane,COMPLETE,5,19,,,,,
+run_3_resnet50_kather100k_macenko,COMPLETE,5,29,,,,,
+run_4_resnet50_kather100k_vahadane,PARTIAL_IN_DUMP,1,5,,,,,

@@ -1,0 +1,4 @@
+run_id,backbone,pretrained_weights,stain_norm,status,mean_final_train_loss,mean_best_val_loss,mean_val_acc_at_best,mean_val_auroc_at_best,checkpoint_dir
+run_1_convnext_v2_t_macenko,convnext_v2_t,timm/convnextv2_tiny.fcmae_ft_in22k_in1k,macenko,completed,0.8052,0.8245,0.4769,0.5003,/workspace/artifacts/m5_checkpoints_cj/run_1_convnext_v2_t_macenko
+run_2_convnext_v2_t_vahadane,convnext_v2_t,timm/convnextv2_tiny.fcmae_ft_in22k_in1k,vahadane,completed,0.8079,0.8263,0.5027,0.481,/workspace/artifacts/m5_checkpoints_cj/run_2_convnext_v2_t_vahadane
+run_3_resnet50_kather100k_macenko,resnet50_kather100k,timm/resnet50.a1_in1k (fallback),macenko,completed,0.8255,0.818,0.4826,0.4459,/workspace/artifacts/m5_checkpoints_cj/run_3_resnet50_kather100k_macenko

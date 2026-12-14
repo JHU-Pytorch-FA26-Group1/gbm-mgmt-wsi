@@ -14,7 +14,7 @@ maps each table and figure to its command and log.
 |---|---|
 | Couger Jaramillo | Pathologist review, ConvNeXt V2-T model testing, experiments |
 | Tian Liu | Data preparation, signal analysis, He et al. 2024 replication |
-| David Carrillo | Swin V2-T model testing, experiments |
+| David Carrillo | Training pipeline, Swin V2-T model testing, experiments |
 | Carlos Rivas | Data preparation, power analysis |
 
 
@@ -59,7 +59,7 @@ folder per experiment.
 | 3.5, 3.7, 4.3, 4.4 | ConvNeXt V2-T runs: Vahadane vs Macenko, bag size, tile quality, site-specific folds, mixed cohort | TODO | TODO |
 | 5.1.2, Table 4 | He et al. replication and the leaky split | `configs/he2024.yaml`; `probe --split tiles` | `logs/training/he_style*/`, `logs/replication/` |
 | 5.1.2, Figs 2–3 | Tumor-only vs all-tissue tiles | TODO | TODO |
-| 5.2.1, Table 2 | Linear probes on seven frozen encoders | TODO (`experiments/frozen_features/` on branch `frozen-feature-screen`) | `logs/frozen_encoder_screen/` |
+| 5.2.1, Table 2 | Linear probes on seven frozen encoders | `experiments/frozen_features/embed_variants.py`, then `screen_ideas.py` and `screen_tiles.py` (commands in its README) | `logs/frozen_encoder_screen/` |
 | 5.2.2 | ResNet50 fine-tune | TODO | TODO |
 | 5.3, Table 3 | MGMT signal tests, IDH control, hospital accuracy | `embed`, `signal`, `probe` (see "Frozen-encoder analysis") | `logs/embedding/`, `logs/signal/`, `logs/probe/` |
 | 5.4, Tables 6–7, Fig 1 | MMD power simulations | TODO | TODO |
@@ -752,6 +752,7 @@ data_prep/package.py    portable copy of an export with its model tiles
 data_prep/combine.py    join packages (halves A and B)
 data_prep/loader.py     read tiles, patient bags and Macenko per fold, for training code
 training/               train and evaluate a backbone on a fold (python -m training.run)
+experiments/frozen_features/  embeddings of seven frozen encoders and their screens (Table 2)
 notebooks/experiments.ipynb  launch runs from a table of config overrides
 scripts/run_pipeline.sh run the steps in order for one subset
 scripts/reproduce_data.sh download, pipeline and packages end to end (--extra for the added cohorts)

@@ -1,0 +1,15 @@
+{
+  "patients": 149,
+  "source": "TCGA",
+  "independent_confirmation": false,
+  "estimator": "Held-out methylated minus unmethylated PC-score means, divided by fold-training score SD, then weighted by held-out fold sizes.",
+  "pc_sign": "Largest absolute loading positive, fitted without held-out labels.",
+  "bootstrap": "10000 class-stratified patient resamples within held-out folds; fitted PCA and upstream embeddings remain fixed. Percentile intervals are approximate; Bonferroni quantiles account for four reported gaps asymptotically.",
+  "limitations": [
+    "Does not include uncertainty from refitting image normalization, neural encoding, PCA, or selecting the analysis.",
+    "Overlapping training sets and prior use of this cohort prevent an independent-confirmation claim.",
+    "Fold PCs may rotate and are not one common global biological axis. Signed gaps can cancel.",
+    "Do not choose a simulation shift or recruitment requirement by matching an absolute noisy observed gap to the nearest assumed shift."
+  ],
+  "neural_training": false
+}

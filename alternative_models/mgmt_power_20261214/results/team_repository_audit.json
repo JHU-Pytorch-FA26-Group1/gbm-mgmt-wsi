@@ -1,0 +1,147 @@
+{
+  "repository": "https://github.com/JHU-Pytorch-FA26-Group1/gbm-mgmt-wsi",
+  "head": "243a785d0161d0729c43dbac54090cbc368e8063",
+  "remote_refs": [
+    "243a785d0161d0729c43dbac54090cbc368e8063 refs/remotes/origin/HEAD",
+    "ed3b0f0d4c211f07d2369dcf7b0dc3bd4e5ec91b refs/remotes/origin/carlos/qc-fold-review",
+    "33d1326655a4db8d6e3202f61a055a14d392e9ac refs/remotes/origin/docs/grandqc-cptac-10x",
+    "96bd0e46cc68523557bd6fc20690699b9678e5d9 refs/remotes/origin/feat/alternative-models",
+    "b032b9ac6a976026e3e76027ea7e401646b2dd97 refs/remotes/origin/feat/he-cptac65-aug-full-v1",
+    "c87f28af132324173fc9a2db28dedba50789c16a refs/remotes/origin/feat/hismmdm-corners16k",
+    "19b55e59084845c60f8318beefe08a5041231768 refs/remotes/origin/feat/hismmdm-resize-extra4k",
+    "3b9e799430e46844d7e9eb673eb47afabf508a55 refs/remotes/origin/feat/wt-extra-cohort",
+    "aa1b02b085e887c4efbbef8601fe92ec4d396412 refs/remotes/origin/fix/hismmdm-resize-matched16000",
+    "e1c0f4929422b16c76bc066e4d28448dd73e0654 refs/remotes/origin/freeze-backbone-stages",
+    "35cd7f3cd32957644160bdbf1d0778b21750dc4c refs/remotes/origin/frozen-feature-screen",
+    "d42a39ea629bfc19e8540871752eca7e43f54e0d refs/remotes/origin/hismmdm-hmu1st-pilot",
+    "9d01534730e25d9acb7a6eb3affde690b7e62476 refs/remotes/origin/macenko-per-fold-reference",
+    "243a785d0161d0729c43dbac54090cbc368e8063 refs/remotes/origin/main",
+    "f90461f394836ce002e485ce5a343e2d7591015d refs/remotes/origin/qc/hismmdm-blur10",
+    "2c1f621c8d8ff76237d279158b1305db0bcc2dd1 refs/remotes/origin/qc/hismmdm-synthetics-light",
+    "ec9eab0c7d42f53c8955cfa31c7473c81d75478c refs/remotes/origin/repro/direct-wsi-and-variants",
+    "1e6ac7587572319e0081f355a3ffe34f2e6eda5e refs/remotes/origin/repro/he-cptac65-half-allocation",
+    "c574a18fd9e64e196f525c87c9cbed8f744e6b04 refs/remotes/origin/repro/paired-convnext-cv",
+    "e968eecf0a829f743717647bdff31dc5900ef289 refs/remotes/origin/repro/paired-cv-resumable",
+    "9c11334b8967ea95686c9046a9be9daada8b08b2 refs/remotes/origin/repro/training-job-catalog",
+    "ba27ea5383cef924a1a4509f8011676f4880c57b refs/remotes/origin/training-logs",
+    "429e94646def19f59a5c970f7298295ca88eeb6c refs/remotes/origin/tumor-tile-list"
+  ],
+  "tip_search": {
+    "patterns": [
+      "mmd_power.csv",
+      "shift_sd"
+    ],
+    "extensions": [
+      ".py",
+      ".sh",
+      ".ipynb"
+    ],
+    "matches": []
+  },
+  "historical_related_power_source": {
+    "commit": "3b9e799430e46844d7e9eb673eb47afabf508a55",
+    "path": "training/signal_check.py",
+    "sha256": "c9ec5aaa85348cf6173584458c057f7ab16b0349fbe67d423f37453d4529dd87",
+    "outputs": [
+      "power.csv",
+      "power.json",
+      "power.png"
+    ],
+    "tests": [
+      "classifier",
+      "energy"
+    ],
+    "same_as_archived_five_fold_mmd_generator": false
+  },
+  "exact_mmd_power_generator_recovered": true,
+  "history_content_search": "80-second search timed out; absence from every historical commit is not asserted",
+  "repository_writes_to_remote": false,
+  "user_supplied_followup_script": {
+    "name": "mgmt_fivefold_figures(1).py",
+    "bytes": 12723,
+    "sha256": "99d1e0611a288b5c9ef89f7017a65980a22778d09cc85e64ab388b8aa281c2dd",
+    "role": "paired prediction bootstrap, repeated learning curves, and figures; reads existing mmd_power.csv at line 202",
+    "contains_original_mmd_power_generator": false
+  },
+  "teammate_information_analysis_pipeline_used": false,
+  "team_mmd_function_role": "Initial optional numerical cross-check only; the published tests now use the recovered original MMD function and explicit sums. No teammate analysis pipeline is used.",
+  "user_supplied_original_analysis_tar": {
+    "name": "paired-fivefold-analysis.vF64647i-20261207-023751.tar(1).gz",
+    "bytes": 10022501,
+    "sha256": "e82309c59f7b55c8501064dc0d9f5c7b187d45f35d67e7cbc1add65b283bec1d",
+    "regular_files": 33,
+    "source_file_members": [],
+    "matching_original_export_files": [
+      {
+        "original_zip_path": "inputs/fold-0-patients.npz",
+        "tar_path": "paired-fivefold-analysis.vF64647i/fold-0-patients.npz",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "inputs/fold-1-patients.npz",
+        "tar_path": "paired-fivefold-analysis.vF64647i/fold-1-patients.npz",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "inputs/fold-2-patients.npz",
+        "tar_path": "paired-fivefold-analysis.vF64647i/fold-2-patients.npz",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "inputs/fold-3-patients.npz",
+        "tar_path": "paired-fivefold-analysis.vF64647i/fold-3-patients.npz",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "inputs/fold-4-patients.npz",
+        "tar_path": "paired-fivefold-analysis.vF64647i/fold-4-patients.npz",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "inputs/coverage.json",
+        "tar_path": "paired-fivefold-analysis.vF64647i/coverage.json",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "results/mmd.csv",
+        "tar_path": "paired-fivefold-analysis.vF64647i/results.4BdU39Iu/mmd.csv",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "results/mmd_power.csv",
+        "tar_path": "paired-fivefold-analysis.vF64647i/results.4BdU39Iu/mmd_power.csv",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "results/mutual_information.csv",
+        "tar_path": "paired-fivefold-analysis.vF64647i/results.4BdU39Iu/mutual_information.csv",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "results/out_of_fold_predictions.csv",
+        "tar_path": "paired-fivefold-analysis.vF64647i/results.4BdU39Iu/out_of_fold_predictions.csv",
+        "identical_bytes": true
+      },
+      {
+        "original_zip_path": "results/paired_learning_curves.csv",
+        "tar_path": "paired-fivefold-analysis.vF64647i/results.4BdU39Iu/paired_learning_curves.csv",
+        "identical_bytes": true
+      }
+    ],
+    "all_matching_original_export_files_identical": true
+  },
+  "subsequent_source_recovery": {
+    "recovered_source_sha256": "9994f9154aee875931ca9b13ab767541fc994eb02b596853d1e22fe1ac017f8e",
+    "recovered_source": "original/recovered_inline_scripts.txt",
+    "status": "Numerically reproduced original five-fold power and observed MMD outputs",
+    "exact_original_power_condition_matches": 56,
+    "power_conditions": 56,
+    "exact_observed_mmd_and_p_matches": 12,
+    "followup_is_a_distinct_protocol": true,
+    "followup_kernel": "median training-pair squared distance, fixed for simulation",
+    "original_kernel": "median positive simulated-cohort squared distance, recomputed after shift",
+    "scientific_manifest_note": "The frozen manifest records knowledge at original registration; its original_simulator_recovered=false field is historical, not the current recovery status.",
+    "cohort_scope": "149 original TCGA patients; no independent validation cohort",
+    "previous_teammate_pipeline_used": false
+  }
+}

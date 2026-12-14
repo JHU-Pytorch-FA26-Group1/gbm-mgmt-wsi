@@ -133,7 +133,7 @@ def test_swin_input_matches_what_training_feeds_the_backbone():
     assert ours.shape == (3, 256, 256) and torch.allclose(ours, theirs, atol=1e-6)
 
 
-LOAD_SWIN = embed.load_swin
+LOAD_SWIN = embed.load_swin  # pylint: disable=invalid-name
 
 
 def random_swin():
@@ -174,7 +174,7 @@ def test_convnext_input_is_the_normalized_tile_unchanged_in_size():
     assert facts["data_config"]["input_size"] == [3, 224, 224]
 
 
-LOAD_CONVNEXT = embed.load_convnext
+LOAD_CONVNEXT = embed.load_convnext  # pylint: disable=invalid-name
 
 
 def random_convnext():

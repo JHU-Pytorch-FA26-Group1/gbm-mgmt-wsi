@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "main_protocol_signature": "5d22bd18be38dce28af18fd68397ca263a003fba6156c42aaa4dd9f61c6e3471",
+  "condition_counts": {
+    "confirmation/empirical/power": 14,
+    "replicates/bootstrap_refit/null": 31,
+    "replicates/bootstrap_refit/power": 34,
+    "replicates/empirical/null": 12,
+    "replicates/empirical/power": 92,
+    "replicates/site_balanced/null": 31,
+    "replicates/site_balanced/power": 34,
+    "sensitivity_confirmation/bootstrap_refit/power": 12,
+    "sensitivity_confirmation/site_balanced/power": 12
+  },
+  "cohorts_by_phase": {
+    "replicates": 504000,
+    "confirmation": 70000,
+    "sensitivity_confirmation": 120000
+  },
+  "all_saved_cohorts": 694000,
+  "confirmed_scenarios": 36,
+  "confirmation_attempts": 38,
+  "monte_carlo_error_spent_including_failed_checks": 0.03854166666666667,
+  "max_within_class_sd_invariance_error": 1.7763568394002505e-15,
+  "max_standardized_shift_identity_error": 8.881784197001252e-16,
+  "null_inflation_flags": 0,
+  "scope": "Saved-array integrity, numerical identities, complete confirmation counts and exact Monte Carlo bounds. Biological MGMT effect and image/encoder provenance are not validated."
+}

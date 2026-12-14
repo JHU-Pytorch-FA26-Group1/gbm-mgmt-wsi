@@ -1,0 +1,11 @@
+cohort_arm,backbone,fold,ckpt,mean_macenko_ok_rate,n_eval,roc_auc,pr_auc,brier,logloss,acc@0.5,f1@0.5
+Arm A,convnext_v2_t,0,model.pt,0.0,0,,,,,,
+Arm A,convnext_v2_t,1,model.pt,0.0,0,,,,,,
+Arm A,convnext_v2_t,2,model.pt,0.0,0,,,,,,
+Arm A,convnext_v2_t,3,model.pt,0.0,0,,,,,,
+Arm A,convnext_v2_t,4,model.pt,0.0,0,,,,,,
+Arm B,convnext_v2_t,0,model.pt,0.0,0,,,,,,
+Arm B,convnext_v2_t,1,model.pt,0.0,0,,,,,,
+Arm B,convnext_v2_t,2,model.pt,0.0,0,,,,,,
+Arm B,convnext_v2_t,3,model.pt,0.0,0,,,,,,
+Arm B,convnext_v2_t,4,model.pt,0.0,0,,,,,,

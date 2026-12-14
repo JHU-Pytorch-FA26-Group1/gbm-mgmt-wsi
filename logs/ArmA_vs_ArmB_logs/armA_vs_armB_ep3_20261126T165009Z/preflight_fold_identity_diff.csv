@@ -1,0 +1,6 @@
+fold,val_shared_n,val_only_A_n,val_only_B_n,val_identical,trn_shared_n,trn_only_A_n,trn_only_B_n,trn_identical
+0,8,23,27,False,93,27,23,False
+1,4,26,28,False,93,28,26,False
+2,4,26,27,False,94,27,26,False
+3,5,25,22,False,99,22,25,False
+4,2,28,24,False,97,24,28,False

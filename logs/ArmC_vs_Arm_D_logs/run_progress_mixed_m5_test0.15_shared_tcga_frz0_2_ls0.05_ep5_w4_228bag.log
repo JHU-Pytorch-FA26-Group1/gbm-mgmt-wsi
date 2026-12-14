@@ -1,0 +1,38 @@
+[2026-11-28 22:59:40] CHECK PASSED [Cell 2]: Config & log initialized (EPOCHS=5, NUM_WORKERS=4, M_FOLDS=5, bag=228). Log -> run_progress_mixed_m5_test0.15_shared_tcga_frz0_2_ls0.05_ep5_w4_228bag.log
+[2026-11-28 22:59:46] Loading patient_index.csv, modeling_patches.csv, and patient_labels.csv...
+[2026-11-28 22:59:55] Raw tables loaded in 9.38s -> patients=234, patches=1,987,217, labels=234.
+[2026-11-28 23:00:02] CHECK PASSED [Cell 4]: 232 eligible patients (TCGA=149, CPTAC=83) | 1,987,217 patches.
+[2026-11-28 23:00:04] CHECK PASSED [Cell 5]: Zero-leakage splits saved -> mixed_m5_heldout_test_assignments_mixed_m5_test0.15_shared_tcga_frz0_2_ls0.05_ep5_w4_228bag.csv (CV pool=197, Held-out test=35).
+[2026-11-28 23:00:09] CHECK PASSED [Cell 6]: Plotted 5-fold CV and held-out test compositions.
+[2026-11-28 23:00:11] CHECK PASSED [Cell 7]: Initialized shared TCGA Macenko reference (global_reference.npz).
+[2026-11-28 23:00:14] CHECK PASSED [Cell 8]: FoldCohortBagDataset ready (bag_size=228).
+[2026-11-28 23:00:16] CHECK PASSED [Cell 9]: ConvNeXtMILClassifier and stage freezing ready.
+[2026-11-28 23:00:20] CHECK PASSED [Cell 10]: Loss, evaluation, and subset summary helpers ready.
+[2026-11-28 23:00:27] Cache cleared [cv_start] | GPU Alloc=0.0 MiB | GPU Reserved=0.0 MiB
+[2026-11-28 23:00:27] === PART 1 START: 5-Fold CV (bag=228, epochs=5, workers=4) ===
+[2026-11-28 23:00:27] Cache cleared [fold_0_init] | GPU Alloc=0.0 MiB | GPU Reserved=0.0 MiB
+[2026-11-28 23:00:27] --- Fold 0/4 | Train=157 (TCGA=102, CPTAC=55) | Val=40 (TCGA=25, CPTAC=15) ---
+[2026-11-28 23:02:12]   Fold 0 | Ep 1/5 | step 1/157 | loss=0.7533 (run_avg=0.7533) | dt=4.62s
+[2026-11-28 23:02:12]   Fold 0 | Ep 1/5 | step 2/157 | loss=0.6072 (run_avg=0.6802) | dt=0.27s
+[2026-11-28 23:02:13]   Fold 0 | Ep 1/5 | step 4/157 | loss=0.7507 (run_avg=0.6797) | dt=0.61s
+[2026-11-28 23:02:50]   Fold 0 | Ep 1/5 | step 6/157 | loss=0.5716 (run_avg=0.6560) | dt=0.20s
+[2026-11-28 23:02:51]   Fold 0 | Ep 1/5 | step 8/157 | loss=0.6356 (run_avg=0.6658) | dt=0.20s
+[2026-11-28 23:03:30]   Fold 0 | Ep 1/5 | step 10/157 | loss=0.6229 (run_avg=0.6730) | dt=0.20s
+[2026-11-28 23:03:30]   Fold 0 | Ep 1/5 | step 12/157 | loss=0.6965 (run_avg=0.6726) | dt=0.16s
+[2026-11-28 23:04:26]   Fold 0 | Ep 1/5 | step 14/157 | loss=0.7201 (run_avg=0.6804) | dt=0.19s
+[2026-11-28 23:04:26]   Fold 0 | Ep 1/5 | step 16/157 | loss=0.6953 (run_avg=0.6785) | dt=0.20s
+[2026-11-28 23:05:14]   Fold 0 | Ep 1/5 | step 18/157 | loss=0.6567 (run_avg=0.6799) | dt=0.20s
+[2026-11-28 23:05:17]   Fold 0 | Ep 1/5 | step 20/157 | loss=0.7156 (run_avg=0.6823) | dt=0.14s
+[2026-11-28 23:05:59]   Fold 0 | Ep 1/5 | step 22/157 | loss=0.6015 (run_avg=0.6766) | dt=0.14s
+[2026-11-28 23:05:59]   Fold 0 | Ep 1/5 | step 24/157 | loss=0.6462 (run_avg=0.6733) | dt=0.14s
+[2026-11-28 23:06:27]   Fold 0 | Ep 1/5 | step 26/157 | loss=0.6073 (run_avg=0.6702) | dt=0.20s
+[2026-11-28 23:07:11]   Fold 0 | Ep 1/5 | step 28/157 | loss=0.6579 (run_avg=0.6656) | dt=0.20s
+[2026-11-28 23:07:11]   Fold 0 | Ep 1/5 | step 30/157 | loss=0.8025 (run_avg=0.6744) | dt=0.20s
+[2026-11-28 23:08:15]   Fold 0 | Ep 1/5 | step 32/157 | loss=0.6457 (run_avg=0.6689) | dt=0.20s
+[2026-11-28 23:08:16]   Fold 0 | Ep 1/5 | step 34/157 | loss=0.5579 (run_avg=0.6623) | dt=0.20s
+[2026-11-28 23:09:06]   Fold 0 | Ep 1/5 | step 36/157 | loss=0.8356 (run_avg=0.6749) | dt=0.18s
+[2026-11-28 23:09:06]   Fold 0 | Ep 1/5 | step 38/157 | loss=0.5245 (run_avg=0.6735) | dt=0.20s
+[2026-11-28 23:10:32]   Fold 0 | Ep 1/5 | step 40/157 | loss=0.5207 (run_avg=0.6658) | dt=0.14s
+[2026-11-28 23:10:32]   Fold 0 | Ep 1/5 | step 42/157 | loss=0.3998 (run_avg=0.6562) | dt=0.14s
+[2026-11-28 23:10:57]   Fold 0 | Ep 1/5 | step 44/157 | loss=0.9289 (run_avg=0.6616) | dt=0.20s
+[2026-11-28 23:10:57]   Fold 0 | Ep 1/5 | step 46/157 | loss=0.4302 (run_avg=0.6644) | dt=0.20s

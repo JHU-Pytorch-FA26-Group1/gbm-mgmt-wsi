@@ -1,0 +1,71 @@
+{
+  "fold": 0,
+  "config": {
+    "train_config_sha256": "13f38e5cf8b3636295c4c4fdd3cbee1d96caa31c551d4142439a2d6f60474643",
+    "backbone_config_sha256": "b7c7900ec6c773caa4b59cb820a8d6285eb9a372a158a3a1ec0426aab5d30c4d",
+    "backbone_config_keys": [],
+    "overrides": {
+      "package_dir": "/workspace/pathology_data/packages/AB_qc-v5",
+      "folds_csv": "/workspace/gbm-mgmt-wsi/manifests/patient_folds.csv",
+      "labels_csv": "/workspace/gbm-mgmt-wsi/manifests/patient_labels.csv",
+      "tiles_per_bag": 128,
+      "num_workers": 8,
+      "stages_real": [
+        {
+          "learning_rate": 1e-05,
+          "epochs": 3,
+          "class_weighted": true
+        }
+      ]
+    },
+    "settings_sha256": "6fd1e40c77e56351b04c6580403be97f9932972a656a9c9f76a4c931de1a3ed3"
+  },
+  "best_epochs": [
+    1
+  ],
+  "checkpoint": {
+    "file": "model.pt",
+    "sha256": "79c786ac7f403b820ac90bb210622fa2c8ac19538a64b79871120f83d7a3c316"
+  },
+  "patients": {
+    "train": 118,
+    "validation": 31,
+    "external": 83
+  },
+  "normalizer": {
+    "fold": 0,
+    "reference_file": "cohort_tcga_start.npz",
+    "reference_sha256": "ef9163067aee060371528eb4543d95b4a9da61cb3c01042e00a7e0f0dacf6ab6",
+    "stain_matrix_target": [
+      [
+        0.5578447580337524,
+        0.7342870235443115,
+        0.3868226706981659
+      ],
+      [
+        0.1455882489681244,
+        0.8276047110557556,
+        0.5421019196510315
+      ]
+    ],
+    "maxC_target": [
+      [
+        3.080596446990967,
+        2.389277935028076
+      ]
+    ],
+    "fitted_at_utc": "2026-11-26T20:39:43.091291+00:00",
+    "failure_log": "/workspace/gbm-mgmt-wsi/data/runs/convnext_v2_t_bag128_ep3_w8_armA_fold0_20261126T165009Z_armA/normalization_failures.csv"
+  },
+  "seconds": 2754.1,
+  "condition": "real",
+  "valid_for_results": true,
+  "modeling_sha256": "51663e49c912243a946fa06fa7b0478996e91ea8f76c673a4aef65d50bf0c8a0",
+  "seed": 0,
+  "num_workers": 8,
+  "library_versions": {
+    "torch": "2.12.1+cu130",
+    "torchvision": "0.27.1+cu130"
+  },
+  "finished_at_utc": "2026-11-26T21:25:27.955078+00:00"
+}

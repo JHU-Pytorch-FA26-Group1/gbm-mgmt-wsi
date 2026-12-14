@@ -1,0 +1,3 @@
+cohort_arm,n_folds_ensembled,mean_fold_prob_std,mean_macenko_ok_rate,n_eval,roc_auc,pr_auc,brier,logloss,acc@0.5,f1@0.5
+Arm A,5,0.0753,0.0,0,,,,,,
+Arm B,5,0.0595,0.0,0,,,,,,

@@ -1,0 +1,90 @@
+{
+  "source_sha256": "9994f9154aee875931ca9b13ab767541fc994eb02b596853d1e22fe1ac017f8e",
+  "replay_script_sha256": "b2cf88193821bf50816fca453aa919eb9f21846f9fc9773f30cef7ce20daf9a8",
+  "conditions": 56,
+  "exact_detection_matches": 56,
+  "observed_mmd_checks": [
+    {
+      "arm": "qc_source",
+      "fold": 0,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "qc_source",
+      "fold": 1,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "qc_source",
+      "fold": 2,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "qc_source",
+      "fold": 3,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "qc_source",
+      "fold": 4,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "qc_source",
+      "fold": "combined",
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "tumor_roi",
+      "fold": 0,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "tumor_roi",
+      "fold": 1,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "tumor_roi",
+      "fold": 2,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "tumor_roi",
+      "fold": 3,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "tumor_roi",
+      "fold": 4,
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    },
+    {
+      "arm": "tumor_roi",
+      "fold": "combined",
+      "mmd_absolute_difference": 0.0,
+      "p_matches": true
+    }
+  ],
+  "numpy": "2.3.5",
+  "original_functions_used": [
+    "allocate",
+    "memberships",
+    "mmd",
+    "power",
+    "pvalue"
+  ],
+  "neural_training": false,
+  "interpretation": "Seeded replay of the recovered original, not the fixed-training-bandwidth follow-up. Original software versions were not recorded; discrepancies must be retained."
+}

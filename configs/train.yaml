@@ -43,6 +43,7 @@ tile_sampling: null                        # tile models only: class (uniform ov
 aggregation: null                          # tile models only: he_weighted (weights |p - 0.5|) or mean, for the patient score
 attention_hidden: 128                      # start
 attention_dropout: 0.0                     # start
+trainable_stages: 4                        # Liv requires full fine-tuning (4); N < 4 trains only the last N backbone stages, 0 = pooling head
 
 # --- optimization ---
 optimizer: adam                            # class (Sep 16 office hours); adamw is for the tile model (configs/he2024.yaml)

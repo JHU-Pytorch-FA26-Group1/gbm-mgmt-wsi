@@ -1,0 +1,16 @@
+run_id,backbone,stain_norm,fold,n_train,n_val,n_test,ref_slide,ref_pkg,ref_npz,pos_weight,best_epoch,epochs_ran,train_loss_at_best,final_train_loss,best_val_loss,val_acc_at_best,val_auroc_at_best,checkpoint_file
+run_1_convnext_v2_t_macenko,convnext_v2_t,macenko,0,157,40,35,C3N-01369,B_qc-v5,fold_0_macenko_slide_ref.npz,1.4531,1,3,0.8331,0.7956,0.8315,0.425,0.5064,fold_0_best.pt
+run_1_convnext_v2_t_macenko,convnext_v2_t,macenko,1,157,40,35,C3L-01834,A_qc-v5,fold_1_macenko_slide_ref.npz,1.4531,1,3,0.8421,0.8225,0.8541,0.575,0.3657,fold_1_best.pt
+run_1_convnext_v2_t_macenko,convnext_v2_t,macenko,2,158,39,35,TCGA-27-2523,A_qc-v5,fold_2_macenko_slide_ref.npz,1.4308,1,3,0.8425,0.7966,0.8269,0.4103,0.5082,fold_2_best.pt
+run_1_convnext_v2_t_macenko,convnext_v2_t,macenko,3,158,39,35,C3N-01852,A_qc-v5,fold_3_macenko_slide_ref.npz,1.4308,2,4,0.8177,0.8067,0.8146,0.4872,0.5408,fold_3_best.pt
+run_1_convnext_v2_t_macenko,convnext_v2_t,macenko,4,158,39,35,C3L-02542,A_qc-v5,fold_4_macenko_slide_ref.npz,1.3939,2,4,0.8084,0.8047,0.7955,0.4872,0.5806,fold_4_best.pt
+run_2_convnext_v2_t_vahadane,convnext_v2_t,vahadane,0,157,40,35,C3N-01369,B_qc-v5,fold_0_vahadane_slide_ref.npz,1.4531,1,3,0.8417,0.8089,0.8453,0.425,0.3708,fold_0_best.pt
+run_2_convnext_v2_t_vahadane,convnext_v2_t,vahadane,1,157,40,35,C3L-01834,A_qc-v5,fold_1_vahadane_slide_ref.npz,1.4531,1,3,0.8493,0.8287,0.8451,0.55,0.4092,fold_1_best.pt
+run_2_convnext_v2_t_vahadane,convnext_v2_t,vahadane,2,158,39,35,TCGA-27-2523,A_qc-v5,fold_2_vahadane_slide_ref.npz,1.4308,1,3,0.8463,0.8058,0.8307,0.4103,0.5679,fold_2_best.pt
+run_2_convnext_v2_t_vahadane,convnext_v2_t,vahadane,3,158,39,35,C3N-01852,A_qc-v5,fold_3_vahadane_slide_ref.npz,1.4308,4,6,0.8174,0.7985,0.8113,0.5641,0.5489,fold_3_best.pt
+run_2_convnext_v2_t_vahadane,convnext_v2_t,vahadane,4,158,39,35,C3L-02542,A_qc-v5,fold_4_vahadane_slide_ref.npz,1.3939,2,4,0.8141,0.7978,0.7989,0.5641,0.5083,fold_4_best.pt
+run_3_resnet50_kather100k_macenko,resnet50_kather100k,macenko,0,157,40,35,C3N-01369,B_qc-v5,fold_0_macenko_slide_ref.npz,1.4531,2,4,0.846,0.8436,0.8249,0.55,0.5524,fold_0_best.pt
+run_3_resnet50_kather100k_macenko,resnet50_kather100k,macenko,1,157,40,35,C3L-01834,A_qc-v5,fold_1_macenko_slide_ref.npz,1.4531,4,6,0.8417,0.8259,0.8316,0.35,0.4246,fold_1_best.pt
+run_3_resnet50_kather100k_macenko,resnet50_kather100k,macenko,2,158,39,35,TCGA-27-2523,A_qc-v5,fold_2_macenko_slide_ref.npz,1.4308,6,8,0.8371,0.8176,0.8132,0.4615,0.5571,fold_2_best.pt
+run_3_resnet50_kather100k_macenko,resnet50_kather100k,macenko,3,158,39,35,C3N-01852,A_qc-v5,fold_3_macenko_slide_ref.npz,1.4308,1,3,0.8545,0.8189,0.817,0.4359,0.4592,fold_3_best.pt
+run_3_resnet50_kather100k_macenko,resnet50_kather100k,macenko,4,158,39,35,C3L-02542,A_qc-v5,fold_4_macenko_slide_ref.npz,1.3939,6,8,0.8254,0.8215,0.8032,0.6154,0.2361,fold_4_best.pt

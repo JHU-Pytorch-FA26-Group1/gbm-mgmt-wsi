@@ -1,0 +1,15 @@
+{
+  "replicates_per_confirmation": 5000,
+  "recommendations": 12,
+  "familywise_mc_error": 0.05,
+  "maximum_rounds": 4,
+  "round_error": ".05 / (12 * 2**round), round starts at 1",
+  "bound": "one-sided exact Clopper-Pearson lower bound",
+  "acceptance": "lower bound >= .80 after all 5000 fresh cohorts",
+  "next_candidate": "increase total N by 25 after a failed confirmation",
+  "replicate_seed_offset": "1000000 + round*100000 + replicate_index",
+  "interpretation": "Monte Carlo familywise protection conditional on the prespecified generator; not a confidence statement about the actual biological effect.",
+  "registered_utc": "2026-12-14T00:38:57.726309+00:00",
+  "source_sha256": "209baa617e77b51d2ba74442ff1455fa86dad3b0da9125055eb9419f85fdf23c",
+  "main_protocol_signature": "5d22bd18be38dce28af18fd68397ca263a003fba6156c42aaa4dd9f61c6e3471"
+}

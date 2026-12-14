@@ -1,0 +1,1 @@
+This later supplied file contains a new five-fold implementation and a fold-0 reconstruction. It is retained for provenance, not used to generate the original results or the calibrated follow-up. The original generator is in ../original/02_information_analysis.sh. Its per-simulated-cohort bandwidth and seeds differ from this reconstruction.
