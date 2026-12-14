@@ -1,0 +1,2 @@
+  classifier site_option aggregation  pooled_auroc   low  high
+patient_mean        none        mean         0.450 0.357 0.544

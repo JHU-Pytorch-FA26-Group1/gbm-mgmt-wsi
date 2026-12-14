@@ -2,9 +2,9 @@
 
 The proposal (3.4, 3.5) names the metrics: AUROC with confidence intervals, balanced accuracy, F1
 and recall for each class, thresholds chosen on TCGA out-of-fold predictions and frozen before
-CPTAC, and paired patient-level bootstrap intervals for AUROC differences. It does not fix the
-threshold rule or the bootstrap settings: the cutoff is Youden's, and the bootstrap defaults below
-are the ones used for the intervals reported in the paper.
+CPTAC, and paired patient-level bootstrap intervals for AUROC differences. The cutoff is Youden's.
+The bootstrap settings were chosen on Dec 2: patients resampled with replacement within each class
+(stratified), 2,000 resamples, 95% percentile intervals.
 """
 import numpy as np
 
@@ -55,27 +55,29 @@ def youden_cutoff(labels, scores):
     return float(thresholds[best])
 
 
-def bootstrap_interval(labels, scores, other_scores=None, resamples=4000, level=0.95):
-    """Percentile interval for AUROC over patient resamples, as (low, high).
+def bootstrap_interval(labels, scores, other=None, *, resamples=2000, level=0.95, seed=0):  # pylint: disable=too-many-arguments
+    """(estimate, low, high) for AUROC, or for AUROC(scores) - AUROC(other) on the same patients.
 
-    With `other_scores` (scores for the same patients from another run) it is the interval for the
-    difference `scores` minus `other_scores`, both scored on the same resample. Patients are drawn
-    with replacement (seeded, so the interval is reproducible); a draw with one class is redrawn.
+    One entry per patient. Each resample draws the methylated and the unmethylated patients with
+    replacement, keeping both counts, so every resample has both classes; a paired difference
+    uses the same draw for both scores. The interval is the percentile interval at `level`.
     """
-    labels, scores = np.asarray(labels), np.asarray(scores)
-    if len(set(labels.tolist())) < 2:
-        raise ValueError("an interval needs both classes")
-    other = None if other_scores is None else np.asarray(other_scores)
-    rng = np.random.default_rng(0)
-    values = []
-    while len(values) < resamples:
-        pick = rng.integers(0, len(labels), len(labels))
-        if len(set(labels[pick].tolist())) < 2:
-            continue
-        value = auroc(labels[pick], scores[pick])
-        if other is not None:
-            value -= auroc(labels[pick], other[pick])
-        values.append(value)
-    tail = 100 * (1 - level) / 2
-    low, high = np.percentile(values, [tail, 100 - tail])
-    return float(low), float(high)
+    from sklearn.metrics import roc_auc_score  # pylint: disable=import-outside-toplevel
+    labels = np.asarray(labels).astype(int)
+    scores = np.asarray(scores, dtype=float)
+    other = None if other is None else np.asarray(other, dtype=float)
+    if labels.all() or not labels.any():
+        raise ValueError("an AUROC interval needs both classes")
+
+    def value(index):
+        result = roc_auc_score(labels[index], scores[index])
+        return result if other is None else result - roc_auc_score(labels[index], other[index])
+
+    rng = np.random.default_rng(seed)
+    positives, negatives = np.flatnonzero(labels == 1), np.flatnonzero(labels == 0)
+    draws = np.array([value(np.concatenate([rng.choice(positives, len(positives)),
+                                            rng.choice(negatives, len(negatives))]))
+                      for _ in range(resamples)])
+    tail = (1 - level) / 2 * 100
+    low, high = np.percentile(draws, [tail, 100 - tail])
+    return float(value(np.arange(len(labels)))), float(low), float(high)

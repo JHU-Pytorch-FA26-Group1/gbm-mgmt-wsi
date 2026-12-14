@@ -1,0 +1,35 @@
+{
+  "package": "IDH_qc-v5_cap1000",
+  "modeling_sha256": "4bb97080b7c1d06ed788a088bd6db8ea72a0303e2fba0ba9905844c233228e4e",
+  "tiles": 22576,
+  "stain": "none",
+  "vahadane_file": null,
+  "features": "pooled final stage",
+  "model": "timm convnextv2_tiny.fcmae_ft_in22k_in1k",
+  "timm": "1.0.27",
+  "data_config": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "none (224 px tiles)",
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ]
+  },
+  "width": 768,
+  "device": "mps",
+  "batch_size": 64,
+  "embeddings_sha256": "65d87d27df9d2ffc8b61bdbed795d6095744edd1b749fa24d018c268906827d2",
+  "tiles_csv_sha256": "257ae45eda119ed19d2e3a9571504bde80d7fee6f1709353f39aa55fa4840af4",
+  "seconds_this_session": 269.7,
+  "finished_at_utc": "2026-12-08T07:15:01.326906+00:00"
+}

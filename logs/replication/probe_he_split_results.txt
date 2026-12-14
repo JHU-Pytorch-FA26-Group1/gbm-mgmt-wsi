@@ -1,0 +1,10 @@
+classifier,site_option,aggregation,pooled_auroc,low,high,patients,fold_0
+patient_mean,none,mean,0.4167,0.2812,0.5569,71,0.4167
+tile,none,he_weighted,0.4712,0.3333,0.6098,71,0.4712
+tile,none,mean,0.4679,0.3301,0.6066,71,0.4679
+patient_mean,standardize,mean,0.3357,0.2083,0.4567,71,0.3357
+tile,standardize,he_weighted,0.3902,0.2524,0.5297,71,0.3902
+tile,standardize,mean,0.3950,0.2564,0.5353,71,0.3950
+patient_mean,balance,mean,0.4215,0.2917,0.5505,71,0.4215
+tile,balance,he_weighted,0.5401,0.3934,0.6851,71,0.5401
+tile,balance,mean,0.5409,0.4070,0.6772,71,0.5409

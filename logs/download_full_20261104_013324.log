@@ -1,0 +1,11 @@
+2026-11-04 01:33:24,204 INFO Command: data_prep/download.py --root /Users/kevin/Bioinformatics/WSI/data --subset full --dry-run
+2026-11-04 01:33:24,204 INFO Root /Users/kevin/Bioinformatics/WSI/data | subset full | sources TCGA CPTAC | log /Users/kevin/Bioinformatics/WSI/gbm-mgmt-wsi/logs/download_full_20261104_013324.log
+2026-11-04 01:33:24,206 INFO Manifest sha256 OK: 524 slides
+2026-11-04 01:33:24,216 INFO Split gbm-team-halves-v1: subset A = 117 patients, 265 slides, 95.012 GB
+2026-11-04 01:33:24,217 INFO Split gbm-team-halves-v1: subset B = 117 patients, 259 slides, 95.027 GB
+2026-11-04 01:33:24,244 INFO Start of run (subset full):
+2026-11-04 01:33:24,244 INFO   cohort patients slides complete partial pending  total_GB  saved_GB
+2026-11-04 01:33:24,244 INFO   TCGA        151    320      162       0     158    149.91     74.95
+2026-11-04 01:33:24,244 INFO   CPTAC        83    204       97       0     107     40.13     20.08
+2026-11-04 01:33:24,244 INFO Remaining for TCGA/CPTAC: 95.0 GB; free disk: 168.0 GB
+2026-11-04 01:33:24,244 INFO Dry run: nothing downloaded.

@@ -1,0 +1,3 @@
+2026-12-04 15:36:27,606 INFO Command: scripts/idh_mutant/run.py tile audit grandqc qc export
+2026-12-04 15:36:27,610 INFO Tiling tiling-v7 | 66 slides | masks /Users/kevin/Coding/WSI/data/external/grandqc at 1.0 um/px | 1 workers | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/grandqc_full_20261204_153627.log
+2026-12-04 15:39:09,383 INFO 66 of 66 slides done (0 missing a mask, 0 failed); status in /Users/kevin/Coding/WSI/data_idh/patches/tiling-v7/grandqc/grandqc_full.csv

@@ -1,0 +1,81 @@
+{
+  "source": "TCGA",
+  "patients": 149,
+  "positives": 63,
+  "strata": 1,
+  "replicates": 200,
+  "c": 0.01,
+  "null_95th": {
+    "149": {
+      "classifier": 0.59337,
+      "energy": 1.66518
+    },
+    "500": {
+      "classifier": 0.55158,
+      "energy": 0.50006
+    },
+    "1000": {
+      "classifier": 0.54188,
+      "energy": 0.25174
+    },
+    "2000": {
+      "classifier": 0.53259,
+      "energy": 0.12699
+    },
+    "4000": {
+      "classifier": 0.51857,
+      "energy": 0.06489
+    }
+  },
+  "null_rejection_rate": {
+    "149": {
+      "classifier": 0.09,
+      "energy": 0.08
+    },
+    "500": {
+      "classifier": 0.08,
+      "energy": 0.09
+    },
+    "1000": {
+      "classifier": 0.035,
+      "energy": 0.065
+    },
+    "2000": {
+      "classifier": 0.05,
+      "energy": 0.06
+    },
+    "4000": {
+      "classifier": 0.06,
+      "energy": 0.04
+    }
+  },
+  "patients_for_80_percent": {
+    "pc1 0.1 SD classifier": {
+      "power": null,
+      "lower_bound": null
+    },
+    "pc1 0.1 SD energy": {
+      "power": null,
+      "lower_bound": null
+    },
+    "pc1 0.2 SD classifier": {
+      "power": null,
+      "lower_bound": null
+    },
+    "pc1 0.2 SD energy": {
+      "power": 2000,
+      "lower_bound": 2000
+    },
+    "pc1 0.35 SD classifier": {
+      "power": 2000,
+      "lower_bound": 2000
+    },
+    "pc1 0.35 SD energy": {
+      "power": 500,
+      "lower_bound": 500
+    }
+  },
+  "generator": "gaussian",
+  "hospital_strata": false,
+  "note": "gaussian: new patients from each hospital's mean and the pooled within-hospital covariance of the real patients"
+}

@@ -1,0 +1,45 @@
+{
+  "split": "tiles",
+  "tile_split": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "site_options": [
+    "none",
+    "standardize",
+    "coral"
+  ],
+  "folds_reported": [
+    "0"
+  ],
+  "tile_fit_per_patient": 200,
+  "seed": 0,
+  "resamples": 2000,
+  "c_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "tiles": {
+    "training": 87599,
+    "validation": 29200,
+    "test": 29199
+  },
+  "patients": 149,
+  "patients_missing_from": {
+    "training": [],
+    "validation": [],
+    "test": []
+  },
+  "embeddings": "/Users/kevin/Coding/WSI/embeddings/h0-mini_ab_qc-v5_cap1000",
+  "embeddings_sha256": "5df643a20ebe80beb5df9fb33dc36b61d89616117e5f26151a68cf0952e3b77a",
+  "folds_csv": "manifests/he2024_split_folds.csv",
+  "folds_csv_sha256": "b7d8b998da47239384a01b708d830cb2a7635627ea8fb200ac6b7cbc765096b0",
+  "tile_list": null,
+  "labels_sha256": "3cdb1d508b14c9bac055022acba394d9d80d8b49edd6e3df01b8ae71b13e1dd6",
+  "seconds": 83.9,
+  "finished_at_utc": "2026-12-03T06:53:39.522419+00:00"
+}

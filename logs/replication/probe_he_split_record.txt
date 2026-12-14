@@ -1,0 +1,33 @@
+{
+  "classifiers": [
+    "patient_mean",
+    "tile"
+  ],
+  "tile_fit_per_patient": 200,
+  "seed": 0,
+  "resamples": 2000,
+  "site_option": "balance",
+  "site_options": [
+    "none",
+    "standardize",
+    "balance"
+  ],
+  "folds_run": [
+    "0"
+  ],
+  "final": false,
+  "c_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "inner_fraction": 0.2,
+  "embeddings": "/Users/kevin/Coding/WSI/embeddings/h0-mini_ab_qc-v5_cap1000",
+  "embeddings_sha256": "5df643a20ebe80beb5df9fb33dc36b61d89616117e5f26151a68cf0952e3b77a",
+  "folds_csv": "manifests/he2024_split_folds.csv",
+  "folds_csv_sha256": "b7d8b998da47239384a01b708d830cb2a7635627ea8fb200ac6b7cbc765096b0",
+  "seconds": 50.0,
+  "finished_at_utc": "2026-12-03T05:36:40.974159+00:00"
+}

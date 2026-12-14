@@ -1,0 +1,39 @@
+patient_id,tissue_source_site,idh_status_ceccarelli2016,idh1_mutation_brennan2013,mgmt_status,mgmt_source,mgmt_ceccarelli2016,mgmt_brennan2013,g_cimp_brennan2013
+TCGA-02-0010,MD Anderson Cancer Center,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,UNMETHYLATED,G-CIMP
+TCGA-02-0014,MD Anderson Cancer Center,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,UNMETHYLATED,G-CIMP
+TCGA-02-0026,MD Anderson Cancer Center,Mutant,R132H,,,,,G-CIMP
+TCGA-02-0028,MD Anderson Cancer Center,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-02-0058,MD Anderson Cancer Center,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-02-0080,MD Anderson Cancer Center,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-02-0084,MD Anderson Cancer Center,Mutant,WT,,,,,G-CIMP
+TCGA-02-0114,MD Anderson Cancer Center,Mutant,WT,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-02-2483,MD Anderson Cancer Center,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-06-0128,Henry Ford Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-06-0129,Henry Ford Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-06-0151,Henry Ford Hospital,Mutant,,,,,,
+TCGA-06-0156,Henry Ford Hospital,Mutant,WT,,,,,non-G-CIMP
+TCGA-06-0178,Henry Ford Hospital,Mutant,WT,,,,,
+TCGA-06-0221,Henry Ford Hospital,Mutant,R132G,,,,,G-CIMP
+TCGA-06-1805,Henry Ford Hospital,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,UNMETHYLATED,G-CIMP
+TCGA-06-2570,Henry Ford Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-06-5417,Henry Ford Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-06-6389,Henry Ford Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-06-6701,Henry Ford Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,,G-CIMP
+TCGA-06-A7TL,Henry Ford Hospital,Mutant,,Methylated,Ceccarelli 2016,Methylated,,
+TCGA-08-0344,UCSF,Mutant,R132H,,,,,G-CIMP
+TCGA-12-0818,Duke,Mutant,R132C,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-12-0827,Duke,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-14-1456,Emory University,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,METHYLATED,G-CIMP
+TCGA-14-1458,Emory University,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-14-1821,Emory University,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-14-4157,Emory University,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-15-1444,Mayo Clinic - Rochester,Mutant,R132G,Methylated,Ceccarelli 2016,Methylated,METHYLATED,non-G-CIMP
+TCGA-16-0849,Toronto Western Hospital,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,METHYLATED,G-CIMP
+TCGA-16-0850,Toronto Western Hospital,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,UNMETHYLATED,G-CIMP
+TCGA-16-1460,Toronto Western Hospital,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-19-1788,Case Western,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-19-2629,Case Western,Mutant,R132H,Unmethylated,Ceccarelli 2016,Unmethylated,UNMETHYLATED,G-CIMP
+TCGA-19-A6J5,Case Western,Mutant,,Methylated,Ceccarelli 2016,Methylated,,
+TCGA-26-1442,University of Florida,Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-27-2521,"Milan - Italy, Fondazione IRCCS Instituto Neuroligico C. Besta",Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP
+TCGA-32-4208,St. Joseph's Hospital (AZ),Mutant,R132H,Methylated,Ceccarelli 2016,Methylated,METHYLATED,G-CIMP

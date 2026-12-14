@@ -1,0 +1,8 @@
+2026-12-07 17:06:04,711 INFO Command: scripts/wt_extra/run.py download --dry-run
+2026-12-07 17:06:04,711 INFO Root /Users/kevin/Coding/WSI/data_wt_extra | subset full | sources TCGA | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/download_full_20261207_170604.log
+2026-12-07 17:06:04,712 INFO Manifest sha256 OK: 50 slides
+2026-12-07 17:06:04,714 INFO Start of run (subset full):
+2026-12-07 17:06:04,714 INFO   cohort patients slides complete partial pending  total_GB  saved_GB
+2026-12-07 17:06:04,714 INFO   TCGA         43     50        0       0      50     36.93      0.00
+2026-12-07 17:06:04,714 INFO Remaining for TCGA: 36.93 GB; free disk: 118.3 GB
+2026-12-07 17:06:04,714 INFO Dry run: nothing downloaded.

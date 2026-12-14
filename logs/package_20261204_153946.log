@@ -1,0 +1,4 @@
+2026-12-04 15:39:46,098 INFO Command: scripts/idh_mutant/run.py package
+2026-12-04 15:39:46,174 INFO Packaging full_20261204_223920 (complete, 309369 model tiles) into /Users/kevin/Coding/WSI/packages/IDH_qc-v5_cap1000 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/package_20261204_153946.log
+2026-12-04 15:39:47,470 INFO Keeping 22576 of 309369 tiles (at most 1000 per patient, stored at tiling only)
+2026-12-04 15:40:17,784 INFO Packaged 22576 tiles from 66 slides (0 reread from slides), 2.42 GB: /Users/kevin/Coding/WSI/packages/IDH_qc-v5_cap1000

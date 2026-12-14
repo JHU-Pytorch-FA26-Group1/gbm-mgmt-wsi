@@ -1,0 +1,63 @@
+2026-12-07 18:08:47,683 INFO Command: scripts/wt_extra/run.py register tile audit grandqc
+2026-12-07 18:08:47,684 INFO Config /Users/kevin/Coding/WSI/gbm-mgmt-wsi/configs/tiling.yaml (sha256 0695c646d30a): {"dark_value": 60, "glass_max_saturation": 8, "glass_min_value": 200, "green_hue_max": 85, "green_hue_min": 35, "green_min_saturation": 60, "mask_close_px": 5, "mask_median_px": 5, "mask_method": "saturation_multiotsu", "mask_min_saturation": 8, "mask_mpp": 8.0, "max_tiles_per_slide": 5508, "max_upsample_pct": 1.0, "min_tissue_fraction": 0.5, "near_black_value": 5, "near_white_value": 250, "png_compress_level": 6, "seed": 0, "target_mpp": 0.5, "tile_px": 224, "version": "tiling-v7"}
+2026-12-07 18:08:47,685 INFO {"python": "3.12.16", "tiatoolbox": "2.1.3", "openslide": "4.0.1", "openslide_python": "1.4.3", "numpy": "2.4.3", "opencv": "4.14.0", "h5py": "3.16.0", "pillow": "12.1.1", "scikit-image": "0.26.0"} | code version 7 | workers 9 (allocated CPUs 10) | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/tile_full_20261207_180847.log
+2026-12-07 18:08:47,686 INFO Start of run (subset full):
+2026-12-07 18:08:47,686 INFO   cohort slides downloaded  tiled pending    stored       GB
+2026-12-07 18:08:47,688 INFO   TCGA       50         50      0      50         0     0.00
+2026-12-07 18:08:47,690 INFO Tiling 50 pending slides into /Users/kevin/Coding/WSI/data_wt_extra/patches/tiling-v7
+2026-12-07 18:09:50,646 INFO TCGA-06-5408 TCGA-06-5408-01Z-00-DX1.4c572122-e7f8-488b-aad1-089301ba2a84.svs: 2388 of 2388 tissue tiles stored, 12716 grid positions (284 edge), 287 MB, 54 s
+2026-12-07 18:09:57,370 INFO TCGA-06-5412 TCGA-06-5412-01Z-00-DX1.039632bd-2493-4a78-839c-3734eae662f8.svs: 2482 of 2482 tissue tiles stored, 13359 grid positions (450 edge), 302 MB, 61 s
+2026-12-07 18:10:15,888 INFO TCGA-06-5413 TCGA-06-5413-01Z-00-DX1.6c5e8a47-c2d0-4873-9b32-36857c5f67ac.svs: 3533 of 3533 tissue tiles stored, 15096 grid positions (415 edge), 420 MB, 80 s
+2026-12-07 18:10:20,996 INFO TCGA-02-0006 TCGA-02-0006-01Z-00-DX2.f55eb13f-5816-4490-b2aa-675b20676e5c.svs: 5508 of 14387 tissue tiles stored, 29328 grid positions (675 edge), 620 MB, 85 s
+2026-12-07 18:10:23,265 INFO TCGA-06-5410 TCGA-06-5410-01Z-00-DX1.6fca0716-7c1d-4545-bdde-9cdb3aa6aa5f.svs: 3422 of 3422 tissue tiles stored, 16310 grid positions (841 edge), 407 MB, 87 s
+2026-12-07 18:10:26,159 INFO TCGA-02-0006 TCGA-02-0006-01Z-00-DX1.a37df719-8b93-4245-ae49-67eb1114253a.svs: 5508 of 16018 tissue tiles stored, 24702 grid positions (700 edge), 637 MB, 91 s
+2026-12-07 18:10:35,409 INFO TCGA-02-0037 TCGA-02-0037-01Z-00-DX1.4b9fe7a7-82a6-4188-b6a7-d74649506e27.svs: 5508 of 19017 tissue tiles stored, 30141 grid positions (769 edge), 570 MB, 100 s
+2026-12-07 18:10:42,601 INFO TCGA-06-5411 TCGA-06-5411-01Z-00-DX1.08bf7f79-7346-4b1b-b8a7-e24abf11e848.svs: 3917 of 3917 tissue tiles stored, 21364 grid positions (1503 edge), 477 MB, 106 s
+2026-12-07 18:10:55,204 INFO TCGA-06-5414 TCGA-06-5414-01Z-00-DX1.9b71e393-8801-480b-90a0-ee533ed24b0c.svs: 2494 of 2494 tissue tiles stored, 21049 grid positions (762 edge), 305 MB, 65 s
+2026-12-07 18:11:06,875 INFO TCGA-06-5856 TCGA-06-5856-01Z-00-DX1.9ba8a585-af7f-48b6-8724-ad0f439f4e17.svs: 1899 of 1899 tissue tiles stored, 6345 grid positions (357 edge), 234 MB, 46 s
+2026-12-07 18:11:12,904 INFO TCGA-06-6390 TCGA-06-6390-01Z-00-DX1.b5ab515a-7b50-4e73-a999-f581232b005a.svs: 1384 of 1384 tissue tiles stored, 4845 grid positions (321 edge), 160 MB, 30 s
+2026-12-07 18:11:13,213 INFO TCGA-02-0037 TCGA-02-0037-01Z-00-DX2.18F6DD22-94C4-4808-8957-213D4A101F83.svs: 5508 of 13440 tissue tiles stored, 32508 grid positions (1227 edge), 671 MB, 137 s
+2026-12-07 18:11:20,140 INFO TCGA-06-5858 TCGA-06-5858-01Z-00-DX1.d964971f-f75f-478a-bc85-10a510bd2835.svs: 2317 of 2317 tissue tiles stored, 12054 grid positions (875 edge), 266 MB, 57 s
+2026-12-07 18:11:21,106 INFO TCGA-06-5418 TCGA-06-5418-01Z-00-DX1.8c45ebb4-528d-4d2d-bde0-05266b51f06c.svs: 2646 of 2646 tissue tiles stored, 14499 grid positions (914 edge), 314 MB, 65 s
+2026-12-07 18:12:06,691 INFO TCGA-06-5415 TCGA-06-5415-01Z-00-DX1.182e6c05-1ead-480f-8ffb-deca12aacbd2.svs: 5508 of 5883 tissue tiles stored, 19822 grid positions (955 edge), 653 MB, 129 s
+2026-12-07 18:12:16,277 INFO TCGA-06-6391 TCGA-06-6391-01Z-00-DX1.b5200991-137b-49e9-965c-0d8465e0d63e.svs: 3557 of 3557 tissue tiles stored, 18212 grid positions (871 edge), 423 MB, 81 s
+2026-12-07 18:12:17,127 INFO TCGA-06-5859 TCGA-06-5859-01Z-00-DX1.ab40e405-f25a-4fd2-95a2-ed86f8a2007f.svs: 5011 of 5011 tissue tiles stored, 13237 grid positions (359 edge), 620 MB, 111 s
+2026-12-07 18:13:06,970 INFO TCGA-06-6388 TCGA-06-6388-01Z-00-DX1.14c09c5f-3ea4-4e1e-a5e6-308325383165.svs: 5508 of 5907 tissue tiles stored, 33755 grid positions (2564 edge), 652 MB, 152 s
+2026-12-07 18:13:17,207 INFO TCGA-19-A60I TCGA-19-A60I-01Z-00-DX1.3893212E-986C-449D-B0EC-C90D2DD907E2.svs: 5356 of 5356 tissue tiles stored, 10506 grid positions (611 edge), 595 MB, 61 s
+2026-12-07 18:13:19,012 INFO TCGA-19-A60I TCGA-19-A60I-01Z-00-DX2.97CE9B76-600C-4C46-BFEC-E94E013A4BC1.svs: 5301 of 5301 tissue tiles stored, 10780 grid positions (573 edge), 589 MB, 62 s
+2026-12-07 18:14:11,154 INFO TCGA-19-A60I TCGA-19-A60I-01Z-00-DX3.B8805D4C-34B8-4DA2-92F2-E10622A41985.svs: 5508 of 5526 tissue tiles stored, 10584 grid positions (590 edge), 605 MB, 64 s
+2026-12-07 18:14:19,537 INFO TCGA-19-A60I TCGA-19-A60I-01Z-00-DX4.A81931DB-A626-451B-A2F8-43C2FB4A1B64.svs: 5400 of 5400 tissue tiles stored, 10706 grid positions (550 edge), 597 MB, 62 s
+2026-12-07 18:14:22,794 INFO TCGA-19-A60I TCGA-19-A60I-01Z-00-DX5.05096091-8734-43DC-A096-51D5DC818831.svs: 5349 of 5349 tissue tiles stored, 13818 grid positions (595 edge), 592 MB, 64 s
+2026-12-07 18:15:15,042 INFO TCGA-19-A60I TCGA-19-A60I-01Z-00-DX6.B8858C6F-BE89-4009-9CCD-57426ABF99FB.svs: 5417 of 5417 tissue tiles stored, 10914 grid positions (573 edge), 597 MB, 64 s
+2026-12-07 18:15:31,584 INFO TCGA-19-5950 TCGA-19-5950-01Z-00-DX1.4ee3aa4f-8cd7-4acd-b6e3-2829adf8da7a.svs: 5508 of 16583 tissue tiles stored, 38088 grid positions (2333 edge), 494 MB, 259 s
+2026-12-07 18:17:01,732 INFO TCGA-19-A6J4 TCGA-19-A6J4-01Z-00-DX1.515A82A7-8BCE-4BAE-B052-9D5B114EF51A.svs: 5508 of 14759 tissue tiles stored, 39963 grid positions (4551 edge), 604 MB, 162 s
+2026-12-07 18:17:11,760 INFO TCGA-26-5132 TCGA-26-5132-01Z-00-DX1.390D6188-C9C6-4DD2-8CCE-A43444F28EE5.svs: 5508 of 17790 tissue tiles stored, 52170 grid positions (1834 edge), 612 MB, 169 s
+2026-12-07 18:17:48,715 INFO TCGA-26-5134 TCGA-26-5134-01Z-00-DX1.0498BB2B-7FA9-4DA8-8308-0AE4CBE3F8CB.svs: 5508 of 14192 tissue tiles stored, 44975 grid positions (1151 edge), 641 MB, 137 s
+2026-12-07 18:17:57,579 INFO TCGA-19-5952 TCGA-19-5952-01Z-00-DX1.286b1d55-5634-4a8a-a8f1-08bbfc861dbd.svs: 5508 of 22366 tissue tiles stored, 58520 grid positions (2233 edge), 602 MB, 397 s
+2026-12-07 18:18:26,433 INFO TCGA-26-5135 TCGA-26-5135-01Z-00-DX1.928F0E13-33FE-4669-9DCE-A53654D99764.svs: 5508 of 7707 tissue tiles stored, 34504 grid positions (1181 edge), 630 MB, 85 s
+2026-12-07 18:18:49,316 INFO TCGA-19-5951 TCGA-19-5951-01Z-00-DX1.a0b16abe-6c89-4fc1-95c5-56757360896b.svs: 5508 of 27433 tissue tiles stored, 65514 grid positions (1245 edge), 611 MB, 456 s
+2026-12-07 18:19:06,541 INFO TCGA-19-5947 TCGA-19-5947-01Z-00-DX1.8f5a42c0-87d5-4c73-9dcb-f054c5a7a96f.svs: 5508 of 29049 tissue tiles stored, 73344 grid positions (4208 edge), 555 MB, 480 s
+2026-12-07 18:19:40,117 INFO TCGA-26-5139 TCGA-26-5139-01Z-00-DX1.0113F34B-C27D-4793-8790-CE3EEB193DF9.svs: 5508 of 10191 tissue tiles stored, 43318 grid positions (2022 edge), 613 MB, 111 s
+2026-12-07 18:19:49,983 INFO TCGA-26-6174 TCGA-26-6174-01Z-00-DX1.D5C87A05-8A2E-4108-99DA-1B8425D99C42.svs: 5508 of 7616 tissue tiles stored, 31710 grid positions (814 edge), 629 MB, 84 s
+2026-12-07 18:19:51,946 INFO TCGA-26-5136 TCGA-26-5136-01Z-00-DX1.ECD48B1B-C2BF-4DFE-8ED4-87353E00ED84.svs: 5508 of 16323 tissue tiles stored, 47790 grid positions (1634 edge), 627 MB, 160 s
+2026-12-07 18:20:12,156 INFO TCGA-19-5958 TCGA-19-5958-01Z-00-DX1.1eab6caf-602c-4000-9683-c44a925ec0a5.svs: 5508 of 31232 tissue tiles stored, 63460 grid positions (2622 edge), 555 MB, 486 s
+2026-12-07 18:20:12,921 INFO TCGA-26-5133 TCGA-26-5133-01Z-00-DX1.DE65E680-153B-4A6F-991B-6CCC58F39CF1.svs: 5508 of 33222 tissue tiles stored, 76570 grid positions (3365 edge), 627 MB, 298 s
+2026-12-07 18:20:35,092 INFO TCGA-19-5953 TCGA-19-5953-01Z-00-DX1.c069ba1e-7819-4e22-b1cd-c431b93b1eb8.svs: 5508 of 33554 tissue tiles stored, 63840 grid positions (2919 edge), 587 MB, 554 s
+2026-12-07 18:20:37,820 INFO TCGA-81-5911 TCGA-81-5911-01Z-00-DX1.343731a3-b399-461e-aa3e-7b22e583a061.svs: 1018 of 1018 tissue tiles stored, 15738 grid positions (361 edge), 112 MB, 25 s
+2026-12-07 18:20:42,242 INFO TCGA-4W-AA9R TCGA-4W-AA9R-01Z-00-DX1.841135BA-8CAA-4666-A7EA-00FA992D6DFE.svs: 5508 of 5740 tissue tiles stored, 11716 grid positions (226 edge), 562 MB, 62 s
+2026-12-07 18:21:01,603 INFO TCGA-26-A7UX TCGA-26-A7UX-01Z-00-DX1.C84437DC-E699-41A2-8D4F-722389C3D8ED.svs: 5508 of 13342 tissue tiles stored, 56430 grid positions (1338 edge), 620 MB, 132 s
+2026-12-07 18:21:19,687 INFO TCGA-26-6173 TCGA-26-6173-01Z-00-DX1.A612A5EC-A048-4A8F-AE2D-5A07C8B030D1.svs: 5508 of 23067 tissue tiles stored, 36040 grid positions (1078 edge), 577 MB, 202 s
+2026-12-07 18:21:30,193 INFO TCGA-RR-A6KA TCGA-RR-A6KA-01Z-00-DX1.245ECFED-99ED-4A67-83FB-D194BFA2320C.svs: 4304 of 4304 tissue tiles stored, 25160 grid positions (635 edge), 504 MB, 52 s
+2026-12-07 18:22:17,826 INFO TCGA-41-5651 TCGA-41-5651-01Z-00-DX1.84aa5ff7-d54c-43d7-8f03-c9012d303926.svs: 5508 of 8842 tissue tiles stored, 44380 grid positions (1999 edge), 638 MB, 191 s
+2026-12-07 18:22:20,844 INFO TCGA-4W-AA9T TCGA-4W-AA9T-01Z-00-DX1.A59F28A0-EE7F-44DE-931F-36E59C9F1A45.svs: 5508 of 15957 tissue tiles stored, 51612 grid positions (1350 edge), 640 MB, 149 s
+2026-12-07 18:22:33,562 INFO TCGA-4W-AA9S TCGA-4W-AA9S-01Z-00-DX1.97DA6C9F-ACD3-4A7B-894D-5EA4A4F4E5B3.svs: 5508 of 19425 tissue tiles stored, 37842 grid positions (571 edge), 674 MB, 164 s
+2026-12-07 18:22:37,670 INFO TCGA-RR-A6KC TCGA-RR-A6KC-01Z-00-DX1.1D8F656F-9A5D-4143-847F-DD47B79E15E4.svs: 5508 of 9696 tissue tiles stored, 35690 grid positions (2027 edge), 617 MB, 96 s
+2026-12-07 18:22:38,232 INFO TCGA-OX-A56R TCGA-OX-A56R-01Z-00-DX1.6AC88CAE-73F3-4ECF-AE06-E347574EB6E8.svs: 5508 of 13252 tissue tiles stored, 55176 grid positions (2201 edge), 570 MB, 123 s
+2026-12-07 18:23:03,423 INFO TCGA-RR-A6KB TCGA-RR-A6KB-01Z-00-DX1.90E22C0F-CA68-4EEB-BB13-2DD67C895A94.svs: 5508 of 17444 tissue tiles stored, 51810 grid positions (1701 edge), 643 MB, 141 s
+2026-12-07 18:25:11,381 INFO TCGA-81-5910 TCGA-81-5910-01Z-00-DX1.c823aaad-81c4-4fa6-8aa9-3b447eed912c.svs: 5508 of 20262 tissue tiles stored, 49970 grid positions (2410 edge), 647 MB, 299 s
+2026-12-07 18:25:13,378 INFO Active time 16.4 min
+2026-12-07 18:25:13,379 INFO End of run (subset full):
+2026-12-07 18:25:13,379 INFO   cohort slides downloaded  tiled pending    stored       GB
+2026-12-07 18:25:13,404 INFO   TCGA       50         50     50       0    237943    26.78
+2026-12-07 18:25:13,408 INFO Index of 50 tiled slides: /Users/kevin/Coding/WSI/data_wt_extra/patches/tiling-v7/index_full.csv
+2026-12-07 18:25:13,408 INFO All selected slides are tiled.

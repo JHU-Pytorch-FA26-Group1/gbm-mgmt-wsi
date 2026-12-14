@@ -1,0 +1,47 @@
+{
+  "classifiers": [
+    "patient_mean",
+    "tile"
+  ],
+  "tile_fit_per_patient": 200,
+  "seed": 0,
+  "resamples": 2000,
+  "site_option": "balance",
+  "site_options": [
+    "none",
+    "standardize",
+    "coral",
+    "project",
+    "balance"
+  ],
+  "folds_run": [
+    "0"
+  ],
+  "final": false,
+  "c_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "inner_fraction": 0.2,
+  "embeddings": "/Users/kevin/Coding/WSI/embeddings/h0-mini_ab_qc-v5_cap1000",
+  "embeddings_sha256": "5df643a20ebe80beb5df9fb33dc36b61d89616117e5f26151a68cf0952e3b77a",
+  "folds_csv": "manifests/he2024_split_folds.csv",
+  "folds_csv_sha256": "b7d8b998da47239384a01b708d830cb2a7635627ea8fb200ac6b7cbc765096b0",
+  "tile_list": {
+    "tiles_before": 225068,
+    "tiles_kept": 156550,
+    "patients_dropped": [
+      "C3N-01852"
+    ],
+    "tile_lists": {
+      "/Users/kevin/Coding/WSI/tumor_list/TCGA_tumor_patch_ids.txt.gz": "ad7252aa0c35aa8eefd5a178fff2732f8df0d2ed8fbb010174136a6cde432149",
+      "/Users/kevin/Coding/WSI/tumor_list/CPTAC_tumor_patch_ids.txt.gz": "af4327cda7b79cd945550a73b4dcbac13e8a3e36c01ecae70b568801d43bf679"
+    }
+  },
+  "labels_sha256": "3cdb1d508b14c9bac055022acba394d9d80d8b49edd6e3df01b8ae71b13e1dd6",
+  "seconds": 118.4,
+  "finished_at_utc": "2026-12-03T06:39:25.250674+00:00"
+}

@@ -1,0 +1,4 @@
+2026-11-29 16:53:15,435 INFO Command: data_prep/package.py --root /Users/kevin/Coding/WSI/data --export /Users/kevin/Coding/WSI/data/patches/tiling-v7/export/qc-v5+qc-v5-cptac/B_20261116_075549 --out /Users/kevin/Coding/WSI/packages/B_qc-v5_cap1000 --max-tiles-per-patient 1000 --stored-only
+2026-11-29 16:53:15,756 INFO Packaging B_20261116_075549 (complete, 997407 model tiles) into /Users/kevin/Coding/WSI/packages/B_qc-v5_cap1000 | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/package_20261129_165315.log
+2026-11-29 16:53:19,146 INFO Keeping 113674 of 997407 tiles (at most 1000 per patient, stored at tiling only)
+2026-11-29 16:55:46,918 INFO Packaged 113674 tiles from 258 slides (0 reread from slides), 11.76 GB: /Users/kevin/Coding/WSI/packages/B_qc-v5_cap1000

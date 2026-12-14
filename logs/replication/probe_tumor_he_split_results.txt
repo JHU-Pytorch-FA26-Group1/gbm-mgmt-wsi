@@ -1,0 +1,16 @@
+classifier,site_option,aggregation,pooled_auroc,low,high,patients,fold_0
+patient_mean,none,mean,0.4896,0.3502,0.6306,71,0.4896
+tile,none,he_weighted,0.4736,0.3437,0.6098,71,0.4736
+tile,none,mean,0.4720,0.3421,0.6066,71,0.4720
+patient_mean,standardize,mean,0.3934,0.2572,0.5361,71,0.3934
+tile,standardize,he_weighted,0.4704,0.3357,0.6058,71,0.4704
+tile,standardize,mean,0.4712,0.3373,0.6082,71,0.4712
+patient_mean,coral,mean,0.5433,0.3990,0.6827,71,0.5433
+tile,coral,he_weighted,0.4712,0.3341,0.6082,71,0.4712
+tile,coral,mean,0.4744,0.3365,0.6122,71,0.4744
+patient_mean,project,mean,0.4551,0.3173,0.5857,71,0.4551
+tile,project,he_weighted,0.4720,0.3373,0.6034,71,0.4720
+tile,project,mean,0.4808,0.3429,0.6122,71,0.4808
+patient_mean,balance,mean,0.4952,0.3590,0.6387,71,0.4952
+tile,balance,he_weighted,0.5561,0.4182,0.6931,71,0.5561
+tile,balance,mean,0.5569,0.4223,0.6939,71,0.5569

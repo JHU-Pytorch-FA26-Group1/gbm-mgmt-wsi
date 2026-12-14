@@ -34,16 +34,17 @@ def test_a_paired_difference_of_a_score_with_itself_is_exactly_zero():
     """Both scores must be scored on the same resample; independent draws would not cancel."""
     scores = [0.9, 0.8, 0.7, 0.4, 0.6, 0.2, 0.3, 0.1]
     labels = [1, 1, 1, 1, 0, 0, 0, 0]
-    assert metrics.bootstrap_interval(labels, scores, other_scores=scores) == (0.0, 0.0)
+    assert metrics.bootstrap_interval(labels, scores, scores) == (0.0, 0.0, 0.0)
 
 
 def test_the_interval_is_reproducible_and_brackets_the_estimate():
     """The same seed gives the same interval, and a mixed-score sample's estimate lies inside it."""
     labels = [1] * 10 + [0] * 10
     scores = [0.4 + 0.06 * i for i in range(10)] + [0.0 + 0.07 * i for i in range(10)]
-    first = metrics.bootstrap_interval(labels, scores, resamples=300)
-    assert first == metrics.bootstrap_interval(labels, scores, resamples=300)
-    assert first[0] <= metrics.auroc(labels, scores) <= first[1]
+    estimate, low, high = metrics.bootstrap_interval(labels, scores, resamples=300)
+    assert (estimate, low, high) == metrics.bootstrap_interval(labels, scores, resamples=300)
+    assert estimate == pytest.approx(metrics.auroc(labels, scores))
+    assert low <= estimate <= high
 
 
 def test_an_interval_needs_both_classes():

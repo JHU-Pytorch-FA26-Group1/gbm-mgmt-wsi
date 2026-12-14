@@ -1,0 +1,12 @@
+2026-12-07 18:08:47,660 INFO Command: scripts/wt_extra/run.py register tile audit grandqc
+2026-12-07 18:08:47,660 INFO Root /Users/kevin/Coding/WSI/data_wt_extra | subset full | sources TCGA | log /Users/kevin/Coding/WSI/gbm-mgmt-wsi/logs/download_full_20261207_180847.log
+2026-12-07 18:08:47,661 INFO Manifest sha256 OK: 50 slides
+2026-12-07 18:08:47,668 INFO Start of run (subset full):
+2026-12-07 18:08:47,668 INFO   cohort patients slides complete partial pending  total_GB  saved_GB
+2026-12-07 18:08:47,668 INFO   TCGA         43     50       50       0       0     36.93     36.93
+2026-12-07 18:08:47,668 INFO Remaining for TCGA: 0.00 GB; free disk: 84.3 GB
+2026-12-07 18:08:47,670 INFO Registering 0 slides found in raw/ without a receipt
+2026-12-07 18:08:47,681 INFO After registering (subset full):
+2026-12-07 18:08:47,681 INFO   cohort patients slides complete partial pending  total_GB  saved_GB
+2026-12-07 18:08:47,681 INFO   TCGA         43     50       50       0       0     36.93     36.93
+2026-12-07 18:08:47,681 INFO All selected slides are verified.

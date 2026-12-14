@@ -1,0 +1,7 @@
+site_option,aggregation,C,validation_auroc,tile_auroc,all_auroc,all_low,all_high,all_patients,held_out_tile_auroc,held_out_auroc,held_out_low,held_out_high,held_out_patients
+none,he_weighted,0.0100,1.0000,0.8884,1.0000,1.0000,1.0000,78,0.4973,0.4832,0.3429,0.6226,71
+none,mean,0.0100,1.0000,0.8884,1.0000,1.0000,1.0000,78,0.4973,0.4848,0.3453,0.6250,71
+standardize,he_weighted,0.0100,1.0000,0.8810,1.0000,1.0000,1.0000,78,0.4630,0.4471,0.3029,0.5874,71
+standardize,mean,0.0100,1.0000,0.8810,1.0000,1.0000,1.0000,78,0.4630,0.4455,0.3012,0.5857,71
+coral,he_weighted,1.0000,0.9801,0.6991,0.9739,0.9321,0.9979,78,0.4731,0.4247,0.2932,0.5633,71
+coral,mean,1.0000,0.9801,0.6991,0.9760,0.9375,0.9979,78,0.4731,0.4303,0.2957,0.5697,71
