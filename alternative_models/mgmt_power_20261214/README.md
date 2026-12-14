@@ -104,7 +104,7 @@ Original SD table
 python original_sd_diagnostics.py --archive INPUT.zip --out RESULTS/original_replay
 ```
 
-Publishing is deferred until the analysis is reviewed. The prepared branch is `feat/mgmt-calibrated-power-20261214`; no main-branch merge is implied by the local commit.
+The publication branch is `feat/mgmt-calibrated-power-20261214`, with this material under `alternative_models/mgmt_power_20261214`. Publishing the branch does not merge it into main or start any training job.
 
 Reproducibility data
 
@@ -133,3 +133,7 @@ If compatible vectors are absent, the same script produces a diagnostic archive 
 ```
 
 Four synthetic-fixture integration tests cover pooled patient means and labels, checksum corruption, incompatible normalization, archive checksums, and explicit unverified-candidate handling. They do not validate actual CPTAC files.
+
+Archived companion scripts
+
+`original/mgmt_fivefold_figures.py` is the original figure/learning-curve script, preserved unchanged. `original/export_sd_inputs_runai.py`, when present, is the earlier small-input export helper. `reconstructions/mgmt_pca_shift.py` is the later new/reconstructed simulator and is explicitly separate from the numerically reproduced original. None of these companion files is executed by the calibrated follow-up.
