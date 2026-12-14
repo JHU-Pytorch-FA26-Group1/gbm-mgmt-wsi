@@ -1,0 +1,146 @@
+{
+  "settings": {
+    "version": "frozen-convnext-mmd-followup-v2.0",
+    "base_seed": 20261214,
+    "alpha_per_arm": 0.025,
+    "familywise_alpha_for_two_arms": 0.05,
+    "power_target": 0.8,
+    "permutations": 999,
+    "power_replicates": 2000,
+    "null_replicates": 5000,
+    "initial_patient_counts": [
+      149,
+      200,
+      300,
+      500
+    ],
+    "extension_patient_counts": [
+      750,
+      1000,
+      1500,
+      2000,
+      3000,
+      4000
+    ],
+    "refinement_resolution_patients": 25,
+    "pcs": [
+      1,
+      5
+    ],
+    "effect_multipliers": [
+      0.35,
+      0.65,
+      1.0
+    ],
+    "kernel": "exp(-squared_euclidean_distance / h); h=median positive training-pair squared distance",
+    "statistic": "unbiased MMD^2 per held-out fold, combined with held-out-size weights",
+    "baseline": "both classes independently sampled from the same label-pooled training-patient distribution within each fold",
+    "shift": "one class translated by delta * training_sample_score_sd * training_pc_loading",
+    "pvalue": "(1 + count(permuted_statistic >= observed_statistic - 1e-12)) / (permutations + 1)",
+    "pca": "training-only, centered, unscaled, full SVD, sample SD ddof=1; largest-absolute loading positive",
+    "allocation": "largest-remainder fold sizes; per-fold class proportions rounded from observed held-out counts",
+    "ci": "pointwise two-sided 95% Wilson intervals on Monte Carlo rejection proportions",
+    "threshold_rule": "first tested N with pointwise lower Wilson bound >= .80; brackets are grid-resolution ranges, not confidence intervals for biological sample size",
+    "normalization": "the supplied five fold-specific embedding representations remain fixed",
+    "sensitivity": "site_balanced changes donor sampling probabilities only; bootstrap_refit resamples original donor population and refits PCA and bandwidth, not the neural encoder or image normalization",
+    "original_simulator_recovered": false,
+    "neural_network_training": false,
+    "new_image_encoding": false,
+    "gpu_required": false
+  },
+  "input_sha256": "7ff4e346019a0dceef253370f97ecd6b170b5c4f3dc61245d98bfd99f0052da9",
+  "runner_sha256": "9e42f63a79882acab6c4aee6901a6b3c442857b1c7a43fbfd7f6f680522b3857",
+  "signature": "5d22bd18be38dce28af18fd68397ca263a003fba6156c42aaa4dd9f61c6e3471",
+  "created_utc": "2026-12-14T00:26:46.914143+00:00",
+  "archive": "/workspace/scratch/b309b4e19054/tmp/sd-provenance/mgmt-sd-table-inputs.zip",
+  "audit": {
+    "files_verified": 11,
+    "patients": 149,
+    "class_counts_unmethylated_methylated": [
+      86,
+      63
+    ],
+    "held_out_counts": [
+      31,
+      30,
+      29,
+      29,
+      30
+    ],
+    "training_counts": [
+      118,
+      119,
+      120,
+      120,
+      119
+    ],
+    "cohorts": [
+      "TCGA"
+    ],
+    "original_source_candidates_in_export": [],
+    "fold_coverage": [
+      {
+        "fold": 0,
+        "patients": 149,
+        "held_out": 31,
+        "tumor_tiles": 993365,
+        "zero_tumor_patients": [],
+        "roi_source": "direct-wsi-roi-v1",
+        "roi_reference": "TCGA-02-0024",
+        "embedding_reference": "TCGA-06-0124"
+      },
+      {
+        "fold": 1,
+        "patients": 149,
+        "held_out": 30,
+        "tumor_tiles": 993365,
+        "zero_tumor_patients": [],
+        "roi_source": "direct-wsi-roi-v1",
+        "roi_reference": "TCGA-02-0024",
+        "embedding_reference": "TCGA-27-1831"
+      },
+      {
+        "fold": 2,
+        "patients": 149,
+        "held_out": 29,
+        "tumor_tiles": 993365,
+        "zero_tumor_patients": [],
+        "roi_source": "direct-wsi-roi-v1",
+        "roi_reference": "TCGA-02-0024",
+        "embedding_reference": "TCGA-12-0829"
+      },
+      {
+        "fold": 3,
+        "patients": 149,
+        "held_out": 29,
+        "tumor_tiles": 995040,
+        "zero_tumor_patients": [],
+        "roi_source": "direct-wsi-roi-fold3-v1",
+        "roi_reference": "TCGA-06-0133",
+        "embedding_reference": "TCGA-12-0826"
+      },
+      {
+        "fold": 4,
+        "patients": 149,
+        "held_out": 30,
+        "tumor_tiles": 993365,
+        "zero_tumor_patients": [],
+        "roi_source": "direct-wsi-roi-v1",
+        "roi_reference": "TCGA-02-0024",
+        "embedding_reference": "TCGA-02-0009"
+      }
+    ]
+  },
+  "fold_summary_columns": [
+    "training_score_sd",
+    "simulated_pooled_sd_before",
+    "simulated_pooled_sd_after",
+    "shifted_class_sd_before",
+    "shifted_class_sd_after",
+    "realized_standardized_gap_before",
+    "realized_standardized_gap_after",
+    "training_kernel_h"
+  ],
+  "replicate_reconstruction": "seed_for(job, replicate_index), PCG64 NumPy default_rng; all software versions pinned in environment.json",
+  "interpretation": "Conditional empirical-distribution scenarios; not independent patients, not classifier AUROC power, and not a biological recruitment guarantee."
+}

@@ -1,0 +1,4 @@
+# Preserve the recovered pasted bytes exactly, including CRLF line endings.
+original/recovered_inline_scripts.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Python's CSV writer uses RFC-style CRLF records.
+*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

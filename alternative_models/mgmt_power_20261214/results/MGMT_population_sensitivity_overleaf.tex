@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Confirmed sufficient cohort sizes under three donor-population assumptions for 80\% conditional MMD power. $N$ is the total simulated evaluation cohort across five folds.}
+\label{tab:power-population-sensitivity}
+\begin{tabular}{llcrrr}
+\toprule
+Tissue & PC & Shift (SD) & Empirical & Site-balanced & PCA-refitted \\
+\midrule
+Source tissue & PC1 & 0.35 & 900 & 1000 & 1000 \\
+Source tissue & PC1 & 0.65 & 275 & 275 & 275 \\
+Source tissue & PC1 & 1.00 & 149 & 149 & 149 \\
+Source tissue & PC5 & 0.35 & 1850 & 2100 & 2100 \\
+Source tissue & PC5 & 0.65 & 550 & 625 & 625 \\
+Source tissue & PC5 & 1.00 & 225 & 275 & 275 \\
+Tumor-selected tissue & PC1 & 0.35 & 850 & 975 & 850 \\
+Tumor-selected tissue & PC1 & 0.65 & 250 & 300 & 250 \\
+Tumor-selected tissue & PC1 & 1.00 & 149 & 149 & 149 \\
+Tumor-selected tissue & PC5 & 0.35 & 1775 & 1975 & 1975 \\
+Tumor-selected tissue & PC5 & 0.65 & 525 & 600 & 600 \\
+Tumor-selected tissue & PC5 & 1.00 & 225 & 275 & 275 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Each size was confirmed with 5,000 fresh simulated cohorts, 999 within-fold label permutations, and a one-sided exact Monte Carlo lower bound of at least 0.80. The per-arm test threshold is 0.025. Primary and sensitivity confirmations share a total Monte Carlo error budget of 0.05, including failed attempts. Site-balanced sampling gives equal weight to each available TCGA tissue-source site while fixing the original PCA, SD scale, and bandwidth. PCA-refitted sampling bootstraps the original donor population and refits PCA, SD, and bandwidth; image normalization and neural embeddings remain fixed. These are sufficient tested sizes, not proven minima, biological recruitment confidence intervals, or classifier-training requirements. The spread across scenarios is a sensitivity range. Sizes below 149 were not tested.
+\end{minipage}
+\end{table}

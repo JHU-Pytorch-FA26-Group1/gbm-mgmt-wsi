@@ -1,0 +1,14 @@
+{
+  "recovered_source_sha256": "9994f9154aee875931ca9b13ab767541fc994eb02b596853d1e22fe1ac017f8e",
+  "recovered_source": "original/recovered_inline_scripts.txt",
+  "status": "Numerically reproduced original five-fold power and observed MMD outputs",
+  "exact_original_power_condition_matches": 56,
+  "power_conditions": 56,
+  "exact_observed_mmd_and_p_matches": 12,
+  "followup_is_a_distinct_protocol": true,
+  "followup_kernel": "median training-pair squared distance, fixed for simulation",
+  "original_kernel": "median positive simulated-cohort squared distance, recomputed after shift",
+  "scientific_manifest_note": "The frozen manifest records knowledge at original registration; its original_simulator_recovered=false field is historical, not the current recovery status.",
+  "cohort_scope": "149 original TCGA patients; no independent validation cohort",
+  "previous_teammate_pipeline_used": false
+}

@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Independently confirmed sufficient cohort sizes for conditional 80\% MMD power. Each candidate was checked using 5,000 fresh simulated cohorts and 999 within-fold label permutations, with a per-arm significance threshold of 0.025.}
+\label{tab:confirmed-power-sizes}
+\begin{tabular}{llcrcc}
+\toprule
+Tissue & PC & Shift (SD) & Confirmed $N$ & Power & Protected MC lower bound \\
+\midrule
+Source tissue & PC1 & 0.35 & 900 & 0.843 & 0.826 \\
+Source tissue & PC1 & 0.65 & 275 & 0.861 & 0.846 \\
+Source tissue & PC1 & 1.00 & 149 & 0.948 & 0.939 \\
+Source tissue & PC5 & 0.35 & 1850 & 0.829 & 0.813 \\
+Source tissue & PC5 & 0.65 & 550 & 0.850 & 0.835 \\
+Source tissue & PC5 & 1.00 & 225 & 0.816 & 0.800 \\
+Tumor-selected tissue & PC1 & 0.35 & 850 & 0.819 & 0.803 \\
+Tumor-selected tissue & PC1 & 0.65 & 250 & 0.829 & 0.813 \\
+Tumor-selected tissue & PC1 & 1.00 & 149 & 0.961 & 0.953 \\
+Tumor-selected tissue & PC5 & 0.35 & 1775 & 0.819 & 0.802 \\
+Tumor-selected tissue & PC5 & 0.65 & 525 & 0.827 & 0.812 \\
+Tumor-selected tissue & PC5 & 1.00 & 225 & 0.843 & 0.828 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+The exact one-sided binomial lower bounds use an error-spending rule that limits the combined probability of Monte Carlo overstatement to 0.05 across the 12 primary and 24 sensitivity recommendations, including repeated confirmation attempts. These bounds concern simulation uncertainty under the specified generators, not uncertainty about the true biological MGMT effect. A confirmed $N$ is a sufficient tested size, not a proven minimum; sizes below 149 were not examined. All results concern injected effects in frozen embeddings and do not specify the number of patients needed to train a classifier.
+\end{minipage}
+\end{table}

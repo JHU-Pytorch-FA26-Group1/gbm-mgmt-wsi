@@ -194,3 +194,7 @@ python3 -m alternative_models.shared_half_b --base "$BASE" --repo "$ALT" --copy
 ## Training and generation jobs
 
 See [the job catalog](jobs/README.md) for per-workflow READMEs, published source versions, exact deployed launch/recovery scripts, current-versus-planned status and the separate team implementations. Publishing these files does not start a job.
+
+## TCGA information analysis and conditional MMD power
+
+See [the analysis runbook](mgmt_power_20261214/README.md) and [completed results](mgmt_power_20261214/RESULTS.md) for the recovered original inline scripts, exact seeded replay, calibrated power and sample-size scenarios, original SD diagnostics, internal TCGA effect estimates, and the read-only CPTAC exporter. Patient embeddings and individual simulation arrays are retained separately; only source, provenance and aggregate results are tracked here.

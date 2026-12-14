@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Conditional sample-size brackets for 80\% MMD power in the empirical training-pool scenario. Each condition uses 2,000 simulated cohorts and 999 within-fold label permutations; the per-arm significance threshold is 0.025. The criterion requires the lower pointwise 95\% Monte Carlo Wilson bound to reach 0.80.}
+\label{tab:calibrated-power-ranges}
+\begin{tabular}{llcrcc}
+\toprule
+Tissue & PC & Shift (SD) & Tested $N$ bracket & Power at upper $N$ & 95\% MC interval \\
+\midrule
+Source tissue & PC1 & 0.35 & $(850, 875]$ & 0.834 & $[0.817,\,0.850]$ \\
+Source tissue & PC1 & 0.65 & $(250, 275]$ & 0.867 & $[0.851,\,0.881]$ \\
+Source tissue & PC1 & 1.00 & $\leq 149$ & 0.951 & $[0.940,\,0.959]$ \\
+Source tissue & PC5 & 0.35 & $(1825, 1850]$ & 0.829 & $[0.811,\,0.844]$ \\
+Source tissue & PC5 & 0.65 & $(525, 550]$ & 0.844 & $[0.827,\,0.859]$ \\
+Source tissue & PC5 & 1.00 & $(200, 225]$ & 0.831 & $[0.814,\,0.847]$ \\
+Tumor-selected tissue & PC1 & 0.35 & $(825, 850]$ & 0.821 & $[0.804,\,0.837]$ \\
+Tumor-selected tissue & PC1 & 0.65 & $(225, 250]$ & 0.821 & $[0.803,\,0.837]$ \\
+Tumor-selected tissue & PC1 & 1.00 & $\leq 149$ & 0.965 & $[0.955,\,0.972]$ \\
+Tumor-selected tissue & PC5 & 0.35 & $(1725, 1750]$ & 0.833 & $[0.816,\,0.848]$ \\
+Tumor-selected tissue & PC5 & 0.65 & $(500, 525]$ & 0.832 & $[0.815,\,0.848]$ \\
+Tumor-selected tissue & PC5 & 1.00 & $(200, 225]$ & 0.846 & $[0.830,\,0.861]$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Brackets identify tested grid points, not confidence intervals for a biological recruitment requirement. A bracket $(L,U]$ means the criterion was not met at $L$ and was met at $U$. Values $\leq149$ mean the criterion was already met at the smallest tested cohort. Effects were injected along fold-specific training PCA axes into one of two classes sampled from the same empirical training distribution. All image preprocessing and neural embeddings remained fixed.
+\end{minipage}
+\end{table}

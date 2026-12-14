@@ -1,0 +1,9 @@
+test_candidate_arrays_remain_explicitly_unverified (test_export_cptac.ExportChecks.test_candidate_arrays_remain_explicitly_unverified) ... ok
+test_corrupt_cache_is_not_exported (test_export_cptac.ExportChecks.test_corrupt_cache_is_not_exported) ... ok
+test_exports_hash_verified_patient_means (test_export_cptac.ExportChecks.test_exports_hash_verified_patient_means) ... ok
+test_wrong_normalization_is_not_pooled (test_export_cptac.ExportChecks.test_wrong_normalization_is_not_pooled) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.209s
+
+OK

@@ -1,0 +1,13 @@
+test_agrees_with_recovered_original_mmd (test_mgmt_power_followup.MathematicalChecks.test_agrees_with_recovered_original_mmd) ... ok
+test_duplicate_compression_preserves_observation_diagonals (test_mgmt_power_followup.MathematicalChecks.test_duplicate_compression_preserves_observation_diagonals) ... ok
+test_exact_permutation_null_level_and_ties (test_mgmt_power_followup.MathematicalChecks.test_exact_permutation_null_level_and_ties) ... ok
+test_same_seed_prefix_after_restart (test_mgmt_power_followup.MathematicalChecks.test_same_seed_prefix_after_restart) ... ok
+test_shift_geometry_and_within_class_sd (test_mgmt_power_followup.MathematicalChecks.test_shift_geometry_and_within_class_sd) ... ok
+test_unbiased_statistic_against_explicit_sums (test_mgmt_power_followup.MathematicalChecks.test_unbiased_statistic_against_explicit_sums) ... ok
+test_compressed_real_fold_matches_full_permutation_statistics (test_mgmt_power_followup.RealInputChecks.test_compressed_real_fold_matches_full_permutation_statistics) ... ok
+test_fold_allocation_retains_original_149_design (test_mgmt_power_followup.RealInputChecks.test_fold_allocation_retains_original_149_design) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.398s
+
+OK
