@@ -56,6 +56,7 @@ folder per experiment.
 |---|---|---|---|
 | 3.2–3.4, Table 5 | Masking, tiling, GrandQC, QC, export, packages | `scripts/run_pipeline.sh`, `package.py`, `combine.py` | `logs/preprocessing/` |
 | 3.5, 3.7, 4.1, 4.2 | Stain, tile-cap, augmentation, freezing and learning-rate runs (Swin V2-T) | `python -m training.run train` | `logs/training/` (`INDEX.txt` lists every run) |
+| 3.7 | JPEG Quality Experiments | `python -m training.run train` | `logs/JPEG_quality_log`|
 | 4.3 | Site Specific Experiments | `python -m training.run train` (See "convnext_v2_t_armA_vs_armB.ipynb") | `logs/ArmA_vs_ArmB_logs/`|
 | 4.4 | Mixed Cohort Experiments | `python -m training.run train` (See "convnext_v2_t_mixed_80_10_10_ArmC.ipynb" & "convnext_v2_t_mixed_ArmD.ipynb") | `logs/ArmC_vs_ArmD_logs/` |
 | 3.5, 5.2.2 | Stain normalization & backbone comparisons (ConvNeXt V2 Macenko/Vahadane & ResNet50 Macenko) | `python -m training.run train` (See "MixedSite3Runs_CovNext2TinyMacenko_CovNext2TinyVahadane_ResnetPathologyPretrainingMacenko.ipynb") | `logs/Covnext2Macenko_Covnext2Vahadane_ResnetMacenko_logs/`|
