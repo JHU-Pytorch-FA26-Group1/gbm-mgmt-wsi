@@ -1,0 +1,4 @@
+encoder,patients,methylated,hospitals,raw,raw_low,raw_high,within,within_low,within_high,hospital_mix
+H0-mini,149,63,11,0.1924,-0.1350,0.5197,-0.0379,-0.2721,0.1964,0.2302
+Swin V2-T,149,63,11,-0.1277,-0.4559,0.2005,-0.0025,-0.1673,0.1623,-0.1252
+ConvNeXt V2-T,149,63,11,-0.1570,-0.4848,0.1709,0.0698,-0.0790,0.2186,-0.2267

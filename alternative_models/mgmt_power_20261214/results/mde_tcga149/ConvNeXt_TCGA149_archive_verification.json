@@ -1,0 +1,111 @@
+{
+  "archive_sha256": "fcfe006587972e2c71d0513f9a770c6bc40df2a7578878cae241895538c8e373",
+  "checks": {
+    "archive_crc": 1,
+    "manifest_signature": 1,
+    "executed_source_hash": 7,
+    "delivery_file_hash": 28,
+    "block_signature": 4840,
+    "block_contiguity": 4840,
+    "block_value_ranges": 4840,
+    "permutation_pvalue_grid": 4840,
+    "condition_complete_counts": 176,
+    "condition_power_from_raw": 176,
+    "condition_medians_from_raw": 176,
+    "condition_seconds_from_raw": 176,
+    "condition_wilson_interval": 176,
+    "confirmation_exact_bounds": 38,
+    "no_orphan_raw_blocks": 1,
+    "curves_csv_condition_count": 1,
+    "curves_csv_unique_condition": 176,
+    "curves_csv_matches_condition": 176,
+    "bracket_matches_fresh_confirmation": 12,
+    "bracket_protected_crossing": 12,
+    "bracket_confirmed_status": 12,
+    "null_holm_check": 6,
+    "completion_receipt": 1,
+    "no_flagged_discovery_reversals": 1
+  },
+  "totals": {
+    "confirmation_conditions": 38,
+    "confirmation_replicates": 190000,
+    "total_replicates": 484000,
+    "blocks": 4840,
+    "discovery_conditions": 132,
+    "discovery_replicates": 264000,
+    "null_conditions": 6,
+    "null_replicates": 30000
+  },
+  "issues": [],
+  "sd_summary": [
+    {
+      "tissue": "qc_source",
+      "pc": "1",
+      "training_mean": 3.682388816355382,
+      "training_min": 3.469522811158244,
+      "training_max": 4.248856355488891,
+      "all_149_mean": 3.672225927074019,
+      "all_149_min": 3.43830565695931,
+      "all_149_max": 4.43864104673884,
+      "held_gap_min": -0.8735716078624974,
+      "held_gap_max": 0.2312444069031514
+    },
+    {
+      "tissue": "qc_source",
+      "pc": "5",
+      "training_mean": 2.170281045134645,
+      "training_min": 2.032179209504326,
+      "training_max": 2.3290936095533783,
+      "all_149_mean": 2.1498798028266006,
+      "all_149_min": 1.9917414104661275,
+      "all_149_max": 2.3918692157932537,
+      "held_gap_min": -0.4963884248122364,
+      "held_gap_max": 0.3739282155930324
+    },
+    {
+      "tissue": "tumor_roi",
+      "pc": "1",
+      "training_mean": 3.828983613606018,
+      "training_min": 3.602041983827114,
+      "training_max": 4.287004935649241,
+      "all_149_mean": 3.8374478520037862,
+      "all_149_min": 3.614209120755158,
+      "all_149_max": 4.525704939255728,
+      "held_gap_min": -1.0511972664374871,
+      "held_gap_max": 0.19334346565793745
+    },
+    {
+      "tissue": "tumor_roi",
+      "pc": "5",
+      "training_mean": 2.296713702603331,
+      "training_min": 2.1879762405042547,
+      "training_max": 2.418888525100457,
+      "all_149_mean": 2.2788991967348062,
+      "all_149_min": 2.1329161732712114,
+      "all_149_max": 2.4306113779994485,
+      "held_gap_min": -0.426206682461196,
+      "held_gap_max": 0.4204450882936801
+    }
+  ],
+  "first_saved_block": [
+    2026,
+    12,
+    15,
+    0,
+    58,
+    26
+  ],
+  "last_saved_block": [
+    2026,
+    12,
+    15,
+    1,
+    30,
+    48
+  ],
+  "confirmation_mc_error_spent": 0.01614583333333333,
+  "code_commits": {
+    "tcga-mde-149": "d458423f92c4620849e49940e287686676e69e58",
+    "tcga-mde-149-handoff": "66b4103e28506d87b9b70d10539b95fa5f76b620"
+  }
+}

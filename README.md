@@ -54,16 +54,22 @@ folder per experiment.
 
 | Report | What | Command | Log |
 |---|---|---|---|
-| 3.2–3.4, Table 5 | Masking, tiling, GrandQC, QC, export, packages | `scripts/run_pipeline.sh`, `package.py`, `combine.py` | `logs/preprocessing/` |
-| 3.5, 3.7, 4.1, 4.2 | Stain, tile-cap, augmentation, freezing and learning-rate runs (Swin V2-T) | `python -m training.run train` | `logs/training/` (`INDEX.txt` lists every run) |
-| 3.5, 3.7, 4.3, 4.4 | ConvNeXt V2-T runs: Vahadane vs Macenko, bag size, tile quality, site-specific folds, mixed cohort | TODO | TODO |
-| 5.1.2, Table 4 | He et al. replication and the leaky split | `configs/he2024.yaml`; `probe --split tiles` | `logs/training/he_style*/`, `logs/replication/` |
-| 5.1.2, Figs 2–3 | Tumor-only vs all-tissue tiles | TODO | TODO |
-| 5.2.1, Table 2 | Linear probes on seven frozen encoders | `experiments/frozen_features/embed_variants.py`, then `screen_ideas.py` and `screen_tiles.py` (commands in its README) | `logs/frozen_encoder_screen/` |
-| 5.2.2 | ResNet50 fine-tune | TODO | TODO |
-| 5.3, Table 3 | MGMT signal tests, IDH control, hospital accuracy | `embed`, `signal`, `probe` (see "Frozen-encoder analysis") | `logs/embedding/`, `logs/signal/`, `logs/probe/` |
-| 5.4, Tables 6–7, Fig 1 | MMD power simulations | TODO | TODO |
-| — | Power without hospital effects (149 patients, PC1) | `signal --part power --no-strata` | `logs/power/` |
+| 3.2–3.4, Table 3 | Masking, tiling, GrandQC, QC, export, packages | `scripts/run_pipeline.sh`, `package.py`, `combine.py` | `logs/preprocessing/` |
+| 3.4, Figs 2–3 | QC example tiles; the two slides with no usable tiles | `scripts/paper_figures/qc_examples.py`, `excluded_slides.py` | figures only |
+| 3.5, 3.7, 4.1, 4.2, Figs 4–7 | Stain, tile-cap, augmentation, freezing and learning-rate runs (Swin V2-T) | `python -m training.run train` | `logs/training/` (`INDEX.txt` lists every run) |
+| 3.5, 3.7, 4.3, 4.4, Figs 8–14 | ConvNeXt V2-T runs: Vahadane vs Macenko, bag size, tile quality, site-specific folds (Arms A, B), mixed cohort (Arms C, D) | `notebooks/convnext_v2_t_armA_vs_armB.ipynb`, `convnext_v2_t_mixed_80_10_10_ArmC.ipynb`, `convnext_v2_t_mixed_ArmD.ipynb`, `bag_size_experiment.ipynb`, `MixedSite3Runs_*.ipynb` | `logs/ArmA_vs_ArmB_logs/`, `logs/ArmC_vs_Arm_D_logs/`, `logs/bag_sweep_experiment_logs/`, `logs/JPEG_quality_log/`, `logs/Covnext2Macenko_Covnext2Vahadane_ResnetMacenko_logs/` |
+| 5.1.2, Table 4 | He et al. replication: Swin V2-T tile model, H0-mini probes, leaky splits (original and 193-patient cohorts) | `configs/he2024.yaml`; `probe --folds-csv manifests/he2024_split_folds.csv` or `manifests/wt_extra/mgmt_he_folds.csv`, `--split tiles` / `--split slides` | `logs/training/he_style*/`, `logs/training/he_replication_colab/`, `logs/replication/` |
+| 5.1.2, Figs 18–19 | Tumor-only vs all-tissue tiles, log-loss calibration | `alternative_models/mgmt_power_20261214/original/` (see its README) | `alternative_models/mgmt_power_20261214/results/observed_tcga/` |
+| 5.2.1, Table 5 | Linear probes on seven frozen encoders | `experiments/frozen_features/embed_variants.py`, then `screen_ideas.py` and `screen_tiles.py` (commands in its README) | `logs/frozen_encoder_screen/` |
+| 5.2.2 | ResNet50 fine-tune (mixed TCGA and CPTAC cohort) | `training/backbones/resnet50_kather100k_CJ.py`, `notebooks/MixedSite3Runs_*.ipynb` | `logs/Covnext2Macenko_Covnext2Vahadane_ResnetMacenko_logs/` |
+| 5.3, Table 6 | MGMT signal tests, IDH control, hospital accuracy | `embed`, `signal`, `probe` (see "Frozen-encoder analysis") | `logs/embedding/`, `logs/signal/`, `logs/probe/` |
+| 5.4, Tables 7–8, Figs 15, 17 | MMD power simulations; smallest detectable shift at 149 patients | `alternative_models/mgmt_power_20261214/` (see its README) | `alternative_models/mgmt_power_20261214/results/` (`mde_tcga149/` for Fig 17) |
+| 5.4, Table 9 | Observed shift along PC1, raw and within hospital | `scripts/paper_figures/hospital_shift.py` | `logs/signal/hospital_shift.csv` |
+| 5.4, Fig 16 | Power for 0.1 and 0.2 SD shifts without hospital effects (149 patients, PC1) | `signal --part power --no-strata`, then `scripts/paper_figures/power_small.py` | `logs/power/` |
+| — | Bag models retrained on the 193-patient cohort | `python -m training.run train` with `manifests/wt_extra/` folds and labels | `logs/training/abw_bag_models/` |
+
+Table and figure numbers follow the report draft of December 15; each script in `scripts/paper_figures/`
+documents its command and inputs at the top.
 
 
 ## Data
@@ -756,6 +762,7 @@ experiments/frozen_features/  embeddings of seven frozen encoders and their scre
 notebooks/experiments.ipynb  launch runs from a table of config overrides
 scripts/run_pipeline.sh run the steps in order for one subset
 scripts/reproduce_data.sh download, pipeline and packages end to end (--extra for the added cohorts)
+scripts/paper_figures/  report figures and tables not written by another command (QC examples, excluded slides, hospital shift, small-shift power)
 configs/tiling.yaml     tiling settings
 configs/qc_policy.yaml  tile QC cutoffs
 configs/train.yaml      training settings; configs/backbones/ per-model overrides
