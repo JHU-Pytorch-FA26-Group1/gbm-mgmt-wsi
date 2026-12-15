@@ -56,9 +56,8 @@ folder per experiment.
 |---|---|---|---|
 | 3.2–3.4, Table 5 | Masking, tiling, GrandQC, QC, export, packages | `scripts/run_pipeline.sh`, `package.py`, `combine.py` | `logs/preprocessing/` |
 | 3.5, 3.7, 4.1, 4.2 | Stain, tile-cap, augmentation, freezing and learning-rate runs (Swin V2-T) | `python -m training.run train` | `logs/training/` (`INDEX.txt` lists every run) |
-| 4.3 | Site Specific Folds (Arm A and B) | python -m training.run train --model convnext_v2_t --folds 5 --tiles-per-bag 128 --epochs 3 --lr 1e-5 --class-weighted --armA-folds patient_folds.csv --armA-labels patient_labels.csv --armB-folds qc_v5_fold_proposal_folds.csv --armB-labels qc_v5_fold_proposal_labels.csv --armB-macenko arm_b_macenko_fold_{0..4}.npz (See "convnext_v2_t_armA_vs_armB.ipynb") | `logs/ArmA_vs_ArmB_logs/`|
-| 4.4 | Mixed cohort (ArmC) | TODO | `logs/ArmC_vs_ArmD_logs/` |
-| 4.4 | Mixed cohort (ArmD) | TODO | `logs/ArmC_vs_ArmD_logs/` |
+| 4.3 | Site Specific Experiments | `python -m training.run train` (See "convnext_v2_t_armA_vs_armB.ipynb") | `logs/ArmA_vs_ArmB_logs/`|
+| 4.4 | Mixed Cohort Experiments | `python -m training.run train` (See "convnext_v2_t_mixed_80_10_10_ArmC.ipynb" & "convnext_v2_t_mixed_ArmD.ipynb") | `logs/ArmC_vs_ArmD_logs/` |
 | 3.5, 5.2.2 | Stain normalization & backbone comparisons (ConvNeXt V2 Macenko/Vahadane & ResNet50 Macenko) | TODO | `logs/Covnext2Macenko_Covnext2Vahadane_ResnetMacenko_logs/`|
 | 5.1.2, Table 4 | He et al. replication and the leaky split | `configs/he2024.yaml`; `probe --split tiles` | `logs/training/he_style*/`, `logs/replication/` |
 | 5.1.2, Figs 2–3 | Tumor-only vs all-tissue tiles | TODO | TODO |
