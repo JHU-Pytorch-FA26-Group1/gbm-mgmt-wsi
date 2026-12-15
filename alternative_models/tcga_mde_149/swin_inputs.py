@@ -105,10 +105,14 @@ def finish(base, state, provenance):
     folder = base/OUT_REL/'inputs/swin-arrays'
     put(folder/'coverage.json',provenance['folds'])
     dest = base/OUT_REL/'inputs/swin_v2_t.zip'
-    make_archive(folder,dest)
+    staged = dest.with_name('.'+dest.name+'.pending')
+    make_archive(folder,staged)
     put(dest.parent/'swin_provenance.json',dict(protocol='matched-tcga-swin-means-v1',
         convnext_inputs_sha256=sha(state['input_archives']['convnext_v2_t']),
-        archive_sha256=sha(dest),script_sha256=sha(__file__),**provenance))
+        archive_sha256=sha(staged),script_sha256=sha(__file__),**provenance))
+    # Publish the final archive only after its provenance is durable. A crash
+    # before this rename leaves no apparently-ready but unaudited Swin input.
+    os.replace(staged,dest)
     print('Matched Swin archive:',dest,flush=True)
     prepare(base)
 
