@@ -1,0 +1,21 @@
+{
+  "patients": 149,
+  "class_counts_unmethylated_methylated": [
+    86,
+    63
+  ],
+  "held_out_counts": [
+    31,
+    30,
+    29,
+    29,
+    30
+  ],
+  "reference_pc_rows_matched": 20,
+  "site_strata": 43,
+  "patients_in_mixed_label_strata": 114,
+  "neural_training": false,
+  "gpu_work": false,
+  "new_feature_cache": false,
+  "prior_cohort_use_disclosed": true
+}

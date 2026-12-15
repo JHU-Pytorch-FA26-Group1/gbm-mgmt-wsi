@@ -1,0 +1,12 @@
+{
+  "bootstrap_serial_seconds_per_replicate": 0.006490773602854461,
+  "permutation_serial_seconds_per_assignment": {
+    "fold_site": 8.456367533653974e-05,
+    "fold_only": 2.1271363832056524e-05
+  },
+  "requested_bootstrap_replicates": 5000,
+  "requested_permutations_per_scheme": 9999,
+  "workers": 3,
+  "projected_parallel_minutes": 0.18617840317177275,
+  "note": "Projection excludes contention, startup and output rendering. Timing probes are excluded from scientific resampling outputs."
+}

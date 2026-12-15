@@ -1,0 +1,13 @@
+scheme,primary_scheme,arm,test,observed_statistic,permutations,p_value,p_holm_six_tests,p_bonferroni_two_mmd_tests,interpretation
+fold_site,True,qc_source,MMD_squared,-0.014766572552196799,9999,0.9966,1.0,1.0,Distribution discrepancy
+fold_site,True,qc_source,PC1_squared_gap_test,0.18679178963126475,9999,0.7065,1.0,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_site,True,qc_source,PC5_squared_gap_test,0.10998944822314877,9999,0.3582,1.0,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_site,True,tumor_roi,MMD_squared,-0.014137328305766392,9999,0.9887,1.0,1.0,Distribution discrepancy
+fold_site,True,tumor_roi,PC1_squared_gap_test,0.24114149898009213,9999,0.6204,1.0,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_site,True,tumor_roi,PC5_squared_gap_test,0.10908838229009189,9999,0.3617,1.0,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_only,False,qc_source,MMD_squared,-0.014766572552196799,9999,0.9597,1.0,1.0,Distribution discrepancy
+fold_only,False,qc_source,PC1_squared_gap_test,0.18679178963126475,9999,0.1962,0.9810000000000001,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_only,False,qc_source,PC5_squared_gap_test,0.10998944822314877,9999,0.5156,1.0,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_only,False,tumor_roi,MMD_squared,-0.014137328305766392,9999,0.9464,1.0,1.0,Distribution discrepancy
+fold_only,False,tumor_roi,PC1_squared_gap_test,0.24114149898009213,9999,0.1149,0.6894,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"
+fold_only,False,tumor_roi,PC5_squared_gap_test,0.10908838229009189,9999,0.531,1.0,,"Sign-invariant omnibus statistic, NOT a pooled PC biological effect magnitude"

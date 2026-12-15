@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "patients": 149,
+  "fold_pc_effect_rows": 20,
+  "bootstrap_completed": 5000,
+  "bootstrap_requested": 5000,
+  "permutations_completed": {
+    "fold_site": 9999,
+    "fold_only": 9999
+  },
+  "permutations_requested_per_scheme": 9999,
+  "primary_test_rows": 6,
+  "signature": "e3431f46ae4a5b3f4a9be35d1538e0474f0ae31231d0d9a308caeece8d117817",
+  "causal_effect_established": false,
+  "independent_validation": false
+}
