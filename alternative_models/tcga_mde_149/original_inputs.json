@@ -1,0 +1,38 @@
+{
+  "inputs/fold-0-patients.npz": {
+    "archive_path": "inputs/fold-0-patients.npz",
+    "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/paired-fivefold-analysis.vF64647i/fold-0-patients.npz",
+    "bytes": 1753045,
+    "sha256": "f96fbdeb24e9a0bdb14d8d58d5f682ccc183a12d542d30d6d72724dac855b6fe"
+  },
+  "inputs/fold-1-patients.npz": {
+    "archive_path": "inputs/fold-1-patients.npz",
+    "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/paired-fivefold-analysis.vF64647i/fold-1-patients.npz",
+    "bytes": 1752950,
+    "sha256": "23cc9bd5da81bcbcf4ce0df77f1e68da75ff38cbf74d79ffa5f0a16189d6b69d"
+  },
+  "inputs/fold-2-patients.npz": {
+    "archive_path": "inputs/fold-2-patients.npz",
+    "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/paired-fivefold-analysis.vF64647i/fold-2-patients.npz",
+    "bytes": 1752982,
+    "sha256": "6f3d1480919563ce79d4dfe3dd40370a140ad603a7b7dc3251926060bd776427"
+  },
+  "inputs/fold-3-patients.npz": {
+    "archive_path": "inputs/fold-3-patients.npz",
+    "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/paired-fivefold-analysis.vF64647i/fold-3-patients.npz",
+    "bytes": 1752006,
+    "sha256": "1aced67913d3d0b489cae5d497bd5a304b44b27133f08950810b03a707a7c08c"
+  },
+  "inputs/fold-4-patients.npz": {
+    "archive_path": "inputs/fold-4-patients.npz",
+    "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/paired-fivefold-analysis.vF64647i/fold-4-patients.npz",
+    "bytes": 1753028,
+    "sha256": "3f8d9a087c1ea6a802a5e4e9bb106aec0f447a3a014e04803c6adb5d675669c9"
+  },
+  "inputs/coverage.json": {
+    "archive_path": "inputs/coverage.json",
+    "source": "/workspace/persist/crivas4-microscopy/experiments/alternative-models/paired-fivefold-analysis.vF64647i/coverage.json",
+    "bytes": 1214,
+    "sha256": "9d6403469888031dcad604f132500c356b8d8fb1ff5ebf23894caa5e0a52e99d"
+  }
+}
