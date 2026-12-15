@@ -56,11 +56,12 @@ folder per experiment.
 |---|---|---|---|
 | 3.2–3.4, Table 5 | Masking, tiling, GrandQC, QC, export, packages | `scripts/run_pipeline.sh`, `package.py`, `combine.py` | `logs/preprocessing/` |
 | 3.5, 3.7, 4.1, 4.2 | Stain, tile-cap, augmentation, freezing and learning-rate runs (Swin V2-T) | `python -m training.run train` | `logs/training/` (`INDEX.txt` lists every run) |
-| 3.5, 3.7, 4.3, 4.4 | ConvNeXt V2-T runs: Vahadane vs Macenko, bag size, tile quality, site-specific folds, mixed cohort | TODO | TODO |
+| 4.3 | Site-specific folds (ArmA, ArmB)| TODO | `logs/ArmA_vs_ArmB_logs/`|
+| 4.4 | Mixed cohort (ArmC, ArmD) | TODO | `logs/ArmC_vs_ArmD_logs/` |
+| 3.5, 5.2.2 | Stain normalization & backbone comparisons (ConvNeXt V2 Macenko/Vahadane & ResNet50 Macenko) | TODO | `logs/Covnext2Macenko_Covnext2Vahadane_ResnetMacenko_logs/`|
 | 5.1.2, Table 4 | He et al. replication and the leaky split | `configs/he2024.yaml`; `probe --split tiles` | `logs/training/he_style*/`, `logs/replication/` |
 | 5.1.2, Figs 2–3 | Tumor-only vs all-tissue tiles | TODO | TODO |
 | 5.2.1, Table 2 | Linear probes on seven frozen encoders | `experiments/frozen_features/embed_variants.py`, then `screen_ideas.py` and `screen_tiles.py` (commands in its README) | `logs/frozen_encoder_screen/` |
-| 5.2.2 | ResNet50 fine-tune | TODO | TODO |
 | 5.3, Table 3 | MGMT signal tests, IDH control, hospital accuracy | `embed`, `signal`, `probe` (see "Frozen-encoder analysis") | `logs/embedding/`, `logs/signal/`, `logs/probe/` |
 | 5.4, Tables 6–7, Fig 1 | MMD power simulations | TODO | TODO |
 | — | Power without hospital effects (149 patients, PC1) | `signal --part power --no-strata` | `logs/power/` |
