@@ -1,0 +1,41 @@
+{
+  "cohort": "TCGA",
+  "excluded_cohorts": [
+    "CPTAC"
+  ],
+  "sampling": "per_patient",
+  "tiles_per_patient_target": 25,
+  "packages": [
+    "A_qc-v5",
+    "B_qc-v5"
+  ],
+  "seed": 42,
+  "max_pixels_per_tile": 1500,
+  "patients_used": 149,
+  "slides_used": 311,
+  "tiles_used": 3725,
+  "skipped_rows": 0,
+  "od_threshold": 0.2,
+  "alpha": 1.0,
+  "percentile": 99.0,
+  "n_tissue_pixels_sampled": 5466599,
+  "he_matrix": [
+    [
+      0.6133813541303977,
+      0.05496271567726767
+    ],
+    [
+      0.7177249994313896,
+      0.830991959075073
+    ],
+    [
+      0.3295969350530609,
+      0.5535625202612185
+    ]
+  ],
+  "max_concentrations": [
+    1.3518180102401485,
+    0.9463455553190115
+  ],
+  "npz_path": "/Users/couger/gbm-mgmt-wsi/macenko_refs/tcga_25tiles_per_patient_macenko.npz"
+}
